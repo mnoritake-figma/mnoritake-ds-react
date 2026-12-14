@@ -1,15 +1,15 @@
 {
   "snapshotSource": "rest",
-  "snapshotFetchedAt": "2026-12-14T09:15:42.346Z",
+  "snapshotFetchedAt": "2026-12-14T09:18:56.361Z",
   "platforms": {
     "react": {
       "platform": "react",
       "label": "React",
       "counts": {
-        "in_sync": 90,
+        "in_sync": 97,
         "drift": 0,
-        "unmapped": 29,
-        "orphan": 7
+        "unmapped": 32,
+        "orphan": 0
       },
       "iconConnections": 1722,
       "duplicates": [],
@@ -224,6 +224,36 @@
           "status": "unmapped",
           "issues": []
         },
+        "5:14602": {
+          "name": "Card",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "src/figma/compositions/card/Card.figma.ts",
+          "component": "Card",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "Body2",
+              "reason": "Observed Figma slot extraction returned unrelated nested controls instead of this text region. The verified text property and named children are used; arbitrary replacement slot content is not mapped."
+            }
+          ],
+          "fingerprint": null
+        },
+        "5:14703": {
+          "name": "Product Info Card",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "src/figma/compositions/card/ProductInfoCard.figma.ts",
+          "component": "ProductInfoCard",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "Body",
+              "reason": "Upstream ProductInfoCard accepts heading/price/description strings, not arbitrary body content."
+            }
+          ],
+          "fingerprint": null
+        },
         "5:14712": {
           "name": "Testimonial Card",
           "status": "in_sync",
@@ -269,6 +299,25 @@
           "name": "Card (Slot)",
           "status": "unmapped",
           "issues": []
+        },
+        "5:14893": {
+          "name": "Dialog Body",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "src/figma/primitives/dialog/DialogBody.figma.ts",
+          "component": "Dialog",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "Slot",
+              "reason": "Observed Figma slot extraction returned unrelated nested controls instead of this text region. The verified text property and named children are used; arbitrary replacement slot content is not mapped."
+            },
+            {
+              "prop": "Slot 2",
+              "reason": "Observed Figma slot extraction returned unrelated nested controls instead of this text region. The verified text property and named children are used; arbitrary replacement slot content is not mapped."
+            }
+          ],
+          "fingerprint": null
         },
         "5:14931": {
           "name": "Dialog",
@@ -415,6 +464,76 @@
           "allowed": [],
           "fingerprint": null
         },
+        "7:255": {
+          "name": "Navigation Button List",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "src/figma/primitives/navigation/NavigationButtonList.figma.ts",
+          "component": "Navigation",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "Link 2",
+              "reason": "Visibility is resolved by the current Figma slot/child content; Navigation has no individual Link N prop."
+            },
+            {
+              "prop": "Link 5",
+              "reason": "Visibility is resolved by the current Figma slot/child content; Navigation has no individual Link N prop."
+            },
+            {
+              "prop": "Link 4",
+              "reason": "Visibility is resolved by the current Figma slot/child content; Navigation has no individual Link N prop."
+            },
+            {
+              "prop": "Link 3",
+              "reason": "Visibility is resolved by the current Figma slot/child content; Navigation has no individual Link N prop."
+            },
+            {
+              "prop": "Link 1",
+              "reason": "Visibility is resolved by the current Figma slot/child content; Navigation has no individual Link N prop."
+            }
+          ],
+          "fingerprint": null
+        },
+        "7:304": {
+          "name": "Navigation Pill List",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "src/figma/primitives/navigation/NavigationPillList.figma.ts",
+          "component": "Navigation",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "Link 6",
+              "reason": "Visibility is resolved by the current Figma slot/child content; Navigation has no individual Link N prop."
+            },
+            {
+              "prop": "Link 2",
+              "reason": "Visibility is resolved by the current Figma slot/child content; Navigation has no individual Link N prop."
+            },
+            {
+              "prop": "Link 5",
+              "reason": "Visibility is resolved by the current Figma slot/child content; Navigation has no individual Link N prop."
+            },
+            {
+              "prop": "Link 4",
+              "reason": "Visibility is resolved by the current Figma slot/child content; Navigation has no individual Link N prop."
+            },
+            {
+              "prop": "Link 3",
+              "reason": "Visibility is resolved by the current Figma slot/child content; Navigation has no individual Link N prop."
+            },
+            {
+              "prop": "Link 1",
+              "reason": "Visibility is resolved by the current Figma slot/child content; Navigation has no individual Link N prop."
+            },
+            {
+              "prop": "Link 7",
+              "reason": "Visibility is resolved by the current Figma slot/child content; Navigation has no individual Link N prop."
+            }
+          ],
+          "fingerprint": null
+        },
         "7:335": {
           "name": "Navigation Pill",
           "status": "in_sync",
@@ -422,6 +541,21 @@
           "component": "NavigationPill",
           "issues": [],
           "allowed": [],
+          "fingerprint": null
+        },
+        "7:449": {
+          "name": "Notification",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "src/figma/primitives/Notification.figma.ts",
+          "component": "Notification",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "Title2",
+              "reason": "Observed Figma slot extraction returned unrelated nested controls instead of this text region. The verified text property and named children are used; arbitrary replacement slot content is not mapped."
+            }
+          ],
           "fingerprint": null
         },
         "7:530": {
@@ -691,6 +825,16 @@
           "status": "in_sync",
           "template": "src/figma/primitives/text/TextLinkListItem.figma.ts",
           "component": "TextListItem",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:931": {
+          "name": "Tooltip",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "src/figma/primitives/Tooltip.figma.ts",
+          "component": "Tooltip",
           "issues": [],
           "allowed": [],
           "fingerprint": null
@@ -1016,6 +1160,24 @@
           "allowed": [],
           "fingerprint": null
         },
+        "12:186": {
+          "name": "_Component Annotation",
+          "status": "unmapped",
+          "issues": [],
+          "unpublished": true
+        },
+        "12:206": {
+          "name": "_Component Note",
+          "status": "unmapped",
+          "issues": [],
+          "unpublished": true
+        },
+        "12:207": {
+          "name": ".Slot",
+          "status": "unmapped",
+          "issues": [],
+          "unpublished": true
+        },
         "20:66": {
           "name": "Icon Button Danger",
           "status": "in_sync",
@@ -1024,76 +1186,6 @@
           "issues": [],
           "allowed": [],
           "fingerprint": null
-        },
-        "5:14602": {
-          "name": "Card",
-          "status": "orphan",
-          "template": "src/figma/compositions/card/Card.figma.ts",
-          "issues": [
-            {
-              "kind": "orphan"
-            }
-          ]
-        },
-        "5:14703": {
-          "name": "ProductInfoCard",
-          "status": "orphan",
-          "template": "src/figma/compositions/card/ProductInfoCard.figma.ts",
-          "issues": [
-            {
-              "kind": "orphan"
-            }
-          ]
-        },
-        "7:449": {
-          "name": "Notification",
-          "status": "orphan",
-          "template": "src/figma/primitives/Notification.figma.ts",
-          "issues": [
-            {
-              "kind": "orphan"
-            }
-          ]
-        },
-        "7:931": {
-          "name": "Tooltip",
-          "status": "orphan",
-          "template": "src/figma/primitives/Tooltip.figma.ts",
-          "issues": [
-            {
-              "kind": "orphan"
-            }
-          ]
-        },
-        "5:14893": {
-          "name": "Dialog",
-          "status": "orphan",
-          "template": "src/figma/primitives/dialog/DialogBody.figma.ts",
-          "issues": [
-            {
-              "kind": "orphan"
-            }
-          ]
-        },
-        "7:255": {
-          "name": "Navigation",
-          "status": "orphan",
-          "template": "src/figma/primitives/navigation/NavigationButtonList.figma.ts",
-          "issues": [
-            {
-              "kind": "orphan"
-            }
-          ]
-        },
-        "7:304": {
-          "name": "Navigation",
-          "status": "orphan",
-          "template": "src/figma/primitives/navigation/NavigationPillList.figma.ts",
-          "issues": [
-            {
-              "kind": "orphan"
-            }
-          ]
         }
       }
     },
@@ -1101,10 +1193,10 @@
       "platform": "swift",
       "label": "SwiftUI",
       "counts": {
-        "in_sync": 119,
+        "in_sync": 129,
         "drift": 0,
         "unmapped": 0,
-        "orphan": 10
+        "orphan": 0
       },
       "iconConnections": 1722,
       "duplicates": [],
@@ -1397,6 +1489,26 @@
           "allowed": [],
           "fingerprint": null
         },
+        "5:14602": {
+          "name": "Card",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "code-connect/components/PulseCard.figma.ts",
+          "component": "PulseCard",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14703": {
+          "name": "Product Info Card",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "code-connect/components/PulseProductInfoCard.figma.ts",
+          "component": "PulseProductInfoCard",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
         "5:14712": {
           "name": "Testimonial Card",
           "status": "in_sync",
@@ -1438,6 +1550,16 @@
           "status": "in_sync",
           "template": "code-connect/components/PulseCardSlot.figma.ts",
           "component": "PulseCardSlot",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14893": {
+          "name": "Dialog Body",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "code-connect/components/PulseDialogBody.figma.ts",
+          "component": "PulseDialogBody",
           "issues": [],
           "allowed": [],
           "fingerprint": null
@@ -1595,11 +1717,41 @@
           "allowed": [],
           "fingerprint": null
         },
+        "7:255": {
+          "name": "Navigation Button List",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "code-connect/components/PulseNavigationButtonList.figma.ts",
+          "component": "PulseNavigationButtonList",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:304": {
+          "name": "Navigation Pill List",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "code-connect/components/PulseNavigationPillList.figma.ts",
+          "component": "PulseNavigationPillList",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
         "7:335": {
           "name": "Navigation Pill",
           "status": "in_sync",
           "template": "code-connect/components/PulseNavigationPill.figma.ts",
           "component": "PulseNavigationPill",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:449": {
+          "name": "Notification",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "code-connect/components/PulseNotification.figma.ts",
+          "component": "PulseNotification",
           "issues": [],
           "allowed": [],
           "fingerprint": null
@@ -1861,6 +2013,16 @@
           "status": "in_sync",
           "template": "code-connect/components/PulseTextLinkListItem.figma.ts",
           "component": "PulseTextLinkListItem",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:931": {
+          "name": "Tooltip",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "code-connect/components/PulseTooltip.figma.ts",
+          "component": "PulseTooltip",
           "issues": [],
           "allowed": [],
           "fingerprint": null
@@ -2171,6 +2333,36 @@
           "allowed": [],
           "fingerprint": null
         },
+        "12:186": {
+          "name": "_Component Annotation",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "code-connect/components/PulseComponentAnnotation.figma.ts",
+          "component": "PulseComponentAnnotation",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "12:206": {
+          "name": "_Component Note",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "code-connect/components/PulseComponentNote.figma.ts",
+          "component": "PulseComponentNote",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "12:207": {
+          "name": ".Slot",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "code-connect/components/PulseSlot.figma.ts",
+          "component": "PulseSlot",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
         "20:66": {
           "name": "Icon Button Danger",
           "status": "in_sync",
@@ -2179,106 +2371,6 @@
           "issues": [],
           "allowed": [],
           "fingerprint": null
-        },
-        "5:14602": {
-          "name": "PulseCard",
-          "status": "orphan",
-          "template": "code-connect/components/PulseCard.figma.ts",
-          "issues": [
-            {
-              "kind": "orphan"
-            }
-          ]
-        },
-        "12:186": {
-          "name": "PulseComponentAnnotation",
-          "status": "orphan",
-          "template": "code-connect/components/PulseComponentAnnotation.figma.ts",
-          "issues": [
-            {
-              "kind": "orphan"
-            }
-          ]
-        },
-        "12:206": {
-          "name": "PulseComponentNote",
-          "status": "orphan",
-          "template": "code-connect/components/PulseComponentNote.figma.ts",
-          "issues": [
-            {
-              "kind": "orphan"
-            }
-          ]
-        },
-        "5:14893": {
-          "name": "PulseDialogBody",
-          "status": "orphan",
-          "template": "code-connect/components/PulseDialogBody.figma.ts",
-          "issues": [
-            {
-              "kind": "orphan"
-            }
-          ]
-        },
-        "7:255": {
-          "name": "PulseNavigationButtonList",
-          "status": "orphan",
-          "template": "code-connect/components/PulseNavigationButtonList.figma.ts",
-          "issues": [
-            {
-              "kind": "orphan"
-            }
-          ]
-        },
-        "7:304": {
-          "name": "PulseNavigationPillList",
-          "status": "orphan",
-          "template": "code-connect/components/PulseNavigationPillList.figma.ts",
-          "issues": [
-            {
-              "kind": "orphan"
-            }
-          ]
-        },
-        "7:449": {
-          "name": "PulseNotification",
-          "status": "orphan",
-          "template": "code-connect/components/PulseNotification.figma.ts",
-          "issues": [
-            {
-              "kind": "orphan"
-            }
-          ]
-        },
-        "5:14703": {
-          "name": "PulseProductInfoCard",
-          "status": "orphan",
-          "template": "code-connect/components/PulseProductInfoCard.figma.ts",
-          "issues": [
-            {
-              "kind": "orphan"
-            }
-          ]
-        },
-        "12:207": {
-          "name": "PulseSlot",
-          "status": "orphan",
-          "template": "code-connect/components/PulseSlot.figma.ts",
-          "issues": [
-            {
-              "kind": "orphan"
-            }
-          ]
-        },
-        "7:931": {
-          "name": "PulseTooltip",
-          "status": "orphan",
-          "template": "code-connect/components/PulseTooltip.figma.ts",
-          "issues": [
-            {
-              "kind": "orphan"
-            }
-          ]
         }
       }
     },
@@ -2288,7 +2380,7 @@
       "counts": {
         "in_sync": 5,
         "drift": 0,
-        "unmapped": 114,
+        "unmapped": 124,
         "orphan": 0
       },
       "iconConnections": 0,
@@ -2462,6 +2554,18 @@
           "status": "unmapped",
           "issues": []
         },
+        "5:14602": {
+          "name": "Card",
+          "status": "unmapped",
+          "issues": [],
+          "unpublished": true
+        },
+        "5:14703": {
+          "name": "Product Info Card",
+          "status": "unmapped",
+          "issues": [],
+          "unpublished": true
+        },
         "5:14712": {
           "name": "Testimonial Card",
           "status": "unmapped",
@@ -2486,6 +2590,12 @@
           "name": "Card (Slot)",
           "status": "unmapped",
           "issues": []
+        },
+        "5:14893": {
+          "name": "Dialog Body",
+          "status": "unmapped",
+          "issues": [],
+          "unpublished": true
         },
         "5:14931": {
           "name": "Dialog",
@@ -2580,10 +2690,28 @@
           "status": "unmapped",
           "issues": []
         },
+        "7:255": {
+          "name": "Navigation Button List",
+          "status": "unmapped",
+          "issues": [],
+          "unpublished": true
+        },
+        "7:304": {
+          "name": "Navigation Pill List",
+          "status": "unmapped",
+          "issues": [],
+          "unpublished": true
+        },
         "7:335": {
           "name": "Navigation Pill",
           "status": "unmapped",
           "issues": []
+        },
+        "7:449": {
+          "name": "Notification",
+          "status": "unmapped",
+          "issues": [],
+          "unpublished": true
         },
         "7:530": {
           "name": "Pagination",
@@ -2738,6 +2866,12 @@
           "name": "Text Link List Item",
           "status": "unmapped",
           "issues": []
+        },
+        "7:931": {
+          "name": "Tooltip",
+          "status": "unmapped",
+          "issues": [],
+          "unpublished": true
         },
         "7:1012": {
           "name": "Form Register",
@@ -2909,6 +3043,24 @@
           "status": "unmapped",
           "issues": []
         },
+        "12:186": {
+          "name": "_Component Annotation",
+          "status": "unmapped",
+          "issues": [],
+          "unpublished": true
+        },
+        "12:206": {
+          "name": "_Component Note",
+          "status": "unmapped",
+          "issues": [],
+          "unpublished": true
+        },
+        "12:207": {
+          "name": ".Slot",
+          "status": "unmapped",
+          "issues": [],
+          "unpublished": true
+        },
         "20:66": {
           "name": "Icon Button Danger",
           "status": "unmapped",
@@ -2917,5 +3069,5 @@
       }
     }
   },
-  "checkedAt": "2026-12-14T09:15:43.015Z"
+  "checkedAt": "2026-12-14T09:18:57.011Z"
 }

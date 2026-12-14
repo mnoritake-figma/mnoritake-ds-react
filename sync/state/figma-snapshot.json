@@ -1,7 +1,7 @@
 {
   "fileKey": "KvZojcUkOfHSSBIixVHjbg",
   "source": "rest",
-  "fetchedAt": "2026-12-14T09:15:42.346Z",
+  "fetchedAt": "2026-12-14T09:18:56.361Z",
   "components": {
     "3:129": {
       "name": "Button",
@@ -46,7 +46,8 @@
           ]
         }
       },
-      "hash": "962ea6232a9f5199"
+      "hash": "962ea6232a9f5199",
+      "published": true
     },
     "5:133": {
       "name": "Icon Button",
@@ -79,7 +80,8 @@
           ]
         }
       },
-      "hash": "36576dcca3b91380"
+      "hash": "36576dcca3b91380",
+      "published": true
     },
     "5:188": {
       "name": "Button Group",
@@ -102,7 +104,8 @@
           ]
         }
       },
-      "hash": "a2d8a216396ca56d"
+      "hash": "a2d8a216396ca56d",
+      "published": true
     },
     "5:234": {
       "name": "Button Danger",
@@ -146,7 +149,8 @@
           ]
         }
       },
-      "hash": "3ae070253e43999d"
+      "hash": "3ae070253e43999d",
+      "published": true
     },
     "5:7641": {
       "name": "Examples / Home Page",
@@ -160,7 +164,8 @@
           ]
         }
       },
-      "hash": "934b049e22f92a51"
+      "hash": "934b049e22f92a51",
+      "published": true
     },
     "5:8263": {
       "name": "Examples/About",
@@ -174,7 +179,8 @@
           ]
         }
       },
-      "hash": "b9e44469e3e7cff7"
+      "hash": "b9e44469e3e7cff7",
+      "published": true
     },
     "5:9066": {
       "name": "Examples/Contact Us",
@@ -188,7 +194,8 @@
           ]
         }
       },
-      "hash": "dc4c5fd0d6996e07"
+      "hash": "dc4c5fd0d6996e07",
+      "published": true
     },
     "5:9385": {
       "name": "Examples/Pricing",
@@ -202,7 +209,8 @@
           ]
         }
       },
-      "hash": "5ecf40e4059ed5c4"
+      "hash": "5ecf40e4059ed5c4",
+      "published": true
     },
     "5:10259": {
       "name": "Examples/Waitlist",
@@ -216,7 +224,8 @@
           ]
         }
       },
-      "hash": "426fb01f4ca35ebb"
+      "hash": "426fb01f4ca35ebb",
+      "published": true
     },
     "5:10507": {
       "name": "Examples/Landing Page",
@@ -230,7 +239,8 @@
           ]
         }
       },
-      "hash": "5cd9ccbf468a78de"
+      "hash": "5cd9ccbf468a78de",
+      "published": true
     },
     "5:11290": {
       "name": "Examples/Article",
@@ -244,7 +254,8 @@
           ]
         }
       },
-      "hash": "15d4992c79586b59"
+      "hash": "15d4992c79586b59",
+      "published": true
     },
     "5:11497": {
       "name": "Examples/Shop",
@@ -258,7 +269,8 @@
           ]
         }
       },
-      "hash": "5849023e65e28dfb"
+      "hash": "5849023e65e28dfb",
+      "published": true
     },
     "5:12330": {
       "name": "Examples/Product Detail Page",
@@ -272,7 +284,8 @@
           ]
         }
       },
-      "hash": "e295ea74f589b2c4"
+      "hash": "e295ea74f589b2c4",
+      "published": true
     },
     "5:13063": {
       "name": "Examples/Portfolio",
@@ -286,7 +299,8 @@
           ]
         }
       },
-      "hash": "e0d07a6b76b01fa9"
+      "hash": "e0d07a6b76b01fa9",
+      "published": true
     },
     "5:13458": {
       "name": "Examples/AI Chat",
@@ -300,7 +314,8 @@
           ]
         }
       },
-      "hash": "6b9677de864b8b7d"
+      "hash": "6b9677de864b8b7d",
+      "published": true
     },
     "5:13881": {
       "name": "Examples/Slot",
@@ -317,7 +332,8 @@
           ]
         }
       },
-      "hash": "50a0e012e9b4bbf6"
+      "hash": "50a0e012e9b4bbf6",
+      "published": true
     },
     "5:14069": {
       "name": "Accordion Item",
@@ -337,7 +353,8 @@
           ]
         }
       },
-      "hash": "5b2c0aba632344ae"
+      "hash": "5b2c0aba632344ae",
+      "published": true
     },
     "5:14082": {
       "name": "Accordion",
@@ -347,7 +364,8 @@
           "type": "SLOT"
         }
       },
-      "hash": "a70e28e68aa92e13"
+      "hash": "a70e28e68aa92e13",
+      "published": true
     },
     "5:14114": {
       "name": "AI Sidebar",
@@ -357,13 +375,15 @@
           "type": "SLOT"
         }
       },
-      "hash": "f4a265c8a8d86c4a"
+      "hash": "f4a265c8a8d86c4a",
+      "published": true
     },
     "5:14146": {
       "name": "AI Chat -> Chat Response",
       "key": "249952488a4d626d5e7101a37724b25ab2b3c544",
       "props": {},
-      "hash": "f2074071f1183478"
+      "hash": "f2074071f1183478",
+      "published": true
     },
     "5:14150": {
       "name": "AI Chat -> Code Block",
@@ -373,7 +393,8 @@
           "type": "SLOT"
         }
       },
-      "hash": "b3e7fd934fa30f4a"
+      "hash": "b3e7fd934fa30f4a",
+      "published": true
     },
     "5:14155": {
       "name": "AI -> Conversation",
@@ -383,13 +404,15 @@
           "type": "SLOT"
         }
       },
-      "hash": "ffa4997ef8baefae"
+      "hash": "ffa4997ef8baefae",
+      "published": true
     },
     "5:14169": {
       "name": "AI Chat -> User message",
       "key": "57f4afd17613dfe2275d94e512dbf0a44c173229",
       "props": {},
-      "hash": "3e98fc0ec0d619f7"
+      "hash": "3e98fc0ec0d619f7",
+      "published": true
     },
     "5:14171": {
       "name": "AI Chat Box",
@@ -403,7 +426,8 @@
           ]
         }
       },
-      "hash": "27733071774c1e5a"
+      "hash": "27733071774c1e5a",
+      "published": true
     },
     "5:14220": {
       "name": "Avatar",
@@ -435,7 +459,8 @@
           ]
         }
       },
-      "hash": "f6e0a57faf72fbc0"
+      "hash": "f6e0a57faf72fbc0",
+      "published": true
     },
     "5:14245": {
       "name": "Avatar Block",
@@ -448,7 +473,8 @@
           "type": "TEXT"
         }
       },
-      "hash": "26fd6c3914cbe778"
+      "hash": "26fd6c3914cbe778",
+      "published": true
     },
     "5:14251": {
       "name": "Avatar Group",
@@ -474,13 +500,15 @@
           ]
         }
       },
-      "hash": "7cd9a065ca6fa8bc"
+      "hash": "7cd9a065ca6fa8bc",
+      "published": true
     },
     "5:14397": {
       "name": "Calendar",
       "key": "a77d8bbece9dac4c4d1eb6bb39e5f2152a805e5e",
       "props": {},
-      "hash": "f9af46c67f57907e"
+      "hash": "f9af46c67f57907e",
+      "published": true
     },
     "5:14526": {
       "name": "Calendar Button",
@@ -502,13 +530,15 @@
           ]
         }
       },
-      "hash": "245559928b13a3b2"
+      "hash": "245559928b13a3b2",
+      "published": true
     },
     "5:14541": {
       "name": "Calendar Select Group",
       "key": "b0082ab305c1bd5e7bc4be42a7fe68fdcdc01d0e",
       "props": {},
-      "hash": "9aa5869c72f907ab"
+      "hash": "9aa5869c72f907ab",
+      "published": true
     },
     "5:14556": {
       "name": "Calendar Month Field",
@@ -527,7 +557,8 @@
           "type": "TEXT"
         }
       },
-      "hash": "0be772e647f44003"
+      "hash": "0be772e647f44003",
+      "published": true
     },
     "5:14575": {
       "name": "Calendar Year Field",
@@ -537,13 +568,74 @@
           "type": "TEXT"
         }
       },
-      "hash": "80baf60697c6c69e"
+      "hash": "80baf60697c6c69e",
+      "published": true
+    },
+    "5:14602": {
+      "name": "Card",
+      "props": {
+        "Asset": {
+          "type": "BOOLEAN"
+        },
+        "Button": {
+          "type": "BOOLEAN"
+        },
+        "Heading": {
+          "type": "TEXT"
+        },
+        "Body": {
+          "type": "TEXT"
+        },
+        "Icon": {
+          "type": "INSTANCE_SWAP"
+        },
+        "Body2": {
+          "type": "SLOT"
+        },
+        "Asset Type": {
+          "type": "VARIANT",
+          "options": [
+            "Icon",
+            "Image"
+          ]
+        },
+        "Variant": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Stroke"
+          ]
+        },
+        "Direction": {
+          "type": "VARIANT",
+          "options": [
+            "Horizontal",
+            "Vertical"
+          ]
+        }
+      },
+      "hash": "a6229d1b79172425",
+      "published": false
+    },
+    "5:14703": {
+      "name": "Product Info Card",
+      "props": {
+        "Show Description": {
+          "type": "BOOLEAN"
+        },
+        "Body": {
+          "type": "SLOT"
+        }
+      },
+      "hash": "d939b101582d3b6c",
+      "published": false
     },
     "5:14712": {
       "name": "Testimonial Card",
       "key": "b774ed29cf54b8f7fbc04c493f442789292f9660",
       "props": {},
-      "hash": "4b70c8e510b19b91"
+      "hash": "4b70c8e510b19b91",
+      "published": true
     },
     "5:14721": {
       "name": "Stats Card",
@@ -553,13 +645,15 @@
           "type": "INSTANCE_SWAP"
         }
       },
-      "hash": "7c3db55ae1550627"
+      "hash": "7c3db55ae1550627",
+      "published": true
     },
     "5:14729": {
       "name": "Review Card",
       "key": "5498c2dd66fd1b6d18581244ae757584c77f0b84",
       "props": {},
-      "hash": "b4cb9cbac29de6f7"
+      "hash": "b4cb9cbac29de6f7",
+      "published": true
     },
     "5:14752": {
       "name": "Pricing Card",
@@ -580,7 +674,8 @@
           ]
         }
       },
-      "hash": "6850c46fab77a0a3"
+      "hash": "6850c46fab77a0a3",
+      "published": true
     },
     "5:14867": {
       "name": "Card (Slot)",
@@ -590,13 +685,44 @@
           "type": "SLOT"
         }
       },
-      "hash": "b17c1e28621588e2"
+      "hash": "b17c1e28621588e2",
+      "published": true
+    },
+    "5:14893": {
+      "name": "Dialog Body",
+      "props": {
+        "Dismissible": {
+          "type": "BOOLEAN"
+        },
+        "Body": {
+          "type": "TEXT"
+        },
+        "Heading": {
+          "type": "TEXT"
+        },
+        "Slot": {
+          "type": "SLOT"
+        },
+        "Slot 2": {
+          "type": "SLOT"
+        },
+        "Type": {
+          "type": "VARIANT",
+          "options": [
+            "Card",
+            "Sheet"
+          ]
+        }
+      },
+      "hash": "2fc9db5f86915577",
+      "published": false
     },
     "5:14931": {
       "name": "Dialog",
       "key": "ef01a83002b2784b88d97ab706cb323998069742",
       "props": {},
-      "hash": "61cbbd3c72cee69f"
+      "hash": "61cbbd3c72cee69f",
+      "published": true
     },
     "6:166": {
       "name": "Checkbox Field",
@@ -627,7 +753,8 @@
           ]
         }
       },
-      "hash": "7eedcbe9b9ea5845"
+      "hash": "7eedcbe9b9ea5845",
+      "published": true
     },
     "6:219": {
       "name": "Date Picker Field",
@@ -670,7 +797,8 @@
           ]
         }
       },
-      "hash": "69319489c9311402"
+      "hash": "69319489c9311402",
+      "published": true
     },
     "6:264": {
       "name": "Date Input Field",
@@ -719,7 +847,8 @@
           ]
         }
       },
-      "hash": "97ae2fd93ab8790c"
+      "hash": "97ae2fd93ab8790c",
+      "published": true
     },
     "6:327": {
       "name": "Input Field",
@@ -762,7 +891,8 @@
           ]
         }
       },
-      "hash": "af8cc15ed8266929"
+      "hash": "af8cc15ed8266929",
+      "published": true
     },
     "6:364": {
       "name": "Radio Field",
@@ -792,7 +922,8 @@
           ]
         }
       },
-      "hash": "3260110ef545463a"
+      "hash": "3260110ef545463a",
+      "published": true
     },
     "6:397": {
       "name": "Select Field",
@@ -838,7 +969,8 @@
           ]
         }
       },
-      "hash": "2f42dfada6ce5ecb"
+      "hash": "2f42dfada6ce5ecb",
+      "published": true
     },
     "6:466": {
       "name": "Search",
@@ -862,7 +994,8 @@
           ]
         }
       },
-      "hash": "2d5819d545337877"
+      "hash": "2d5819d545337877",
+      "published": true
     },
     "6:483": {
       "name": "Slider Field",
@@ -888,7 +1021,8 @@
           ]
         }
       },
-      "hash": "760a77514ba2ffd8"
+      "hash": "760a77514ba2ffd8",
+      "published": true
     },
     "6:508": {
       "name": "Switch Field",
@@ -921,7 +1055,8 @@
           ]
         }
       },
-      "hash": "bfbaa8ea62319992"
+      "hash": "bfbaa8ea62319992",
+      "published": true
     },
     "6:533": {
       "name": "Textarea Field",
@@ -964,7 +1099,8 @@
           ]
         }
       },
-      "hash": "b01eebd5d89012e5"
+      "hash": "b01eebd5d89012e5",
+      "published": true
     },
     "7:53": {
       "name": "Menu",
@@ -974,25 +1110,29 @@
           "type": "SLOT"
         }
       },
-      "hash": "813de1440fc1a8ed"
+      "hash": "813de1440fc1a8ed",
+      "published": true
     },
     "7:111": {
       "name": "Menu Header",
       "key": "b461aadb99fdee36709edcb65f0fbc24de182546",
       "props": {},
-      "hash": "c507b38836d4fc43"
+      "hash": "c507b38836d4fc43",
+      "published": true
     },
     "7:116": {
       "name": "Menu Heading",
       "key": "305fb55bf727230627bf862053e33ad41a8160c7",
       "props": {},
-      "hash": "39078b45dd8a2ff8"
+      "hash": "39078b45dd8a2ff8",
+      "published": true
     },
     "7:119": {
       "name": "Menu Separator",
       "key": "24a2b9e124012a7c83d28b97ef136fcbe7a737f7",
       "props": {},
-      "hash": "77d9e22a78744ec9"
+      "hash": "77d9e22a78744ec9",
+      "published": true
     },
     "7:121": {
       "name": "Menu Item",
@@ -1025,7 +1165,8 @@
           ]
         }
       },
-      "hash": "af5290631bb1dc78"
+      "hash": "af5290631bb1dc78",
+      "published": true
     },
     "7:206": {
       "name": "Navigation Button",
@@ -1066,7 +1207,81 @@
           ]
         }
       },
-      "hash": "ba31f76d757674d8"
+      "hash": "ba31f76d757674d8",
+      "published": true
+    },
+    "7:255": {
+      "name": "Navigation Button List",
+      "props": {
+        "Link 2": {
+          "type": "BOOLEAN"
+        },
+        "Link 5": {
+          "type": "BOOLEAN"
+        },
+        "Link 4": {
+          "type": "BOOLEAN"
+        },
+        "Link 3": {
+          "type": "BOOLEAN"
+        },
+        "Link 1": {
+          "type": "BOOLEAN"
+        },
+        "Slot": {
+          "type": "SLOT"
+        },
+        "Direction": {
+          "type": "VARIANT",
+          "options": [
+            "Column",
+            "Row"
+          ]
+        }
+      },
+      "hash": "f6c3277440a04006",
+      "published": false
+    },
+    "7:304": {
+      "name": "Navigation Pill List",
+      "props": {
+        "Link 6": {
+          "type": "BOOLEAN"
+        },
+        "Link 2": {
+          "type": "BOOLEAN"
+        },
+        "Link 5": {
+          "type": "BOOLEAN"
+        },
+        "Link 4": {
+          "type": "BOOLEAN"
+        },
+        "Link 3": {
+          "type": "BOOLEAN"
+        },
+        "Link 1": {
+          "type": "BOOLEAN"
+        },
+        "Link 7": {
+          "type": "BOOLEAN"
+        },
+        "Slot": {
+          "type": "SLOT"
+        },
+        "Slot 2": {
+          "type": "SLOT"
+        },
+        "Direction": {
+          "type": "VARIANT",
+          "options": [
+            "Column",
+            "Row"
+          ]
+        }
+      },
+      "hash": "43e7877802db3535",
+      "published": false
     },
     "7:335": {
       "name": "Navigation Pill",
@@ -1084,19 +1299,57 @@
           ]
         }
       },
-      "hash": "bf90641c505fbc76"
+      "hash": "bf90641c505fbc76",
+      "published": true
+    },
+    "7:449": {
+      "name": "Notification",
+      "props": {
+        "Dismissible": {
+          "type": "BOOLEAN"
+        },
+        "Icon": {
+          "type": "INSTANCE_SWAP"
+        },
+        "Has Icon": {
+          "type": "BOOLEAN"
+        },
+        "Has Button": {
+          "type": "BOOLEAN"
+        },
+        "Title": {
+          "type": "TEXT"
+        },
+        "Body": {
+          "type": "TEXT"
+        },
+        "Title2": {
+          "type": "SLOT"
+        },
+        "Variant": {
+          "type": "VARIANT",
+          "options": [
+            "Alert",
+            "Message"
+          ]
+        }
+      },
+      "hash": "f5beef28f6a71a2e",
+      "published": false
     },
     "7:530": {
       "name": "Pagination",
       "key": "b93ee99ef77b560f041f19df6d927835e6fb521a",
       "props": {},
-      "hash": "0615b97255fe2576"
+      "hash": "0615b97255fe2576",
+      "published": true
     },
     "7:561": {
       "name": "Pagination Gap",
       "key": "92e0a76c5147c6f7c33a6b2a97110589c2c3f94a",
       "props": {},
-      "hash": "7275ec84300f1dae"
+      "hash": "7275ec84300f1dae",
+      "published": true
     },
     "7:563": {
       "name": "Pagination Next",
@@ -1111,7 +1364,8 @@
           ]
         }
       },
-      "hash": "02a63607bfc213d6"
+      "hash": "02a63607bfc213d6",
+      "published": true
     },
     "7:576": {
       "name": "Pagination Previous",
@@ -1126,7 +1380,8 @@
           ]
         }
       },
-      "hash": "f7c1304586ff98f8"
+      "hash": "f7c1304586ff98f8",
+      "published": true
     },
     "7:589": {
       "name": "Pagination Page",
@@ -1145,7 +1400,8 @@
           ]
         }
       },
-      "hash": "98981e26df05e7d6"
+      "hash": "98981e26df05e7d6",
+      "published": true
     },
     "7:598": {
       "name": "Pagination List",
@@ -1155,7 +1411,8 @@
           "type": "SLOT"
         }
       },
-      "hash": "1e450cbc2465c3de"
+      "hash": "1e450cbc2465c3de",
+      "published": true
     },
     "7:631": {
       "name": "Tab",
@@ -1179,7 +1436,8 @@
           ]
         }
       },
-      "hash": "077268b9dc76352d"
+      "hash": "077268b9dc76352d",
+      "published": true
     },
     "7:640": {
       "name": "Tabs",
@@ -1189,7 +1447,8 @@
           "type": "SLOT"
         }
       },
-      "hash": "9c58255bc6ab63d4"
+      "hash": "9c58255bc6ab63d4",
+      "published": true
     },
     "7:654": {
       "name": "Tag",
@@ -1226,7 +1485,8 @@
           ]
         }
       },
-      "hash": "cec4fcb44905d411"
+      "hash": "cec4fcb44905d411",
+      "published": true
     },
     "7:735": {
       "name": "Tag Toggle Group",
@@ -1236,7 +1496,8 @@
           "type": "SLOT"
         }
       },
-      "hash": "82239b636a1c0a28"
+      "hash": "82239b636a1c0a28",
+      "published": true
     },
     "7:754": {
       "name": "Tag Toggle",
@@ -1259,7 +1520,8 @@
           ]
         }
       },
-      "hash": "b848abfad54957e1"
+      "hash": "b848abfad54957e1",
+      "published": true
     },
     "7:779": {
       "name": "Text Content Heading",
@@ -1282,7 +1544,8 @@
           ]
         }
       },
-      "hash": "ecb8bfdcecbe4cc5"
+      "hash": "ecb8bfdcecbe4cc5",
+      "published": true
     },
     "7:786": {
       "name": "Text Content Title",
@@ -1305,7 +1568,8 @@
           ]
         }
       },
-      "hash": "d0cad303c123ba46"
+      "hash": "d0cad303c123ba46",
+      "published": true
     },
     "7:793": {
       "name": "Text Link List",
@@ -1325,7 +1589,8 @@
           ]
         }
       },
-      "hash": "95f05a0d815b510a"
+      "hash": "95f05a0d815b510a",
+      "published": true
     },
     "7:832": {
       "name": "Text List",
@@ -1345,7 +1610,8 @@
           ]
         }
       },
-      "hash": "c7b06db409241c75"
+      "hash": "c7b06db409241c75",
+      "published": true
     },
     "7:869": {
       "name": "Text Price",
@@ -1371,7 +1637,8 @@
           ]
         }
       },
-      "hash": "c3c1c72bdf6975b8"
+      "hash": "c3c1c72bdf6975b8",
+      "published": true
     },
     "7:880": {
       "name": "Text Small",
@@ -1381,7 +1648,8 @@
           "type": "TEXT"
         }
       },
-      "hash": "f425a9ee609f6839"
+      "hash": "f425a9ee609f6839",
+      "published": true
     },
     "7:882": {
       "name": "Text Code",
@@ -1391,7 +1659,8 @@
           "type": "TEXT"
         }
       },
-      "hash": "fb83df3c57fbd5a8"
+      "hash": "fb83df3c57fbd5a8",
+      "published": true
     },
     "7:884": {
       "name": "Text Strong",
@@ -1401,7 +1670,8 @@
           "type": "TEXT"
         }
       },
-      "hash": "f93e6d5596960c7d"
+      "hash": "f93e6d5596960c7d",
+      "published": true
     },
     "7:886": {
       "name": "Text Link",
@@ -1411,7 +1681,8 @@
           "type": "TEXT"
         }
       },
-      "hash": "14ec08f5ae06dcfa"
+      "hash": "14ec08f5ae06dcfa",
+      "published": true
     },
     "7:888": {
       "name": "Text Emphasis",
@@ -1421,7 +1692,8 @@
           "type": "TEXT"
         }
       },
-      "hash": "07da151c8a39e0b7"
+      "hash": "07da151c8a39e0b7",
+      "published": true
     },
     "7:890": {
       "name": "Text",
@@ -1431,7 +1703,8 @@
           "type": "TEXT"
         }
       },
-      "hash": "0210a05c86a2fd14"
+      "hash": "0210a05c86a2fd14",
+      "published": true
     },
     "7:892": {
       "name": "Text Subheading",
@@ -1441,7 +1714,8 @@
           "type": "TEXT"
         }
       },
-      "hash": "7e3fe9c1add4ce06"
+      "hash": "7e3fe9c1add4ce06",
+      "published": true
     },
     "7:894": {
       "name": "Text Heading",
@@ -1451,7 +1725,8 @@
           "type": "TEXT"
         }
       },
-      "hash": "80f7ec2bae01995a"
+      "hash": "80f7ec2bae01995a",
+      "published": true
     },
     "7:896": {
       "name": "Text Subtitle",
@@ -1461,7 +1736,8 @@
           "type": "TEXT"
         }
       },
-      "hash": "157c9778cb5e4413"
+      "hash": "157c9778cb5e4413",
+      "published": true
     },
     "7:898": {
       "name": "Text Title Page",
@@ -1471,7 +1747,8 @@
           "type": "TEXT"
         }
       },
-      "hash": "8a33b709352a385c"
+      "hash": "8a33b709352a385c",
+      "published": true
     },
     "7:900": {
       "name": "Text Title Hero",
@@ -1481,7 +1758,8 @@
           "type": "TEXT"
         }
       },
-      "hash": "9aa1cab9f97804b2"
+      "hash": "9aa1cab9f97804b2",
+      "published": true
     },
     "7:902": {
       "name": "Text List Item",
@@ -1491,7 +1769,8 @@
           "type": "TEXT"
         }
       },
-      "hash": "8b3db349be9a316d"
+      "hash": "8b3db349be9a316d",
+      "published": true
     },
     "7:904": {
       "name": "Text Link List Item",
@@ -1501,37 +1780,71 @@
           "type": "TEXT"
         }
       },
-      "hash": "970574eae941b089"
+      "hash": "970574eae941b089",
+      "published": true
+    },
+    "7:931": {
+      "name": "Tooltip",
+      "props": {
+        "Title": {
+          "type": "TEXT"
+        },
+        "Body": {
+          "type": "TEXT"
+        },
+        "Has Body": {
+          "type": "BOOLEAN"
+        },
+        "Slot": {
+          "type": "SLOT"
+        },
+        "Placement": {
+          "type": "VARIANT",
+          "options": [
+            "Bottom",
+            "Left",
+            "Right",
+            "Top"
+          ]
+        }
+      },
+      "hash": "4552d03f72818acb",
+      "published": false
     },
     "7:1012": {
       "name": "Form Register",
       "key": "0aa1a2804cdca05c44eee5fceaf6d759b216f580",
       "props": {},
-      "hash": "3c5c2984bf3b1ab7"
+      "hash": "3c5c2984bf3b1ab7",
+      "published": true
     },
     "7:1044": {
       "name": "Form Log In",
       "key": "4efd08e0ca2a8d509ef12111946565bdb1218ae3",
       "props": {},
-      "hash": "469852e1fdb2b5f7"
+      "hash": "469852e1fdb2b5f7",
+      "published": true
     },
     "7:1065": {
       "name": "Form Newsletter",
       "key": "f6ea0fab69151ea772119ede9466682bc29789b6",
       "props": {},
-      "hash": "4640cdcf050f7876"
+      "hash": "4640cdcf050f7876",
+      "published": true
     },
     "7:1076": {
       "name": "Form Contact",
       "key": "957c2f5434e7eab0888f80386dcadbdfce42abde",
       "props": {},
-      "hash": "99db2204f3c95a9a"
+      "hash": "99db2204f3c95a9a",
+      "published": true
     },
     "7:1108": {
       "name": "Form Shipping",
       "key": "8047a8d83a3ae6144326c9f974ca42b0884c3b62",
       "props": {},
-      "hash": "0ca81c3e4cdd2e12"
+      "hash": "0ca81c3e4cdd2e12",
+      "published": true
     },
     "7:1150": {
       "name": "Form (Slot)",
@@ -1541,13 +1854,15 @@
           "type": "SLOT"
         }
       },
-      "hash": "c547cbaccf3d1d5c"
+      "hash": "c547cbaccf3d1d5c",
+      "published": true
     },
     "7:1152": {
       "name": "Form Forgot Password",
       "key": "7273c4e06a6c1826cf857e2ba39d4cbd00a9d761",
       "props": {},
-      "hash": "7973b02e7a8089f5"
+      "hash": "7973b02e7a8089f5",
+      "published": true
     },
     "7:1174": {
       "name": "Card Grid Icon",
@@ -1564,7 +1879,8 @@
           ]
         }
       },
-      "hash": "b163f46a02799b3c"
+      "hash": "b163f46a02799b3c",
+      "published": true
     },
     "7:1282": {
       "name": "Card Grid Image",
@@ -1581,7 +1897,8 @@
           ]
         }
       },
-      "hash": "43833a5412c757e1"
+      "hash": "43833a5412c757e1",
+      "published": true
     },
     "7:1381": {
       "name": "Card Grid Content List",
@@ -1598,7 +1915,8 @@
           ]
         }
       },
-      "hash": "223ce90238ce60b4"
+      "hash": "223ce90238ce60b4",
+      "published": true
     },
     "7:1474": {
       "name": "Card Grid Pricing",
@@ -1615,7 +1933,8 @@
           ]
         }
       },
-      "hash": "06da6e18e63bd913"
+      "hash": "06da6e18e63bd913",
+      "published": true
     },
     "7:1763": {
       "name": "Card Grid Testimonials",
@@ -1632,7 +1951,8 @@
           ]
         }
       },
-      "hash": "597dd52903074bbe"
+      "hash": "597dd52903074bbe",
+      "published": true
     },
     "7:1889": {
       "name": "Card Grid Reviews",
@@ -1646,7 +1966,8 @@
           ]
         }
       },
-      "hash": "24cac9fd95e6bb1d"
+      "hash": "24cac9fd95e6bb1d",
+      "published": true
     },
     "7:2048": {
       "name": "Page Accordion",
@@ -1660,7 +1981,8 @@
           ]
         }
       },
-      "hash": "3e402fba41133392"
+      "hash": "3e402fba41133392",
+      "published": true
     },
     "7:2145": {
       "name": "Page Product",
@@ -1677,7 +1999,8 @@
           ]
         }
       },
-      "hash": "00136a73213402c6"
+      "hash": "00136a73213402c6",
+      "published": true
     },
     "7:2306": {
       "name": "Page Product Results",
@@ -1697,7 +2020,8 @@
           ]
         }
       },
-      "hash": "c7bd8dbbbb0eef7b"
+      "hash": "c7bd8dbbbb0eef7b",
+      "published": true
     },
     "7:2624": {
       "name": "Page Newsletter",
@@ -1711,7 +2035,8 @@
           ]
         }
       },
-      "hash": "4f16272134def4c0"
+      "hash": "4f16272134def4c0",
+      "published": true
     },
     "7:2663": {
       "name": "Panel Image Content",
@@ -1728,7 +2053,8 @@
           ]
         }
       },
-      "hash": "dba614f4add26c09"
+      "hash": "dba614f4add26c09",
+      "published": true
     },
     "7:2684": {
       "name": "Panel Image Content Reverse",
@@ -1745,7 +2071,8 @@
           ]
         }
       },
-      "hash": "8c33f5ea8daded01"
+      "hash": "8c33f5ea8daded01",
+      "published": true
     },
     "7:2705": {
       "name": "Panel Image",
@@ -1759,7 +2086,8 @@
           ]
         }
       },
-      "hash": "2e9fa77edb3f4594"
+      "hash": "2e9fa77edb3f4594",
+      "published": true
     },
     "7:2710": {
       "name": "Panel Image Double",
@@ -1773,7 +2101,8 @@
           ]
         }
       },
-      "hash": "6bb60542192f2850"
+      "hash": "6bb60542192f2850",
+      "published": true
     },
     "7:2717": {
       "name": "Hero Basic",
@@ -1787,7 +2116,8 @@
           ]
         }
       },
-      "hash": "a5b81812761b5c34"
+      "hash": "a5b81812761b5c34",
+      "published": true
     },
     "7:2726": {
       "name": "Hero Actions",
@@ -1801,7 +2131,8 @@
           ]
         }
       },
-      "hash": "ffdc6db191e2bed1"
+      "hash": "ffdc6db191e2bed1",
+      "published": true
     },
     "7:2758": {
       "name": "Hero Newsletter",
@@ -1815,7 +2146,8 @@
           ]
         }
       },
-      "hash": "17f1b81f1c7f7918"
+      "hash": "17f1b81f1c7f7918",
+      "published": true
     },
     "7:2789": {
       "name": "Hero Form",
@@ -1829,7 +2161,8 @@
           ]
         }
       },
-      "hash": "9a7c8b1120306f6f"
+      "hash": "9a7c8b1120306f6f",
+      "published": true
     },
     "7:2888": {
       "name": "Hero Image",
@@ -1843,7 +2176,8 @@
           ]
         }
       },
-      "hash": "9d9dbecb5fdc14fd"
+      "hash": "9d9dbecb5fdc14fd",
+      "published": true
     },
     "7:2915": {
       "name": "Hero (Slot)",
@@ -1860,7 +2194,8 @@
           ]
         }
       },
-      "hash": "cce3fed8388e6336"
+      "hash": "cce3fed8388e6336",
+      "published": true
     },
     "7:2920": {
       "name": "Footer",
@@ -1880,7 +2215,8 @@
           ]
         }
       },
-      "hash": "7d69efc8da1b7e5d"
+      "hash": "7d69efc8da1b7e5d",
+      "published": true
     },
     "7:3080": {
       "name": "AI Chatbot",
@@ -1894,7 +2230,8 @@
           ]
         }
       },
-      "hash": "ab6445954553c23f"
+      "hash": "ab6445954553c23f",
+      "published": true
     },
     "7:3217": {
       "name": "Header",
@@ -1915,7 +2252,8 @@
           ]
         }
       },
-      "hash": "5b071e9357c1a53a"
+      "hash": "5b071e9357c1a53a",
+      "published": true
     },
     "7:3311": {
       "name": "Header Auth",
@@ -1930,19 +2268,22 @@
           ]
         }
       },
-      "hash": "9321e39dd3574ff7"
+      "hash": "9321e39dd3574ff7",
+      "published": true
     },
     "12:22": {
       "name": "Radio Group",
       "key": "2b51f521452c325716531ba0ba9bffead1d0c385",
       "props": {},
-      "hash": "11715332221af042"
+      "hash": "11715332221af042",
+      "published": true
     },
     "12:47": {
       "name": "Checkbox Group",
       "key": "71c4245b244fedf17a8c72dfedcaac161144b459",
       "props": {},
-      "hash": "a17d1105a9499557"
+      "hash": "a17d1105a9499557",
+      "published": true
     },
     "12:128": {
       "name": "Menu Shortcut",
@@ -1952,7 +2293,58 @@
           "type": "TEXT"
         }
       },
-      "hash": "58e2f3bda34adc36"
+      "hash": "58e2f3bda34adc36",
+      "published": true
+    },
+    "12:186": {
+      "name": "_Component Annotation",
+      "props": {
+        "Direction": {
+          "type": "VARIANT",
+          "options": [
+            "Bottom",
+            "Left",
+            "Right",
+            "Top"
+          ]
+        },
+        "Type": {
+          "type": "VARIANT",
+          "options": [
+            "Group",
+            "Primary",
+            "Secondary"
+          ]
+        }
+      },
+      "hash": "c4c1359e02ee3f9f",
+      "published": false
+    },
+    "12:206": {
+      "name": "_Component Note",
+      "props": {
+        "Show Note Taker": {
+          "type": "BOOLEAN"
+        },
+        "Title": {
+          "type": "TEXT"
+        },
+        "Type": {
+          "type": "VARIANT",
+          "options": [
+            "Annotation",
+            "Documentation"
+          ]
+        }
+      },
+      "hash": "aebdfe898f37cb97",
+      "published": false
+    },
+    "12:207": {
+      "name": ".Slot",
+      "props": {},
+      "hash": "e3dbfb019ca4e345",
+      "published": false
     },
     "20:66": {
       "name": "Icon Button Danger",
@@ -1984,7 +2376,8 @@
           ]
         }
       },
-      "hash": "4abc3ea65301e3bc"
+      "hash": "4abc3ea65301e3bc",
+      "published": true
     }
   }
 }
