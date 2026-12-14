@@ -1,0 +1,152 @@
+#!/usr/bin/env node
+// ds-sync: deterministic drift check between the Figma library and the Code Connect templates
+// of the React, SwiftUI and React Native repositories. See sync/README.md.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { checkPlatform, describeIssue, regressions, STATUS } from "./lib/check.mjs";
+import { diffSnapshots, fetchSnapshot, snapshotFromCaptures } from "./lib/figma.mjs";
+import { buildManifest } from "./lib/templates.mjs";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const config = JSON.parse(fs.readFileSync(path.join(here, "platforms.json"), "utf8"));
+const stateDir = path.join(here, "state");
+const snapshotPath = path.join(stateDir, "figma-snapshot.json");
+const reportPath = path.join(stateDir, "report.json");
+
+const args = process.argv.slice(2);
+const command = args[0];
+const opt = (name, fallback) => {
+  const i = args.indexOf(`--${name}`);
+  return i === -1 ? fallback : args[i + 1];
+};
+const flag = (name) => args.includes(`--${name}`);
+const readJson = (p) => (fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : null);
+const writeJson = (p, v) => {
+  fs.mkdirSync(path.dirname(p), { recursive: true });
+  fs.writeFileSync(p, JSON.stringify(v, null, 2) + "\n");
+};
+const summary = (md) => {
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + "\n");
+  console.log(md);
+};
+
+/** `--repo react=../path --repo swift=../path`; the React repository defaults to this checkout. */
+function repoDirs() {
+  const dirs = { react: path.resolve(here, "..") };
+  args.forEach((a, i) => {
+    if (a === "--repo") {
+      const [id, dir] = args[i + 1].split("=");
+      dirs[id] = path.resolve(dir);
+    }
+  });
+  return dirs;
+}
+
+async function snapshotCommand() {
+  const previous = readJson(snapshotPath);
+  const token = process.env.FIGMA_TOKEN;
+  let next;
+  if (opt("from-captures")) {
+    next = snapshotFromCaptures({ fileKey: config.fileKey, files: opt("from-captures").split(",") });
+  } else if (token) {
+    next = await fetchSnapshot({ fileKey: config.fileKey, token });
+  } else {
+    summary("::notice::FIGMA_TOKEN が無いので、保存済みのスナップショットをそのまま使います。");
+    return;
+  }
+  const diff = diffSnapshots(previous, next);
+  const changed = diff.added.length + diff.removed.length + diff.changed.length;
+  const name = (id) => next.components[id]?.name ?? previous?.components?.[id]?.name ?? id;
+  const lines = [
+    `### Figma スナップショット（${next.source}）`,
+    `部品 ${Object.keys(next.components).length} 件。前回からの変化: 追加 ${diff.added.length} / 削除 ${diff.removed.length} / 変更 ${diff.changed.length}`,
+    ...diff.added.map((id) => `- 追加: ${name(id)} (${id})`),
+    ...diff.removed.map((id) => `- 削除: ${name(id)} (${id})`),
+    ...diff.changed.map((id) => `- 変更: ${name(id)} (${id})`),
+  ];
+  summary(lines.join("\n"));
+  if (changed || !previous) writeJson(snapshotPath, next);
+  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `changed=${changed > 0 || !previous}\n`);
+}
+
+function checkAll() {
+  const snapshot = readJson(snapshotPath);
+  if (!snapshot) throw new Error("スナップショットがありません。先に snapshot を実行してください。");
+  const dirs = repoDirs();
+  const platforms = {};
+  for (const p of config.platforms) {
+    if (!dirs[p.id] || !fs.existsSync(dirs[p.id])) {
+      console.warn(`skip ${p.id}: repository not checked out`);
+      continue;
+    }
+    platforms[p.id] = checkPlatform({ snapshot, manifest: buildManifest({ repoDir: dirs[p.id], platform: p }) });
+  }
+  return { snapshotSource: snapshot.source, snapshotFetchedAt: snapshot.fetchedAt, platforms };
+}
+
+function printReport(report, title) {
+  const rows = Object.entries(report.platforms).map(([id, r]) => {
+    const name = config.platforms.find((p) => p.id === id).name;
+    return `| ${name} | ${r.counts.in_sync} | ${r.counts.drift} | ${r.counts.unmapped} | ${r.counts.orphan} |`;
+  });
+  const lines = [
+    `### ${title}`,
+    `| プラットフォーム | ${STATUS.in_sync} | ${STATUS.drift} | ${STATUS.unmapped} | ${STATUS.orphan} |`,
+    "|---|---|---|---|---|",
+    ...rows,
+  ];
+  for (const [id, r] of Object.entries(report.platforms)) {
+    const drift = Object.entries(r.results).filter(([, x]) => x.status === "drift" || x.status === "orphan");
+    if (!drift.length) continue;
+    lines.push("", `**${config.platforms.find((p) => p.id === id).name}**`);
+    for (const [nid, x] of drift) {
+      lines.push(`- ${x.name} (${nid})`, ...x.issues.map((i) => `  - ${describeIssue(i)}`));
+    }
+  }
+  summary(lines.join("\n"));
+}
+
+function checkCommand() {
+  const report = checkAll();
+  report.checkedAt = new Date().toISOString();
+  printReport(report, "Code Connect の照合結果");
+  if (!flag("dry-run")) writeJson(reportPath, report);
+}
+
+/**
+ * Pull request gate for one platform: fail only when the PR adds a mismatch that the baseline
+ * report (main) does not already have, so existing debt never blocks unrelated work.
+ */
+function prCheckCommand() {
+  const id = opt("platform");
+  const p = config.platforms.find((x) => x.id === id);
+  if (!p) throw new Error(`unknown platform ${id}`);
+  const snapshot = readJson(snapshotPath);
+  const repoDir = path.resolve(opt("dir", "."));
+  const current = checkPlatform({ snapshot, manifest: buildManifest({ repoDir, platform: p }) });
+  const baseline = readJson(reportPath)?.platforms?.[id];
+  const fresh = regressions(baseline, current);
+  printReport({ platforms: { [id]: current } }, `${p.name}: この PR の時点の照合結果`);
+  if (fresh.length) {
+    summary(
+      ["", "#### main より増えた不一致", ...fresh.flatMap((f) => [`- ${f.name} (${f.id})`, ...f.issues.map((i) => `  - ${describeIssue(i)}`)])].join("\n"),
+    );
+    process.exitCode = 1;
+  } else summary("\nmain より増えた不一致はありません。");
+}
+
+const commands = {
+  snapshot: snapshotCommand,
+  check: checkCommand,
+  "pr-check": prCheckCommand,
+  notion: async () => (await import("./lib/notion.mjs")).syncNotion({ config, report: readJson(reportPath) }),
+  issues: async () =>
+    (await import("./lib/issues.mjs")).syncIssues({ config, report: readJson(reportPath), only: opt("platform") }),
+};
+
+if (!commands[command]) {
+  console.error(`usage: ds-sync <${Object.keys(commands).join("|")}> [options]`);
+  process.exit(2);
+}
+await commands[command]();

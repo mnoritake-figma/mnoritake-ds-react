@@ -1,0 +1,2135 @@
+{
+  "fileKey": "KvZojcUkOfHSSBIixVHjbg",
+  "source": "capture",
+  "fetchedAt": null,
+  "components": {
+    "3:129": {
+      "name": "Button",
+      "props": {
+        "Label": {
+          "type": "TEXT"
+        },
+        "Icon End": {
+          "type": "INSTANCE_SWAP"
+        },
+        "Has Icon End": {
+          "type": "BOOLEAN"
+        },
+        "Has Icon Start": {
+          "type": "BOOLEAN"
+        },
+        "Icon Start": {
+          "type": "INSTANCE_SWAP"
+        },
+        "Variant": {
+          "type": "VARIANT",
+          "options": [
+            "Neutral",
+            "Primary",
+            "Subtle"
+          ]
+        },
+        "State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled",
+            "Hover"
+          ]
+        },
+        "Size": {
+          "type": "VARIANT",
+          "options": [
+            "Medium",
+            "Small"
+          ]
+        }
+      },
+      "hash": "962ea6232a9f5199"
+    },
+    "5:133": {
+      "name": "Icon Button",
+      "props": {
+        "Icon": {
+          "type": "INSTANCE_SWAP"
+        },
+        "Variant": {
+          "type": "VARIANT",
+          "options": [
+            "Neutral",
+            "Primary",
+            "Subtle"
+          ]
+        },
+        "State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled",
+            "Hover"
+          ]
+        },
+        "Size": {
+          "type": "VARIANT",
+          "options": [
+            "Medium",
+            "Small"
+          ]
+        }
+      },
+      "hash": "36576dcca3b91380"
+    },
+    "5:188": {
+      "name": "Button Group",
+      "props": {
+        "Button Start": {
+          "type": "BOOLEAN"
+        },
+        "Button End": {
+          "type": "BOOLEAN"
+        },
+        "Align": {
+          "type": "VARIANT",
+          "options": [
+            "Center",
+            "End",
+            "Justify",
+            "Stack",
+            "Start"
+          ]
+        }
+      },
+      "hash": "a2d8a216396ca56d"
+    },
+    "5:234": {
+      "name": "Button Danger",
+      "props": {
+        "Label": {
+          "type": "TEXT"
+        },
+        "Icon End": {
+          "type": "INSTANCE_SWAP"
+        },
+        "Has Icon End": {
+          "type": "BOOLEAN"
+        },
+        "Has Icon Start": {
+          "type": "BOOLEAN"
+        },
+        "Icon Start": {
+          "type": "INSTANCE_SWAP"
+        },
+        "Variant": {
+          "type": "VARIANT",
+          "options": [
+            "Primary",
+            "Subtle"
+          ]
+        },
+        "State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled",
+            "Hover"
+          ]
+        },
+        "Size": {
+          "type": "VARIANT",
+          "options": [
+            "Medium",
+            "Small"
+          ]
+        }
+      },
+      "hash": "3ae070253e43999d"
+    },
+    "5:7641": {
+      "name": "Examples / Home Page",
+      "props": {
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "934b049e22f92a51"
+    },
+    "5:8263": {
+      "name": "Examples/About",
+      "props": {
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "b9e44469e3e7cff7"
+    },
+    "5:9066": {
+      "name": "Examples/Contact Us",
+      "props": {
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "dc4c5fd0d6996e07"
+    },
+    "5:9385": {
+      "name": "Examples/Pricing",
+      "props": {
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "5ecf40e4059ed5c4"
+    },
+    "5:10259": {
+      "name": "Examples/Waitlist",
+      "props": {
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "426fb01f4ca35ebb"
+    },
+    "5:10507": {
+      "name": "Examples/Landing Page",
+      "props": {
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "5cd9ccbf468a78de"
+    },
+    "5:11290": {
+      "name": "Examples/Article",
+      "props": {
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "15d4992c79586b59"
+    },
+    "5:11497": {
+      "name": "Examples/Shop",
+      "props": {
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "5849023e65e28dfb"
+    },
+    "5:12330": {
+      "name": "Examples/Product Detail Page",
+      "props": {
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "e295ea74f589b2c4"
+    },
+    "5:13063": {
+      "name": "Examples/Portfolio",
+      "props": {
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "e0d07a6b76b01fa9"
+    },
+    "5:13458": {
+      "name": "Examples/AI Chat",
+      "props": {
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "6b9677de864b8b7d"
+    },
+    "5:13881": {
+      "name": "Examples/Slot",
+      "props": {
+        "Container": {
+          "type": "SLOT"
+        },
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "50a0e012e9b4bbf6"
+    },
+    "5:14069": {
+      "name": "Accordion Item",
+      "props": {
+        "Title": {
+          "type": "TEXT"
+        },
+        "Content": {
+          "type": "TEXT"
+        },
+        "State": {
+          "type": "VARIANT",
+          "options": [
+            "Closed",
+            "Open"
+          ]
+        }
+      },
+      "hash": "5b2c0aba632344ae"
+    },
+    "5:14082": {
+      "name": "Accordion",
+      "props": {
+        "Items": {
+          "type": "SLOT"
+        }
+      },
+      "hash": "a70e28e68aa92e13"
+    },
+    "5:14114": {
+      "name": "AI Sidebar",
+      "props": {
+        "Block": {
+          "type": "SLOT"
+        }
+      },
+      "hash": "f4a265c8a8d86c4a"
+    },
+    "5:14146": {
+      "name": "AI Chat -> Chat Response",
+      "props": {},
+      "hash": "f2074071f1183478"
+    },
+    "5:14150": {
+      "name": "AI Chat -> Code Block",
+      "props": {
+        "Code": {
+          "type": "SLOT"
+        }
+      },
+      "hash": "b3e7fd934fa30f4a"
+    },
+    "5:14155": {
+      "name": "AI -> Conversation",
+      "props": {
+        "Content": {
+          "type": "SLOT"
+        }
+      },
+      "hash": "ffa4997ef8baefae"
+    },
+    "5:14169": {
+      "name": "AI Chat -> User message",
+      "props": {},
+      "hash": "3e98fc0ec0d619f7"
+    },
+    "5:14171": {
+      "name": "AI Chat Box",
+      "props": {
+        "State": {
+          "type": "VARIANT",
+          "options": [
+            "Active",
+            "Default"
+          ]
+        }
+      },
+      "hash": "27733071774c1e5a"
+    },
+    "5:14220": {
+      "name": "Avatar",
+      "props": {
+        "Initials": {
+          "type": "TEXT"
+        },
+        "Type": {
+          "type": "VARIANT",
+          "options": [
+            "Image",
+            "Initial"
+          ]
+        },
+        "Size": {
+          "type": "VARIANT",
+          "options": [
+            "Large",
+            "Medium",
+            "Small"
+          ]
+        },
+        "Shape": {
+          "type": "VARIANT",
+          "options": [
+            "Circle",
+            "Square"
+          ]
+        }
+      },
+      "hash": "f6e0a57faf72fbc0"
+    },
+    "5:14245": {
+      "name": "Avatar Block",
+      "props": {
+        "Title": {
+          "type": "TEXT"
+        },
+        "Description": {
+          "type": "TEXT"
+        }
+      },
+      "hash": "26fd6c3914cbe778"
+    },
+    "5:14251": {
+      "name": "Avatar Group",
+      "props": {
+        "Show Overflow": {
+          "type": "BOOLEAN"
+        },
+        "Number": {
+          "type": "TEXT"
+        },
+        "Avatars": {
+          "type": "SLOT"
+        },
+        "Avatars2": {
+          "type": "SLOT"
+        },
+        "Spacing": {
+          "type": "VARIANT",
+          "options": [
+            "Overlap",
+            "Spaced"
+          ]
+        }
+      },
+      "hash": "7cd9a065ca6fa8bc"
+    },
+    "5:14397": {
+      "name": "Calendar",
+      "props": {},
+      "hash": "f9af46c67f57907e"
+    },
+    "5:14526": {
+      "name": "Calendar Button",
+      "props": {
+        "Number": {
+          "type": "TEXT"
+        },
+        "State": {
+          "type": "VARIANT",
+          "options": [
+            "Active",
+            "Default",
+            "Disabled",
+            "Hidden",
+            "Hover",
+            "Range",
+            "Range Disabled"
+          ]
+        }
+      },
+      "hash": "245559928b13a3b2"
+    },
+    "5:14541": {
+      "name": "Calendar Select Group",
+      "props": {},
+      "hash": "9aa5869c72f907ab"
+    },
+    "5:14556": {
+      "name": "Calendar Month Field",
+      "props": {
+        "Has Label": {
+          "type": "BOOLEAN"
+        },
+        "Label": {
+          "type": "TEXT"
+        },
+        "Open": {
+          "type": "BOOLEAN"
+        },
+        "Value": {
+          "type": "TEXT"
+        }
+      },
+      "hash": "0be772e647f44003"
+    },
+    "5:14575": {
+      "name": "Calendar Year Field",
+      "props": {
+        "Value": {
+          "type": "TEXT"
+        }
+      },
+      "hash": "80baf60697c6c69e"
+    },
+    "5:14602": {
+      "name": "Card",
+      "props": {
+        "Asset": {
+          "type": "BOOLEAN"
+        },
+        "Button": {
+          "type": "BOOLEAN"
+        },
+        "Heading": {
+          "type": "TEXT"
+        },
+        "Body": {
+          "type": "TEXT"
+        },
+        "Icon": {
+          "type": "INSTANCE_SWAP"
+        },
+        "Body2": {
+          "type": "SLOT"
+        },
+        "Asset Type": {
+          "type": "VARIANT",
+          "options": [
+            "Icon",
+            "Image"
+          ]
+        },
+        "Variant": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Stroke"
+          ]
+        },
+        "Direction": {
+          "type": "VARIANT",
+          "options": [
+            "Horizontal",
+            "Vertical"
+          ]
+        }
+      },
+      "hash": "a6229d1b79172425"
+    },
+    "5:14703": {
+      "name": "Product Info Card",
+      "props": {
+        "Show Description": {
+          "type": "BOOLEAN"
+        },
+        "Body": {
+          "type": "SLOT"
+        }
+      },
+      "hash": "d939b101582d3b6c"
+    },
+    "5:14712": {
+      "name": "Testimonial Card",
+      "props": {},
+      "hash": "4b70c8e510b19b91"
+    },
+    "5:14721": {
+      "name": "Stats Card",
+      "props": {
+        "Icon": {
+          "type": "INSTANCE_SWAP"
+        }
+      },
+      "hash": "7c3db55ae1550627"
+    },
+    "5:14729": {
+      "name": "Review Card",
+      "props": {},
+      "hash": "b4cb9cbac29de6f7"
+    },
+    "5:14752": {
+      "name": "Pricing Card",
+      "props": {
+        "Device": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        },
+        "Variant": {
+          "type": "VARIANT",
+          "options": [
+            "Brand",
+            "Stroke"
+          ]
+        }
+      },
+      "hash": "6850c46fab77a0a3"
+    },
+    "5:14867": {
+      "name": "Card (Slot)",
+      "props": {
+        "Slot": {
+          "type": "SLOT"
+        }
+      },
+      "hash": "b17c1e28621588e2"
+    },
+    "5:14893": {
+      "name": "Dialog Body",
+      "props": {
+        "Dismissible": {
+          "type": "BOOLEAN"
+        },
+        "Body": {
+          "type": "TEXT"
+        },
+        "Heading": {
+          "type": "TEXT"
+        },
+        "Slot": {
+          "type": "SLOT"
+        },
+        "Slot 2": {
+          "type": "SLOT"
+        },
+        "Type": {
+          "type": "VARIANT",
+          "options": [
+            "Card",
+            "Sheet"
+          ]
+        }
+      },
+      "hash": "2fc9db5f86915577"
+    },
+    "5:14931": {
+      "name": "Dialog",
+      "props": {},
+      "hash": "61cbbd3c72cee69f"
+    },
+    "6:166": {
+      "name": "Checkbox Field",
+      "props": {
+        "Has Description": {
+          "type": "BOOLEAN"
+        },
+        "Description": {
+          "type": "TEXT"
+        },
+        "Label": {
+          "type": "TEXT"
+        },
+        "State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled"
+          ]
+        },
+        "Value Type": {
+          "type": "VARIANT",
+          "options": [
+            "Checked",
+            "Indeterminate",
+            "Unchecked"
+          ]
+        }
+      },
+      "hash": "7eedcbe9b9ea5845"
+    },
+    "6:219": {
+      "name": "Date Picker Field",
+      "props": {
+        "Has Label": {
+          "type": "BOOLEAN"
+        },
+        "Has Error": {
+          "type": "BOOLEAN"
+        },
+        "Label": {
+          "type": "TEXT"
+        },
+        "Error": {
+          "type": "TEXT"
+        },
+        "Description": {
+          "type": "TEXT"
+        },
+        "Has Description": {
+          "type": "BOOLEAN"
+        },
+        "Value": {
+          "type": "TEXT"
+        },
+        "State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled",
+            "Error"
+          ]
+        },
+        "Value Type": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Placeholder"
+          ]
+        }
+      },
+      "hash": "69319489c9311402"
+    },
+    "6:264": {
+      "name": "Date Input Field",
+      "props": {
+        "Has Label": {
+          "type": "BOOLEAN"
+        },
+        "Has Error": {
+          "type": "BOOLEAN"
+        },
+        "Label": {
+          "type": "TEXT"
+        },
+        "Error": {
+          "type": "TEXT"
+        },
+        "Description": {
+          "type": "TEXT"
+        },
+        "Has Description": {
+          "type": "BOOLEAN"
+        },
+        "Day": {
+          "type": "TEXT"
+        },
+        "Month": {
+          "type": "TEXT"
+        },
+        "Year": {
+          "type": "TEXT"
+        },
+        "State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled",
+            "Error"
+          ]
+        },
+        "Value Type": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Placeholder"
+          ]
+        }
+      },
+      "hash": "97ae2fd93ab8790c"
+    },
+    "6:327": {
+      "name": "Input Field",
+      "props": {
+        "Has Label": {
+          "type": "BOOLEAN"
+        },
+        "Has Error": {
+          "type": "BOOLEAN"
+        },
+        "Label": {
+          "type": "TEXT"
+        },
+        "Error": {
+          "type": "TEXT"
+        },
+        "Has Description": {
+          "type": "BOOLEAN"
+        },
+        "Description": {
+          "type": "TEXT"
+        },
+        "Value": {
+          "type": "TEXT"
+        },
+        "State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled",
+            "Error"
+          ]
+        },
+        "Value Type": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Placeholder"
+          ]
+        }
+      },
+      "hash": "af8cc15ed8266929"
+    },
+    "6:364": {
+      "name": "Radio Field",
+      "props": {
+        "Has Description": {
+          "type": "BOOLEAN"
+        },
+        "Description": {
+          "type": "TEXT"
+        },
+        "Label": {
+          "type": "TEXT"
+        },
+        "State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled"
+          ]
+        },
+        "Value Type": {
+          "type": "VARIANT",
+          "options": [
+            "Checked",
+            "Unchecked"
+          ]
+        }
+      },
+      "hash": "3260110ef545463a"
+    },
+    "6:397": {
+      "name": "Select Field",
+      "props": {
+        "Has Label": {
+          "type": "BOOLEAN"
+        },
+        "Has Error": {
+          "type": "BOOLEAN"
+        },
+        "Label": {
+          "type": "TEXT"
+        },
+        "Error": {
+          "type": "TEXT"
+        },
+        "Open": {
+          "type": "BOOLEAN"
+        },
+        "Description": {
+          "type": "TEXT"
+        },
+        "Has Description": {
+          "type": "BOOLEAN"
+        },
+        "Value": {
+          "type": "TEXT"
+        },
+        "State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled",
+            "Error"
+          ]
+        },
+        "Value Type": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Placeholder"
+          ]
+        }
+      },
+      "hash": "2f42dfada6ce5ecb"
+    },
+    "6:466": {
+      "name": "Search",
+      "props": {
+        "Value": {
+          "type": "TEXT"
+        },
+        "State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled"
+          ]
+        },
+        "Value Type": {
+          "type": "VARIANT",
+          "options": [
+            "Filled",
+            "Placeholder"
+          ]
+        }
+      },
+      "hash": "2d5819d545337877"
+    },
+    "6:483": {
+      "name": "Slider Field",
+      "props": {
+        "Label": {
+          "type": "TEXT"
+        },
+        "Description": {
+          "type": "TEXT"
+        },
+        "Has Label": {
+          "type": "BOOLEAN"
+        },
+        "Has Description": {
+          "type": "BOOLEAN"
+        },
+        "State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled"
+          ]
+        }
+      },
+      "hash": "760a77514ba2ffd8"
+    },
+    "6:508": {
+      "name": "Switch Field",
+      "props": {
+        "Description": {
+          "type": "TEXT"
+        },
+        "Has Label": {
+          "type": "BOOLEAN"
+        },
+        "Label": {
+          "type": "TEXT"
+        },
+        "Has Description": {
+          "type": "BOOLEAN"
+        },
+        "State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled"
+          ]
+        },
+        "Value Type": {
+          "type": "VARIANT",
+          "options": [
+            "Checked",
+            "Unchecked"
+          ]
+        }
+      },
+      "hash": "bfbaa8ea62319992"
+    },
+    "6:533": {
+      "name": "Textarea Field",
+      "props": {
+        "Has Label": {
+          "type": "BOOLEAN"
+        },
+        "Has Error": {
+          "type": "BOOLEAN"
+        },
+        "Label": {
+          "type": "TEXT"
+        },
+        "Error": {
+          "type": "TEXT"
+        },
+        "Description": {
+          "type": "TEXT"
+        },
+        "Has Description": {
+          "type": "BOOLEAN"
+        },
+        "Value": {
+          "type": "TEXT"
+        },
+        "State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled",
+            "Error"
+          ]
+        },
+        "Value Type": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Placeholder"
+          ]
+        }
+      },
+      "hash": "b01eebd5d89012e5"
+    },
+    "7:53": {
+      "name": "Menu",
+      "props": {
+        "Slot": {
+          "type": "SLOT"
+        }
+      },
+      "hash": "813de1440fc1a8ed"
+    },
+    "7:111": {
+      "name": "Menu Header",
+      "props": {},
+      "hash": "c507b38836d4fc43"
+    },
+    "7:116": {
+      "name": "Menu Heading",
+      "props": {},
+      "hash": "39078b45dd8a2ff8"
+    },
+    "7:119": {
+      "name": "Menu Separator",
+      "props": {},
+      "hash": "77d9e22a78744ec9"
+    },
+    "7:121": {
+      "name": "Menu Item",
+      "props": {
+        "Has Description": {
+          "type": "BOOLEAN"
+        },
+        "Has Icon": {
+          "type": "BOOLEAN"
+        },
+        "Icon": {
+          "type": "INSTANCE_SWAP"
+        },
+        "Has Shortcut": {
+          "type": "BOOLEAN"
+        },
+        "Label": {
+          "type": "TEXT"
+        },
+        "Description": {
+          "type": "TEXT"
+        },
+        "State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled",
+            "Hover"
+          ]
+        }
+      },
+      "hash": "af5290631bb1dc78"
+    },
+    "7:206": {
+      "name": "Navigation Button",
+      "props": {
+        "Label": {
+          "type": "TEXT"
+        },
+        "Icon": {
+          "type": "INSTANCE_SWAP"
+        },
+        "Has Icon": {
+          "type": "BOOLEAN"
+        },
+        "Has Label": {
+          "type": "BOOLEAN"
+        },
+        "State": {
+          "type": "VARIANT",
+          "options": [
+            "Active",
+            "Default",
+            "Hover"
+          ]
+        },
+        "Direction": {
+          "type": "VARIANT",
+          "options": [
+            "Column",
+            "Row"
+          ]
+        },
+        "Type": {
+          "type": "VARIANT",
+          "options": [
+            "Medium",
+            "Small"
+          ]
+        }
+      },
+      "hash": "ba31f76d757674d8"
+    },
+    "7:255": {
+      "name": "Navigation Button List",
+      "props": {
+        "Link 2": {
+          "type": "BOOLEAN"
+        },
+        "Link 5": {
+          "type": "BOOLEAN"
+        },
+        "Link 4": {
+          "type": "BOOLEAN"
+        },
+        "Link 3": {
+          "type": "BOOLEAN"
+        },
+        "Link 1": {
+          "type": "BOOLEAN"
+        },
+        "Slot": {
+          "type": "SLOT"
+        },
+        "Direction": {
+          "type": "VARIANT",
+          "options": [
+            "Column",
+            "Row"
+          ]
+        }
+      },
+      "hash": "f6c3277440a04006"
+    },
+    "7:304": {
+      "name": "Navigation Pill List",
+      "props": {
+        "Link 6": {
+          "type": "BOOLEAN"
+        },
+        "Link 2": {
+          "type": "BOOLEAN"
+        },
+        "Link 5": {
+          "type": "BOOLEAN"
+        },
+        "Link 4": {
+          "type": "BOOLEAN"
+        },
+        "Link 3": {
+          "type": "BOOLEAN"
+        },
+        "Link 1": {
+          "type": "BOOLEAN"
+        },
+        "Link 7": {
+          "type": "BOOLEAN"
+        },
+        "Slot": {
+          "type": "SLOT"
+        },
+        "Slot 2": {
+          "type": "SLOT"
+        },
+        "Direction": {
+          "type": "VARIANT",
+          "options": [
+            "Column",
+            "Row"
+          ]
+        }
+      },
+      "hash": "43e7877802db3535"
+    },
+    "7:335": {
+      "name": "Navigation Pill",
+      "props": {
+        "Label": {
+          "type": "TEXT"
+        },
+        "State": {
+          "type": "VARIANT",
+          "options": [
+            "Active",
+            "Default",
+            "Hover"
+          ]
+        }
+      },
+      "hash": "bf90641c505fbc76"
+    },
+    "7:449": {
+      "name": "Notification",
+      "props": {
+        "Dismissible": {
+          "type": "BOOLEAN"
+        },
+        "Icon": {
+          "type": "INSTANCE_SWAP"
+        },
+        "Has Icon": {
+          "type": "BOOLEAN"
+        },
+        "Has Button": {
+          "type": "BOOLEAN"
+        },
+        "Title": {
+          "type": "TEXT"
+        },
+        "Body": {
+          "type": "TEXT"
+        },
+        "Title2": {
+          "type": "SLOT"
+        },
+        "Variant": {
+          "type": "VARIANT",
+          "options": [
+            "Alert",
+            "Message"
+          ]
+        }
+      },
+      "hash": "f5beef28f6a71a2e"
+    },
+    "7:530": {
+      "name": "Pagination",
+      "props": {},
+      "hash": "0615b97255fe2576"
+    },
+    "7:561": {
+      "name": "Pagination Gap",
+      "props": {},
+      "hash": "7275ec84300f1dae"
+    },
+    "7:563": {
+      "name": "Pagination Next",
+      "props": {
+        "State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled",
+            "Hover"
+          ]
+        }
+      },
+      "hash": "02a63607bfc213d6"
+    },
+    "7:576": {
+      "name": "Pagination Previous",
+      "props": {
+        "State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled",
+            "Hover"
+          ]
+        }
+      },
+      "hash": "f7c1304586ff98f8"
+    },
+    "7:589": {
+      "name": "Pagination Page",
+      "props": {
+        "Number": {
+          "type": "TEXT"
+        },
+        "State": {
+          "type": "VARIANT",
+          "options": [
+            "Current",
+            "Current Hover",
+            "Default",
+            "Hover"
+          ]
+        }
+      },
+      "hash": "98981e26df05e7d6"
+    },
+    "7:598": {
+      "name": "Pagination List",
+      "props": {
+        "Slot": {
+          "type": "SLOT"
+        }
+      },
+      "hash": "1e450cbc2465c3de"
+    },
+    "7:631": {
+      "name": "Tab",
+      "props": {
+        "Label": {
+          "type": "TEXT"
+        },
+        "State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Hover"
+          ]
+        },
+        "Active": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        }
+      },
+      "hash": "077268b9dc76352d"
+    },
+    "7:640": {
+      "name": "Tabs",
+      "props": {
+        "Slot": {
+          "type": "SLOT"
+        }
+      },
+      "hash": "9c58255bc6ab63d4"
+    },
+    "7:654": {
+      "name": "Tag",
+      "props": {
+        "Removable": {
+          "type": "BOOLEAN"
+        },
+        "Label": {
+          "type": "TEXT"
+        },
+        "Scheme": {
+          "type": "VARIANT",
+          "options": [
+            "Brand",
+            "Danger",
+            "Neutral",
+            "Positive",
+            "Warning"
+          ]
+        },
+        "State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Hover"
+          ]
+        },
+        "Variant": {
+          "type": "VARIANT",
+          "options": [
+            "Primary",
+            "Secondary"
+          ]
+        }
+      },
+      "hash": "cec4fcb44905d411"
+    },
+    "7:735": {
+      "name": "Tag Toggle Group",
+      "props": {
+        "Slot": {
+          "type": "SLOT"
+        }
+      },
+      "hash": "82239b636a1c0a28"
+    },
+    "7:754": {
+      "name": "Tag Toggle",
+      "props": {
+        "Show Icon": {
+          "type": "BOOLEAN"
+        },
+        "Icon": {
+          "type": "INSTANCE_SWAP"
+        },
+        "Label": {
+          "type": "TEXT"
+        },
+        "State": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        }
+      },
+      "hash": "b848abfad54957e1"
+    },
+    "7:779": {
+      "name": "Text Content Heading",
+      "props": {
+        "Has Subheading": {
+          "type": "BOOLEAN"
+        },
+        "Heading": {
+          "type": "TEXT"
+        },
+        "Subheading": {
+          "type": "TEXT"
+        },
+        "Align": {
+          "type": "VARIANT",
+          "options": [
+            "Center",
+            "Start"
+          ]
+        }
+      },
+      "hash": "ecb8bfdcecbe4cc5"
+    },
+    "7:786": {
+      "name": "Text Content Title",
+      "props": {
+        "Subtitle": {
+          "type": "TEXT"
+        },
+        "Has Subtitle": {
+          "type": "BOOLEAN"
+        },
+        "Title": {
+          "type": "TEXT"
+        },
+        "Align": {
+          "type": "VARIANT",
+          "options": [
+            "Center",
+            "Start"
+          ]
+        }
+      },
+      "hash": "d0cad303c123ba46"
+    },
+    "7:793": {
+      "name": "Text Link List",
+      "props": {
+        "Has Title": {
+          "type": "BOOLEAN"
+        },
+        "Slot": {
+          "type": "SLOT"
+        },
+        "Density": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Tight"
+          ]
+        }
+      },
+      "hash": "95f05a0d815b510a"
+    },
+    "7:832": {
+      "name": "Text List",
+      "props": {
+        "Has Title": {
+          "type": "BOOLEAN"
+        },
+        "Slot": {
+          "type": "SLOT"
+        },
+        "Density": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Tight"
+          ]
+        }
+      },
+      "hash": "c7b06db409241c75"
+    },
+    "7:869": {
+      "name": "Text Price",
+      "props": {
+        "Price": {
+          "type": "TEXT"
+        },
+        "Label": {
+          "type": "TEXT"
+        },
+        "Currency": {
+          "type": "TEXT"
+        },
+        "Has Label": {
+          "type": "BOOLEAN"
+        },
+        "Size": {
+          "type": "VARIANT",
+          "options": [
+            "Large",
+            "Small"
+          ]
+        }
+      },
+      "hash": "c3c1c72bdf6975b8"
+    },
+    "7:880": {
+      "name": "Text Small",
+      "props": {
+        "Text": {
+          "type": "TEXT"
+        }
+      },
+      "hash": "f425a9ee609f6839"
+    },
+    "7:882": {
+      "name": "Text Code",
+      "props": {
+        "Text": {
+          "type": "TEXT"
+        }
+      },
+      "hash": "fb83df3c57fbd5a8"
+    },
+    "7:884": {
+      "name": "Text Strong",
+      "props": {
+        "Text": {
+          "type": "TEXT"
+        }
+      },
+      "hash": "f93e6d5596960c7d"
+    },
+    "7:886": {
+      "name": "Text Link",
+      "props": {
+        "Text": {
+          "type": "TEXT"
+        }
+      },
+      "hash": "14ec08f5ae06dcfa"
+    },
+    "7:888": {
+      "name": "Text Emphasis",
+      "props": {
+        "Text": {
+          "type": "TEXT"
+        }
+      },
+      "hash": "07da151c8a39e0b7"
+    },
+    "7:890": {
+      "name": "Text",
+      "props": {
+        "Text": {
+          "type": "TEXT"
+        }
+      },
+      "hash": "0210a05c86a2fd14"
+    },
+    "7:892": {
+      "name": "Text Subheading",
+      "props": {
+        "Text": {
+          "type": "TEXT"
+        }
+      },
+      "hash": "7e3fe9c1add4ce06"
+    },
+    "7:894": {
+      "name": "Text Heading",
+      "props": {
+        "Text": {
+          "type": "TEXT"
+        }
+      },
+      "hash": "80f7ec2bae01995a"
+    },
+    "7:896": {
+      "name": "Text Subtitle",
+      "props": {
+        "Text": {
+          "type": "TEXT"
+        }
+      },
+      "hash": "157c9778cb5e4413"
+    },
+    "7:898": {
+      "name": "Text Title Page",
+      "props": {
+        "Text": {
+          "type": "TEXT"
+        }
+      },
+      "hash": "8a33b709352a385c"
+    },
+    "7:900": {
+      "name": "Text Title Hero",
+      "props": {
+        "Text": {
+          "type": "TEXT"
+        }
+      },
+      "hash": "9aa1cab9f97804b2"
+    },
+    "7:902": {
+      "name": "Text List Item",
+      "props": {
+        "Text": {
+          "type": "TEXT"
+        }
+      },
+      "hash": "8b3db349be9a316d"
+    },
+    "7:904": {
+      "name": "Text Link List Item",
+      "props": {
+        "Text": {
+          "type": "TEXT"
+        }
+      },
+      "hash": "970574eae941b089"
+    },
+    "7:931": {
+      "name": "Tooltip",
+      "props": {
+        "Title": {
+          "type": "TEXT"
+        },
+        "Body": {
+          "type": "TEXT"
+        },
+        "Has Body": {
+          "type": "BOOLEAN"
+        },
+        "Slot": {
+          "type": "SLOT"
+        },
+        "Placement": {
+          "type": "VARIANT",
+          "options": [
+            "Bottom",
+            "Left",
+            "Right",
+            "Top"
+          ]
+        }
+      },
+      "hash": "4552d03f72818acb"
+    },
+    "7:1012": {
+      "name": "Form Register",
+      "props": {},
+      "hash": "3c5c2984bf3b1ab7"
+    },
+    "7:1044": {
+      "name": "Form Log In",
+      "props": {},
+      "hash": "469852e1fdb2b5f7"
+    },
+    "7:1065": {
+      "name": "Form Newsletter",
+      "props": {},
+      "hash": "4640cdcf050f7876"
+    },
+    "7:1076": {
+      "name": "Form Contact",
+      "props": {},
+      "hash": "99db2204f3c95a9a"
+    },
+    "7:1108": {
+      "name": "Form Shipping",
+      "props": {},
+      "hash": "0ca81c3e4cdd2e12"
+    },
+    "7:1150": {
+      "name": "Form (Slot)",
+      "props": {
+        "Slot": {
+          "type": "SLOT"
+        }
+      },
+      "hash": "c547cbaccf3d1d5c"
+    },
+    "7:1152": {
+      "name": "Form Forgot Password",
+      "props": {},
+      "hash": "7973b02e7a8089f5"
+    },
+    "7:1174": {
+      "name": "Card Grid Icon",
+      "props": {
+        "Cards": {
+          "type": "SLOT"
+        },
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "b163f46a02799b3c"
+    },
+    "7:1282": {
+      "name": "Card Grid Image",
+      "props": {
+        "Slot": {
+          "type": "SLOT"
+        },
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "43833a5412c757e1"
+    },
+    "7:1381": {
+      "name": "Card Grid Content List",
+      "props": {
+        "Cards": {
+          "type": "SLOT"
+        },
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "223ce90238ce60b4"
+    },
+    "7:1474": {
+      "name": "Card Grid Pricing",
+      "props": {
+        "Card Grid": {
+          "type": "SLOT"
+        },
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "06da6e18e63bd913"
+    },
+    "7:1763": {
+      "name": "Card Grid Testimonials",
+      "props": {
+        "Card Grid": {
+          "type": "SLOT"
+        },
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "597dd52903074bbe"
+    },
+    "7:1889": {
+      "name": "Card Grid Reviews",
+      "props": {
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "24cac9fd95e6bb1d"
+    },
+    "7:2048": {
+      "name": "Page Accordion",
+      "props": {
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "3e402fba41133392"
+    },
+    "7:2145": {
+      "name": "Page Product",
+      "props": {
+        "Column": {
+          "type": "SLOT"
+        },
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "00136a73213402c6"
+    },
+    "7:2306": {
+      "name": "Page Product Results",
+      "props": {
+        "Slot": {
+          "type": "SLOT"
+        },
+        "Card Grid": {
+          "type": "SLOT"
+        },
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "c7bd8dbbbb0eef7b"
+    },
+    "7:2624": {
+      "name": "Page Newsletter",
+      "props": {
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "4f16272134def4c0"
+    },
+    "7:2663": {
+      "name": "Panel Image Content",
+      "props": {
+        "Text Content Flow": {
+          "type": "SLOT"
+        },
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "dba614f4add26c09"
+    },
+    "7:2684": {
+      "name": "Panel Image Content Reverse",
+      "props": {
+        "Text Content Flow": {
+          "type": "SLOT"
+        },
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "8c33f5ea8daded01"
+    },
+    "7:2705": {
+      "name": "Panel Image",
+      "props": {
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "2e9fa77edb3f4594"
+    },
+    "7:2710": {
+      "name": "Panel Image Double",
+      "props": {
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "6bb60542192f2850"
+    },
+    "7:2717": {
+      "name": "Hero Basic",
+      "props": {
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "a5b81812761b5c34"
+    },
+    "7:2726": {
+      "name": "Hero Actions",
+      "props": {
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "ffdc6db191e2bed1"
+    },
+    "7:2758": {
+      "name": "Hero Newsletter",
+      "props": {
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "17f1b81f1c7f7918"
+    },
+    "7:2789": {
+      "name": "Hero Form",
+      "props": {
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "9a7c8b1120306f6f"
+    },
+    "7:2888": {
+      "name": "Hero Image",
+      "props": {
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "9d9dbecb5fdc14fd"
+    },
+    "7:2915": {
+      "name": "Hero (Slot)",
+      "props": {
+        "Slot": {
+          "type": "SLOT"
+        },
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "cce3fed8388e6336"
+    },
+    "7:2920": {
+      "name": "Footer",
+      "props": {
+        "Slot": {
+          "type": "SLOT"
+        },
+        "Title": {
+          "type": "SLOT"
+        },
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "7d69efc8da1b7e5d"
+    },
+    "7:3080": {
+      "name": "AI Chatbot",
+      "props": {
+        "Device": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        }
+      },
+      "hash": "ab6445954553c23f"
+    },
+    "7:3217": {
+      "name": "Header",
+      "props": {
+        "Platform": {
+          "type": "VARIANT",
+          "options": [
+            "Desktop",
+            "Mobile"
+          ]
+        },
+        "State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Open"
+          ]
+        }
+      },
+      "hash": "5b071e9357c1a53a"
+    },
+    "7:3311": {
+      "name": "Header Auth",
+      "props": {
+        "State": {
+          "type": "VARIANT",
+          "options": [
+            "Logged In",
+            "Logged In - Hover",
+            "Logged Out"
+          ]
+        }
+      },
+      "hash": "9321e39dd3574ff7"
+    },
+    "12:22": {
+      "name": "Radio Group",
+      "props": {},
+      "hash": "11715332221af042"
+    },
+    "12:47": {
+      "name": "Checkbox Group",
+      "props": {},
+      "hash": "a17d1105a9499557"
+    },
+    "12:128": {
+      "name": "Menu Shortcut",
+      "props": {
+        "Shortcut": {
+          "type": "TEXT"
+        }
+      },
+      "hash": "58e2f3bda34adc36"
+    },
+    "12:186": {
+      "name": "_Component Annotation",
+      "props": {
+        "Direction": {
+          "type": "VARIANT",
+          "options": [
+            "Bottom",
+            "Left",
+            "Right",
+            "Top"
+          ]
+        },
+        "Type": {
+          "type": "VARIANT",
+          "options": [
+            "Group",
+            "Primary",
+            "Secondary"
+          ]
+        }
+      },
+      "hash": "c4c1359e02ee3f9f"
+    },
+    "12:206": {
+      "name": "_Component Note",
+      "props": {
+        "Show Note Taker": {
+          "type": "BOOLEAN"
+        },
+        "Title": {
+          "type": "TEXT"
+        },
+        "Type": {
+          "type": "VARIANT",
+          "options": [
+            "Annotation",
+            "Documentation"
+          ]
+        }
+      },
+      "hash": "aebdfe898f37cb97"
+    },
+    "12:207": {
+      "name": ".Slot",
+      "props": {},
+      "hash": "e3dbfb019ca4e345"
+    },
+    "20:66": {
+      "name": "Icon Button Danger",
+      "props": {
+        "Icon": {
+          "type": "INSTANCE_SWAP"
+        },
+        "Variant": {
+          "type": "VARIANT",
+          "options": [
+            "Primary",
+            "Subtle"
+          ]
+        },
+        "State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled",
+            "Hover"
+          ]
+        },
+        "Size": {
+          "type": "VARIANT",
+          "options": [
+            "Medium",
+            "Small"
+          ]
+        }
+      },
+      "hash": "4abc3ea65301e3bc"
+    }
+  }
+}

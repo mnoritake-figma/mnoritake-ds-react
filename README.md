@@ -35,3 +35,7 @@ This repository was split out of `mnoritake-figma/mnoritake-ds`. SwiftUI lives i
 The inherited token/icon export scripts contain upstream SDS data. Do not run them to regenerate the PULSE mappings without first updating their inputs. The checked-in PULSE Code Connect configuration and batch are the connection source of truth.
 
 The upstream dependency lockfile is retained. Initial `npm ci` reported 40 dependency advisories (1 low, 18 moderate, 19 high, 2 critical); dependency upgrades are not included in this connection change.
+
+## Figma とのずれの検知（ds-sync）
+
+3 プラットフォームのテンプレートと Figma の突き合わせは [sync/](sync/README.md) にあります。結果は Notion の同期状態の表と、各リポジトリの `ds-sync` ラベルの Issue に出ます。

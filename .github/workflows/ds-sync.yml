@@ -1,0 +1,98 @@
+name: ds-sync (Figma ↔ Code Connect)
+
+# 照合役。Figma のライブラリ公開（Webhook 中継から repository_dispatch）、毎日の定期実行、
+# 各プラットフォームの main 更新のたびに、3 リポジトリのテンプレートを Figma と突き合わせる。
+#
+# secrets（無ければその手順だけ飛ばして緑で終わる。飛ばしたことは Summary に出る）:
+#   FIGMA_TOKEN            File content: Read。将来はプランアクセストークン（REST）に差し替える
+#   NOTION_TOKEN           Notion のインテグレーション（データベースに接続しておく）
+#   DS_SYNC_GITHUB_TOKEN   3 リポジトリの Issues: Read and write（他リポジトリに起票するため）
+# variables:
+#   NOTION_DATA_SOURCE_ID  同期先データベースのデータソース ID
+
+on:
+  repository_dispatch:
+    types: [figma_library_publish, ds_sync]
+  schedule:
+    - cron: "17 22 * * *" # 毎日 07:17 JST（Webhook の取りこぼし対策）
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/figma/**"
+      - "figma.config.json"
+      - "docs/code-connect/property-limitations.json"
+      - "sync/lib/**"
+      - "sync/ds-sync.mjs"
+      - "sync/platforms.json"
+
+concurrency:
+  group: ds-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: mnoritake-figma/mnoritake-ds-swift
+          path: .platforms/swift
+      - uses: actions/checkout@v4
+        with:
+          repository: mnoritake-figma/mnoritake-ds-reactNative
+          path: .platforms/react-native
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --prefix sync
+
+      - name: どの出来事で動いたか
+        run: |
+          echo "### 起動: ${{ github.event_name }} ${{ github.event.action }}" >> "$GITHUB_STEP_SUMMARY"
+          if [ "${{ github.event.action }}" = "figma_library_publish" ]; then
+            echo '公開した人: ${{ github.event.client_payload.triggered_by }} / 説明: ${{ github.event.client_payload.description }}' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Figma のスナップショットを取り直す
+        id: snapshot
+        run: node sync/ds-sync.mjs snapshot
+        env:
+          FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
+
+      - name: 3 プラットフォームを照合する
+        run: >
+          node sync/ds-sync.mjs check
+          --repo swift=.platforms/swift
+          --repo react-native=.platforms/react-native
+
+      - name: スナップショットと照合結果を保存する
+        run: |
+          git config user.name "ds-sync[bot]"
+          git config user.email "ds-sync@users.noreply.github.com"
+          git add sync/state
+          if git diff --cached --quiet; then
+            echo "照合結果に変化なし" >> "$GITHUB_STEP_SUMMARY"
+          else
+            # [skip ci] で、この commit 自身が push トリガーで再実行されるのを防ぐ
+            git commit -m "chore(ds-sync): update Figma snapshot and report [skip ci]"
+            git push
+          fi
+
+      - name: Notion に書き出す
+        run: node sync/ds-sync.mjs notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_DATA_SOURCE_ID: ${{ vars.NOTION_DATA_SOURCE_ID }}
+
+      - name: 不一致を Issue にする
+        run: node sync/ds-sync.mjs issues
+        env:
+          # 無ければ GITHUB_TOKEN（このリポジトリにしか起票できない）にフォールバックする
+          DS_SYNC_GITHUB_TOKEN: ${{ secrets.DS_SYNC_GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

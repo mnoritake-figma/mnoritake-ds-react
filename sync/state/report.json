@@ -1,0 +1,3043 @@
+{
+  "snapshotSource": "capture",
+  "snapshotFetchedAt": null,
+  "platforms": {
+    "react": {
+      "platform": "react",
+      "label": "React",
+      "counts": {
+        "in_sync": 97,
+        "drift": 0,
+        "unmapped": 32,
+        "orphan": 0
+      },
+      "iconConnections": 1722,
+      "duplicates": [],
+      "results": {
+        "3:129": {
+          "name": "Button",
+          "status": "in_sync",
+          "template": "src/figma/primitives/button/Button.figma.ts",
+          "component": "Button",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:133": {
+          "name": "Icon Button",
+          "status": "in_sync",
+          "template": "src/figma/primitives/IconButton.figma.ts",
+          "component": "IconButton",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:188": {
+          "name": "Button Group",
+          "status": "in_sync",
+          "template": "src/figma/primitives/button/ButtonGroup.figma.ts",
+          "component": "ButtonGroup",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "Button Start",
+              "reason": "Visibility is resolved by Figma child extraction; there is no individual button visibility prop in ButtonGroup."
+            },
+            {
+              "prop": "Button End",
+              "reason": "Visibility is resolved by Figma child extraction; there is no individual button visibility prop in ButtonGroup."
+            }
+          ],
+          "fingerprint": null
+        },
+        "5:234": {
+          "name": "Button Danger",
+          "status": "in_sync",
+          "template": "src/figma/primitives/button/ButtonDanger.figma.ts",
+          "component": "ButtonDanger",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:7641": {
+          "name": "Examples / Home Page",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:8263": {
+          "name": "Examples/About",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:9066": {
+          "name": "Examples/Contact Us",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:9385": {
+          "name": "Examples/Pricing",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:10259": {
+          "name": "Examples/Waitlist",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:10507": {
+          "name": "Examples/Landing Page",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:11290": {
+          "name": "Examples/Article",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:11497": {
+          "name": "Examples/Shop",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:12330": {
+          "name": "Examples/Product Detail Page",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:13063": {
+          "name": "Examples/Portfolio",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:13458": {
+          "name": "Examples/AI Chat",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:13881": {
+          "name": "Examples/Slot",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14069": {
+          "name": "Accordion Item",
+          "status": "in_sync",
+          "template": "src/figma/primitives/accordion/AccordionItem.figma.ts",
+          "component": "AccordionItem",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14082": {
+          "name": "Accordion",
+          "status": "in_sync",
+          "template": "src/figma/primitives/accordion/Accordion.figma.ts",
+          "component": "Accordion",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14114": {
+          "name": "AI Sidebar",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14146": {
+          "name": "AI Chat -> Chat Response",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14150": {
+          "name": "AI Chat -> Code Block",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14155": {
+          "name": "AI -> Conversation",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14169": {
+          "name": "AI Chat -> User message",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14171": {
+          "name": "AI Chat Box",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14220": {
+          "name": "Avatar",
+          "status": "in_sync",
+          "template": "src/figma/primitives/avatar/Avatar.figma.ts",
+          "component": "Avatar",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14245": {
+          "name": "Avatar Block",
+          "status": "in_sync",
+          "template": "src/figma/primitives/avatar/AvatarBlock.figma.ts",
+          "component": "AvatarBlock",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14251": {
+          "name": "Avatar Group",
+          "status": "in_sync",
+          "template": "src/figma/primitives/avatar/AvatarGroup.figma.ts",
+          "component": "AvatarGroup",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "Number",
+              "reason": "Overflow is calculated from actual child count and max; an arbitrary display number has no prop."
+            }
+          ],
+          "fingerprint": null
+        },
+        "5:14397": {
+          "name": "Calendar",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14526": {
+          "name": "Calendar Button",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14541": {
+          "name": "Calendar Select Group",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14556": {
+          "name": "Calendar Month Field",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14575": {
+          "name": "Calendar Year Field",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14602": {
+          "name": "Card",
+          "status": "in_sync",
+          "template": "src/figma/compositions/card/Card.figma.ts",
+          "component": "Card",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "Body2",
+              "reason": "Observed Figma slot extraction returned unrelated nested controls instead of this text region. The verified text property and named children are used; arbitrary replacement slot content is not mapped."
+            }
+          ],
+          "fingerprint": null
+        },
+        "5:14703": {
+          "name": "Product Info Card",
+          "status": "in_sync",
+          "template": "src/figma/compositions/card/ProductInfoCard.figma.ts",
+          "component": "ProductInfoCard",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "Body",
+              "reason": "Upstream ProductInfoCard accepts heading/price/description strings, not arbitrary body content."
+            }
+          ],
+          "fingerprint": null
+        },
+        "5:14712": {
+          "name": "Testimonial Card",
+          "status": "in_sync",
+          "template": "src/figma/compositions/card/TestimonialCard.figma.ts",
+          "component": "TestimonialCard",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14721": {
+          "name": "Stats Card",
+          "status": "in_sync",
+          "template": "src/figma/compositions/card/StatsCard.figma.ts",
+          "component": "StatsCard",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14729": {
+          "name": "Review Card",
+          "status": "in_sync",
+          "template": "src/figma/compositions/card/ReviewCard.figma.ts",
+          "component": "ReviewCard",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14752": {
+          "name": "Pricing Card",
+          "status": "in_sync",
+          "template": "src/figma/compositions/card/PricingCard.figma.ts",
+          "component": "PricingCard",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "Device",
+              "reason": "Size is obtained from the nested Text Price instance; no Device prop exists."
+            }
+          ],
+          "fingerprint": null
+        },
+        "5:14867": {
+          "name": "Card (Slot)",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14893": {
+          "name": "Dialog Body",
+          "status": "in_sync",
+          "template": "src/figma/primitives/dialog/DialogBody.figma.ts",
+          "component": "Dialog",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "Slot",
+              "reason": "Observed Figma slot extraction returned unrelated nested controls instead of this text region. The verified text property and named children are used; arbitrary replacement slot content is not mapped."
+            },
+            {
+              "prop": "Slot 2",
+              "reason": "Observed Figma slot extraction returned unrelated nested controls instead of this text region. The verified text property and named children are used; arbitrary replacement slot content is not mapped."
+            }
+          ],
+          "fingerprint": null
+        },
+        "5:14931": {
+          "name": "Dialog",
+          "status": "in_sync",
+          "template": "src/figma/primitives/dialog/Dialog.figma.ts",
+          "component": "DialogModal",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "6:166": {
+          "name": "Checkbox Field",
+          "status": "in_sync",
+          "template": "src/figma/primitives/checkbox/CheckboxField.figma.ts",
+          "component": "CheckboxField",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "6:219": {
+          "name": "Date Picker Field",
+          "status": "unmapped",
+          "issues": []
+        },
+        "6:264": {
+          "name": "Date Input Field",
+          "status": "unmapped",
+          "issues": []
+        },
+        "6:327": {
+          "name": "Input Field",
+          "status": "in_sync",
+          "template": "src/figma/primitives/InputField.figma.ts",
+          "component": "InputField",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "6:364": {
+          "name": "Radio Field",
+          "status": "in_sync",
+          "template": "src/figma/primitives/radio/RadioField.figma.ts",
+          "component": "RadioField",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "6:397": {
+          "name": "Select Field",
+          "status": "in_sync",
+          "template": "src/figma/primitives/SelectField.figma.ts",
+          "component": "SelectField",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "6:466": {
+          "name": "Search",
+          "status": "in_sync",
+          "template": "src/figma/primitives/Search.figma.ts",
+          "component": "Search",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "6:483": {
+          "name": "Slider Field",
+          "status": "in_sync",
+          "template": "src/figma/primitives/SliderField.figma.ts",
+          "component": "SliderField",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "6:508": {
+          "name": "Switch Field",
+          "status": "in_sync",
+          "template": "src/figma/primitives/SwitchField.figma.ts",
+          "component": "SwitchField",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "6:533": {
+          "name": "Textarea Field",
+          "status": "in_sync",
+          "template": "src/figma/primitives/TextareaField.figma.ts",
+          "component": "TextareaField",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:53": {
+          "name": "Menu",
+          "status": "in_sync",
+          "template": "src/figma/primitives/menu/Menu.figma.ts",
+          "component": "Menu",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:111": {
+          "name": "Menu Header",
+          "status": "in_sync",
+          "template": "src/figma/primitives/menu/MenuHeader.figma.ts",
+          "component": "MenuHeader",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:116": {
+          "name": "Menu Heading",
+          "status": "in_sync",
+          "template": "src/figma/primitives/menu/MenuHeading.figma.ts",
+          "component": "MenuHeading",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:119": {
+          "name": "Menu Separator",
+          "status": "in_sync",
+          "template": "src/figma/primitives/menu/MenuSeparator.figma.ts",
+          "component": "MenuSeparator",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:121": {
+          "name": "Menu Item",
+          "status": "in_sync",
+          "template": "src/figma/primitives/menu/MenuItem.figma.ts",
+          "component": "MenuItem",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:206": {
+          "name": "Navigation Button",
+          "status": "in_sync",
+          "template": "src/figma/primitives/navigation/NavigationButton.figma.ts",
+          "component": "NavigationButton",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:255": {
+          "name": "Navigation Button List",
+          "status": "in_sync",
+          "template": "src/figma/primitives/navigation/NavigationButtonList.figma.ts",
+          "component": "Navigation",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "Link 2",
+              "reason": "Visibility is resolved by the current Figma slot/child content; Navigation has no individual Link N prop."
+            },
+            {
+              "prop": "Link 5",
+              "reason": "Visibility is resolved by the current Figma slot/child content; Navigation has no individual Link N prop."
+            },
+            {
+              "prop": "Link 4",
+              "reason": "Visibility is resolved by the current Figma slot/child content; Navigation has no individual Link N prop."
+            },
+            {
+              "prop": "Link 3",
+              "reason": "Visibility is resolved by the current Figma slot/child content; Navigation has no individual Link N prop."
+            },
+            {
+              "prop": "Link 1",
+              "reason": "Visibility is resolved by the current Figma slot/child content; Navigation has no individual Link N prop."
+            }
+          ],
+          "fingerprint": null
+        },
+        "7:304": {
+          "name": "Navigation Pill List",
+          "status": "in_sync",
+          "template": "src/figma/primitives/navigation/NavigationPillList.figma.ts",
+          "component": "Navigation",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "Link 6",
+              "reason": "Visibility is resolved by the current Figma slot/child content; Navigation has no individual Link N prop."
+            },
+            {
+              "prop": "Link 2",
+              "reason": "Visibility is resolved by the current Figma slot/child content; Navigation has no individual Link N prop."
+            },
+            {
+              "prop": "Link 5",
+              "reason": "Visibility is resolved by the current Figma slot/child content; Navigation has no individual Link N prop."
+            },
+            {
+              "prop": "Link 4",
+              "reason": "Visibility is resolved by the current Figma slot/child content; Navigation has no individual Link N prop."
+            },
+            {
+              "prop": "Link 3",
+              "reason": "Visibility is resolved by the current Figma slot/child content; Navigation has no individual Link N prop."
+            },
+            {
+              "prop": "Link 1",
+              "reason": "Visibility is resolved by the current Figma slot/child content; Navigation has no individual Link N prop."
+            },
+            {
+              "prop": "Link 7",
+              "reason": "Visibility is resolved by the current Figma slot/child content; Navigation has no individual Link N prop."
+            }
+          ],
+          "fingerprint": null
+        },
+        "7:335": {
+          "name": "Navigation Pill",
+          "status": "in_sync",
+          "template": "src/figma/primitives/navigation/NavigationPill.figma.ts",
+          "component": "NavigationPill",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:449": {
+          "name": "Notification",
+          "status": "in_sync",
+          "template": "src/figma/primitives/Notification.figma.ts",
+          "component": "Notification",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "Title2",
+              "reason": "Observed Figma slot extraction returned unrelated nested controls instead of this text region. The verified text property and named children are used; arbitrary replacement slot content is not mapped."
+            }
+          ],
+          "fingerprint": null
+        },
+        "7:530": {
+          "name": "Pagination",
+          "status": "in_sync",
+          "template": "src/figma/primitives/pagination/Pagination.figma.ts",
+          "component": "Pagination",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:561": {
+          "name": "Pagination Gap",
+          "status": "in_sync",
+          "template": "src/figma/primitives/pagination/PaginationGap.figma.ts",
+          "component": "PaginationGap",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:563": {
+          "name": "Pagination Next",
+          "status": "in_sync",
+          "template": "src/figma/primitives/pagination/PaginationNext.figma.ts",
+          "component": "PaginationNext",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:576": {
+          "name": "Pagination Previous",
+          "status": "in_sync",
+          "template": "src/figma/primitives/pagination/PaginationPrevious.figma.ts",
+          "component": "PaginationPrevious",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:589": {
+          "name": "Pagination Page",
+          "status": "in_sync",
+          "template": "src/figma/primitives/pagination/PaginationPage.figma.ts",
+          "component": "PaginationPage",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:598": {
+          "name": "Pagination List",
+          "status": "in_sync",
+          "template": "src/figma/primitives/pagination/PaginationList.figma.ts",
+          "component": "PaginationList",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:631": {
+          "name": "Tab",
+          "status": "in_sync",
+          "template": "src/figma/primitives/tab/Tab.figma.ts",
+          "component": "Tab",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "State",
+              "reason": "Hover is an interaction state controlled by React Aria/CSS."
+            }
+          ],
+          "fingerprint": null
+        },
+        "7:640": {
+          "name": "Tabs",
+          "status": "in_sync",
+          "template": "src/figma/primitives/tab/Tabs.figma.ts",
+          "component": "Tabs",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:654": {
+          "name": "Tag",
+          "status": "in_sync",
+          "template": "src/figma/primitives/tag/Tag.figma.ts",
+          "component": "Tag",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "State",
+              "reason": "Hover is an interaction state controlled by CSS."
+            }
+          ],
+          "fingerprint": null
+        },
+        "7:735": {
+          "name": "Tag Toggle Group",
+          "status": "in_sync",
+          "template": "src/figma/primitives/tag/TagToggleGroup.figma.ts",
+          "component": "TagToggleGroup",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:754": {
+          "name": "Tag Toggle",
+          "status": "in_sync",
+          "template": "src/figma/primitives/tag/TagToggle.figma.ts",
+          "component": "TagToggle",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:779": {
+          "name": "Text Content Heading",
+          "status": "in_sync",
+          "template": "src/figma/primitives/text/TextContentHeading.figma.ts",
+          "component": "TextContentHeading",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:786": {
+          "name": "Text Content Title",
+          "status": "in_sync",
+          "template": "src/figma/primitives/text/TextContentTitle.figma.ts",
+          "component": "TextContentTitle",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:793": {
+          "name": "Text Link List",
+          "status": "in_sync",
+          "template": "src/figma/primitives/text/TextLinkList.figma.ts",
+          "component": "TextLinkList",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:832": {
+          "name": "Text List",
+          "status": "in_sync",
+          "template": "src/figma/primitives/text/TextList.figma.ts",
+          "component": "TextList",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:869": {
+          "name": "Text Price",
+          "status": "in_sync",
+          "template": "src/figma/primitives/text/TextPrice.figma.ts",
+          "component": "TextPrice",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:880": {
+          "name": "Text Small",
+          "status": "in_sync",
+          "template": "src/figma/primitives/text/TextSmall.figma.ts",
+          "component": "TextSmall",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:882": {
+          "name": "Text Code",
+          "status": "in_sync",
+          "template": "src/figma/primitives/text/TextCode.figma.ts",
+          "component": "TextCode",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:884": {
+          "name": "Text Strong",
+          "status": "in_sync",
+          "template": "src/figma/primitives/text/TextStrong.figma.ts",
+          "component": "TextStrong",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:886": {
+          "name": "Text Link",
+          "status": "in_sync",
+          "template": "src/figma/primitives/text/TextLink.figma.ts",
+          "component": "TextLink",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:888": {
+          "name": "Text Emphasis",
+          "status": "in_sync",
+          "template": "src/figma/primitives/text/TextEmphasis.figma.ts",
+          "component": "TextEmphasis",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:890": {
+          "name": "Text",
+          "status": "in_sync",
+          "template": "src/figma/primitives/text/Text.figma.ts",
+          "component": "Text",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:892": {
+          "name": "Text Subheading",
+          "status": "in_sync",
+          "template": "src/figma/primitives/text/TextSubheading.figma.ts",
+          "component": "TextSubheading",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:894": {
+          "name": "Text Heading",
+          "status": "in_sync",
+          "template": "src/figma/primitives/text/TextHeading.figma.ts",
+          "component": "TextHeading",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:896": {
+          "name": "Text Subtitle",
+          "status": "in_sync",
+          "template": "src/figma/primitives/text/TextSubtitle.figma.ts",
+          "component": "TextSubtitle",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:898": {
+          "name": "Text Title Page",
+          "status": "in_sync",
+          "template": "src/figma/primitives/text/TextTitlePage.figma.ts",
+          "component": "TextTitlePage",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:900": {
+          "name": "Text Title Hero",
+          "status": "in_sync",
+          "template": "src/figma/primitives/text/TextTitleHero.figma.ts",
+          "component": "TextTitleHero",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:902": {
+          "name": "Text List Item",
+          "status": "in_sync",
+          "template": "src/figma/primitives/text/TextListItem.figma.ts",
+          "component": "TextListItem",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:904": {
+          "name": "Text Link List Item",
+          "status": "in_sync",
+          "template": "src/figma/primitives/text/TextLinkListItem.figma.ts",
+          "component": "TextListItem",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:931": {
+          "name": "Tooltip",
+          "status": "in_sync",
+          "template": "src/figma/primitives/Tooltip.figma.ts",
+          "component": "Tooltip",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:1012": {
+          "name": "Form Register",
+          "status": "in_sync",
+          "template": "src/figma/compositions/form/FormRegister.figma.ts",
+          "component": "FormBox",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:1044": {
+          "name": "Form Log In",
+          "status": "in_sync",
+          "template": "src/figma/compositions/form/FormLogIn.figma.ts",
+          "component": "FormBox",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:1065": {
+          "name": "Form Newsletter",
+          "status": "in_sync",
+          "template": "src/figma/compositions/form/FormNewsletter.figma.ts",
+          "component": "FormBox",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:1076": {
+          "name": "Form Contact",
+          "status": "in_sync",
+          "template": "src/figma/compositions/form/FormContact.figma.ts",
+          "component": "FormBox",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:1108": {
+          "name": "Form Shipping",
+          "status": "in_sync",
+          "template": "src/figma/compositions/form/FormShipping.figma.ts",
+          "component": "FormBox",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:1150": {
+          "name": "Form (Slot)",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:1152": {
+          "name": "Form Forgot Password",
+          "status": "in_sync",
+          "template": "src/figma/compositions/form/FormForgotPassword.figma.ts",
+          "component": "FormBox",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:1174": {
+          "name": "Card Grid Icon",
+          "status": "in_sync",
+          "template": "src/figma/compositions/card-grid/CardGridIcon.figma.ts",
+          "component": "Section",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:1282": {
+          "name": "Card Grid Image",
+          "status": "in_sync",
+          "template": "src/figma/compositions/card-grid/CardGridImage.figma.ts",
+          "component": "Section",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:1381": {
+          "name": "Card Grid Content List",
+          "status": "in_sync",
+          "template": "src/figma/compositions/card-grid/CardGridContentList.figma.ts",
+          "component": "Section",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:1474": {
+          "name": "Card Grid Pricing",
+          "status": "in_sync",
+          "template": "src/figma/compositions/card-grid/CardGridPricing.figma.ts",
+          "component": "Section",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:1763": {
+          "name": "Card Grid Testimonials",
+          "status": "in_sync",
+          "template": "src/figma/compositions/card-grid/CardGridTestimonials.figma.ts",
+          "component": "Section",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:1889": {
+          "name": "Card Grid Reviews",
+          "status": "in_sync",
+          "template": "src/figma/compositions/card-grid/CardGridReviews.figma.ts",
+          "component": "Section",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:2048": {
+          "name": "Page Accordion",
+          "status": "in_sync",
+          "template": "src/figma/compositions/page/PageAccordion.figma.ts",
+          "component": "Section",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:2145": {
+          "name": "Page Product",
+          "status": "in_sync",
+          "template": "src/figma/compositions/page/PageProduct.figma.ts",
+          "component": "Section",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:2306": {
+          "name": "Page Product Results",
+          "status": "in_sync",
+          "template": "src/figma/compositions/page/PageProductResults.figma.ts",
+          "component": "Section",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:2624": {
+          "name": "Page Newsletter",
+          "status": "in_sync",
+          "template": "src/figma/compositions/page/PageNewsletter.figma.ts",
+          "component": "Section",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:2663": {
+          "name": "Panel Image Content",
+          "status": "in_sync",
+          "template": "src/figma/compositions/panel/PanelImageContent.figma.ts",
+          "component": "Panel",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:2684": {
+          "name": "Panel Image Content Reverse",
+          "status": "in_sync",
+          "template": "src/figma/compositions/panel/PanelImageContentReverse.figma.ts",
+          "component": "Panel",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:2705": {
+          "name": "Panel Image",
+          "status": "in_sync",
+          "template": "src/figma/compositions/panel/PanelImage.figma.ts",
+          "component": "Panel",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:2710": {
+          "name": "Panel Image Double",
+          "status": "in_sync",
+          "template": "src/figma/compositions/panel/PanelImageDouble.figma.ts",
+          "component": "Panel",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:2717": {
+          "name": "Hero Basic",
+          "status": "in_sync",
+          "template": "src/figma/compositions/hero/HeroBasic.figma.ts",
+          "component": "Hero",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:2726": {
+          "name": "Hero Actions",
+          "status": "in_sync",
+          "template": "src/figma/compositions/hero/HeroActions.figma.ts",
+          "component": "Hero",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:2758": {
+          "name": "Hero Newsletter",
+          "status": "in_sync",
+          "template": "src/figma/compositions/hero/HeroNewsletter.figma.ts",
+          "component": "Hero",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:2789": {
+          "name": "Hero Form",
+          "status": "in_sync",
+          "template": "src/figma/compositions/hero/HeroForm.figma.ts",
+          "component": "Hero",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:2888": {
+          "name": "Hero Image",
+          "status": "in_sync",
+          "template": "src/figma/compositions/hero/HeroImage.figma.ts",
+          "component": "Hero",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:2915": {
+          "name": "Hero (Slot)",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:2920": {
+          "name": "Footer",
+          "status": "in_sync",
+          "template": "src/figma/compositions/Footer.figma.ts",
+          "component": "Footer",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "Slot",
+              "reason": "Upstream Footer renders fixed links and does not expose a content slot."
+            },
+            {
+              "prop": "Title",
+              "reason": "Upstream Footer renders a fixed logo; no title-slot prop."
+            },
+            {
+              "prop": "Platform",
+              "reason": "Responsive layout is controlled by useMediaQuery."
+            }
+          ],
+          "fingerprint": null
+        },
+        "7:3080": {
+          "name": "AI Chatbot",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:3217": {
+          "name": "Header",
+          "status": "in_sync",
+          "template": "src/figma/compositions/header/Header.figma.ts",
+          "component": "Header",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "Platform",
+              "reason": "Responsive layout is controlled by useMediaQuery."
+            },
+            {
+              "prop": "State",
+              "reason": "Menu open state is internal to HeaderAuth, not a public prop."
+            }
+          ],
+          "fingerprint": null
+        },
+        "7:3311": {
+          "name": "Header Auth",
+          "status": "in_sync",
+          "template": "src/figma/compositions/header/HeaderAuth.figma.ts",
+          "component": "HeaderAuth",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "State",
+              "reason": "Authentication comes from AuthProvider, not a component prop."
+            }
+          ],
+          "fingerprint": null
+        },
+        "12:22": {
+          "name": "Radio Group",
+          "status": "in_sync",
+          "template": "src/figma/primitives/radio/RadioGroup.figma.ts",
+          "component": "RadioGroup",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "12:47": {
+          "name": "Checkbox Group",
+          "status": "in_sync",
+          "template": "src/figma/primitives/checkbox/CheckboxGroup.figma.ts",
+          "component": "CheckboxGroup",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "12:128": {
+          "name": "Menu Shortcut",
+          "status": "in_sync",
+          "template": "src/figma/primitives/menu/MenuShortcut.figma.ts",
+          "component": "MenuShortcut",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "12:186": {
+          "name": "_Component Annotation",
+          "status": "unmapped",
+          "issues": []
+        },
+        "12:206": {
+          "name": "_Component Note",
+          "status": "unmapped",
+          "issues": []
+        },
+        "12:207": {
+          "name": ".Slot",
+          "status": "unmapped",
+          "issues": []
+        },
+        "20:66": {
+          "name": "Icon Button Danger",
+          "status": "in_sync",
+          "template": "src/figma/primitives/IconButtonDanger.figma.ts",
+          "component": "DestructiveIconButton",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        }
+      }
+    },
+    "swift": {
+      "platform": "swift",
+      "label": "SwiftUI",
+      "counts": {
+        "in_sync": 129,
+        "drift": 0,
+        "unmapped": 0,
+        "orphan": 0
+      },
+      "iconConnections": 1722,
+      "duplicates": [],
+      "results": {
+        "3:129": {
+          "name": "Button",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseButton.figma.ts",
+          "component": "PulseButton",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:133": {
+          "name": "Icon Button",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseIconButton.figma.ts",
+          "component": "PulseIconButton",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:188": {
+          "name": "Button Group",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseButtonGroup.figma.ts",
+          "component": "PulseButtonGroup",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:234": {
+          "name": "Button Danger",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseButtonDanger.figma.ts",
+          "component": "PulseButtonDanger",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:7641": {
+          "name": "Examples / Home Page",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseExamplesHomePage.figma.ts",
+          "component": "PulseExamplesHomePage",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:8263": {
+          "name": "Examples/About",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseExamplesAbout.figma.ts",
+          "component": "PulseExamplesAbout",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:9066": {
+          "name": "Examples/Contact Us",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseExamplesContactUs.figma.ts",
+          "component": "PulseExamplesContactUs",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:9385": {
+          "name": "Examples/Pricing",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseExamplesPricing.figma.ts",
+          "component": "PulseExamplesPricing",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:10259": {
+          "name": "Examples/Waitlist",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseExamplesWaitlist.figma.ts",
+          "component": "PulseExamplesWaitlist",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:10507": {
+          "name": "Examples/Landing Page",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseExamplesLandingPage.figma.ts",
+          "component": "PulseExamplesLandingPage",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:11290": {
+          "name": "Examples/Article",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseExamplesArticle.figma.ts",
+          "component": "PulseExamplesArticle",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:11497": {
+          "name": "Examples/Shop",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseExamplesShop.figma.ts",
+          "component": "PulseExamplesShop",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:12330": {
+          "name": "Examples/Product Detail Page",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseExamplesProductDetailPage.figma.ts",
+          "component": "PulseExamplesProductDetailPage",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:13063": {
+          "name": "Examples/Portfolio",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseExamplesPortfolio.figma.ts",
+          "component": "PulseExamplesPortfolio",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:13458": {
+          "name": "Examples/AI Chat",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseExamplesAIChat.figma.ts",
+          "component": "PulseExamplesAIChat",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:13881": {
+          "name": "Examples/Slot",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseExamplesSlot.figma.ts",
+          "component": "PulseExamplesSlot",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14069": {
+          "name": "Accordion Item",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseAccordionItem.figma.ts",
+          "component": "PulseAccordionItem",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14082": {
+          "name": "Accordion",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseAccordion.figma.ts",
+          "component": "PulseAccordion",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14114": {
+          "name": "AI Sidebar",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseAISidebar.figma.ts",
+          "component": "PulseAISidebar",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14146": {
+          "name": "AI Chat -> Chat Response",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseAIChatChatResponse.figma.ts",
+          "component": "PulseAIChatChatResponse",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14150": {
+          "name": "AI Chat -> Code Block",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseAIChatCodeBlock.figma.ts",
+          "component": "PulseAIChatCodeBlock",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14155": {
+          "name": "AI -> Conversation",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseAIConversation.figma.ts",
+          "component": "PulseAIConversation",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14169": {
+          "name": "AI Chat -> User message",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseAIChatUserMessage.figma.ts",
+          "component": "PulseAIChatUserMessage",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14171": {
+          "name": "AI Chat Box",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseAIChatBox.figma.ts",
+          "component": "PulseAIChatBox",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14220": {
+          "name": "Avatar",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseAvatar.figma.ts",
+          "component": "PulseAvatar",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14245": {
+          "name": "Avatar Block",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseAvatarBlock.figma.ts",
+          "component": "PulseAvatarBlock",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14251": {
+          "name": "Avatar Group",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseAvatarGroup.figma.ts",
+          "component": "PulseAvatarGroup",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14397": {
+          "name": "Calendar",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseCalendar.figma.ts",
+          "component": "PulseCalendar",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14526": {
+          "name": "Calendar Button",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseCalendarButton.figma.ts",
+          "component": "PulseCalendarButton",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14541": {
+          "name": "Calendar Select Group",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseCalendarSelectGroup.figma.ts",
+          "component": "PulseCalendarSelectGroup",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14556": {
+          "name": "Calendar Month Field",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseCalendarMonthField.figma.ts",
+          "component": "PulseCalendarMonthField",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14575": {
+          "name": "Calendar Year Field",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseCalendarYearField.figma.ts",
+          "component": "PulseCalendarYearField",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14602": {
+          "name": "Card",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseCard.figma.ts",
+          "component": "PulseCard",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14703": {
+          "name": "Product Info Card",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseProductInfoCard.figma.ts",
+          "component": "PulseProductInfoCard",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14712": {
+          "name": "Testimonial Card",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseTestimonialCard.figma.ts",
+          "component": "PulseTestimonialCard",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14721": {
+          "name": "Stats Card",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseStatsCard.figma.ts",
+          "component": "PulseStatsCard",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14729": {
+          "name": "Review Card",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseReviewCard.figma.ts",
+          "component": "PulseReviewCard",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14752": {
+          "name": "Pricing Card",
+          "status": "in_sync",
+          "template": "code-connect/components/PulsePricingCard.figma.ts",
+          "component": "PulsePricingCard",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14867": {
+          "name": "Card (Slot)",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseCardSlot.figma.ts",
+          "component": "PulseCardSlot",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14893": {
+          "name": "Dialog Body",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseDialogBody.figma.ts",
+          "component": "PulseDialogBody",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:14931": {
+          "name": "Dialog",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseDialog.figma.ts",
+          "component": "PulseDialog",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "6:166": {
+          "name": "Checkbox Field",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseCheckboxField.figma.ts",
+          "component": "PulseCheckboxField",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "6:219": {
+          "name": "Date Picker Field",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseDatePickerField.figma.ts",
+          "component": "PulseDatePickerField",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "6:264": {
+          "name": "Date Input Field",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseDateInputField.figma.ts",
+          "component": "PulseDateInputField",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "6:327": {
+          "name": "Input Field",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseInputField.figma.ts",
+          "component": "PulseInputField",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "6:364": {
+          "name": "Radio Field",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseRadioField.figma.ts",
+          "component": "PulseRadioField",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "6:397": {
+          "name": "Select Field",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseSelectField.figma.ts",
+          "component": "PulseSelectField",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "6:466": {
+          "name": "Search",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseSearch.figma.ts",
+          "component": "PulseSearch",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "6:483": {
+          "name": "Slider Field",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseSliderField.figma.ts",
+          "component": "PulseSliderField",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "6:508": {
+          "name": "Switch Field",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseSwitchField.figma.ts",
+          "component": "PulseSwitchField",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "6:533": {
+          "name": "Textarea Field",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseTextareaField.figma.ts",
+          "component": "PulseTextareaField",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:53": {
+          "name": "Menu",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseMenu.figma.ts",
+          "component": "PulseMenu",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:111": {
+          "name": "Menu Header",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseMenuHeader.figma.ts",
+          "component": "PulseMenuHeader",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:116": {
+          "name": "Menu Heading",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseMenuHeading.figma.ts",
+          "component": "PulseMenuHeading",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:119": {
+          "name": "Menu Separator",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseMenuSeparator.figma.ts",
+          "component": "PulseMenuSeparator",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:121": {
+          "name": "Menu Item",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseMenuItem.figma.ts",
+          "component": "PulseMenuItem",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:206": {
+          "name": "Navigation Button",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseNavigationButton.figma.ts",
+          "component": "PulseNavigationButton",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:255": {
+          "name": "Navigation Button List",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseNavigationButtonList.figma.ts",
+          "component": "PulseNavigationButtonList",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:304": {
+          "name": "Navigation Pill List",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseNavigationPillList.figma.ts",
+          "component": "PulseNavigationPillList",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:335": {
+          "name": "Navigation Pill",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseNavigationPill.figma.ts",
+          "component": "PulseNavigationPill",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:449": {
+          "name": "Notification",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseNotification.figma.ts",
+          "component": "PulseNotification",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:530": {
+          "name": "Pagination",
+          "status": "in_sync",
+          "template": "code-connect/components/PulsePagination.figma.ts",
+          "component": "PulsePagination",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:561": {
+          "name": "Pagination Gap",
+          "status": "in_sync",
+          "template": "code-connect/components/PulsePaginationGap.figma.ts",
+          "component": "PulsePaginationGap",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:563": {
+          "name": "Pagination Next",
+          "status": "in_sync",
+          "template": "code-connect/components/PulsePaginationNext.figma.ts",
+          "component": "PulsePaginationNext",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:576": {
+          "name": "Pagination Previous",
+          "status": "in_sync",
+          "template": "code-connect/components/PulsePaginationPrevious.figma.ts",
+          "component": "PulsePaginationPrevious",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:589": {
+          "name": "Pagination Page",
+          "status": "in_sync",
+          "template": "code-connect/components/PulsePaginationPage.figma.ts",
+          "component": "PulsePaginationPage",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:598": {
+          "name": "Pagination List",
+          "status": "in_sync",
+          "template": "code-connect/components/PulsePaginationList.figma.ts",
+          "component": "PulsePaginationList",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:631": {
+          "name": "Tab",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseTab.figma.ts",
+          "component": "PulseTab",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:640": {
+          "name": "Tabs",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseTabs.figma.ts",
+          "component": "PulseTabs",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:654": {
+          "name": "Tag",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseTag.figma.ts",
+          "component": "PulseTag",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:735": {
+          "name": "Tag Toggle Group",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseTagToggleGroup.figma.ts",
+          "component": "PulseTagToggleGroup",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:754": {
+          "name": "Tag Toggle",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseTagToggle.figma.ts",
+          "component": "PulseTagToggle",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:779": {
+          "name": "Text Content Heading",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseTextContentHeading.figma.ts",
+          "component": "PulseTextContentHeading",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:786": {
+          "name": "Text Content Title",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseTextContentTitle.figma.ts",
+          "component": "PulseTextContentTitle",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:793": {
+          "name": "Text Link List",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseTextLinkList.figma.ts",
+          "component": "PulseTextLinkList",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:832": {
+          "name": "Text List",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseTextList.figma.ts",
+          "component": "PulseTextList",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:869": {
+          "name": "Text Price",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseTextPrice.figma.ts",
+          "component": "PulseTextPrice",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:880": {
+          "name": "Text Small",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseTextSmall.figma.ts",
+          "component": "PulseTextSmall",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:882": {
+          "name": "Text Code",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseTextCode.figma.ts",
+          "component": "PulseTextCode",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:884": {
+          "name": "Text Strong",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseTextStrong.figma.ts",
+          "component": "PulseTextStrong",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:886": {
+          "name": "Text Link",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseTextLink.figma.ts",
+          "component": "PulseTextLink",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:888": {
+          "name": "Text Emphasis",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseTextEmphasis.figma.ts",
+          "component": "PulseTextEmphasis",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:890": {
+          "name": "Text",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseText.figma.ts",
+          "component": "PulseText",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:892": {
+          "name": "Text Subheading",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseTextSubheading.figma.ts",
+          "component": "PulseTextSubheading",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:894": {
+          "name": "Text Heading",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseTextHeading.figma.ts",
+          "component": "PulseTextHeading",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:896": {
+          "name": "Text Subtitle",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseTextSubtitle.figma.ts",
+          "component": "PulseTextSubtitle",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:898": {
+          "name": "Text Title Page",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseTextTitlePage.figma.ts",
+          "component": "PulseTextTitlePage",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:900": {
+          "name": "Text Title Hero",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseTextTitleHero.figma.ts",
+          "component": "PulseTextTitleHero",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:902": {
+          "name": "Text List Item",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseTextListItem.figma.ts",
+          "component": "PulseTextListItem",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:904": {
+          "name": "Text Link List Item",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseTextLinkListItem.figma.ts",
+          "component": "PulseTextLinkListItem",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:931": {
+          "name": "Tooltip",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseTooltip.figma.ts",
+          "component": "PulseTooltip",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:1012": {
+          "name": "Form Register",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseFormRegister.figma.ts",
+          "component": "PulseFormRegister",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:1044": {
+          "name": "Form Log In",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseFormLogIn.figma.ts",
+          "component": "PulseFormLogIn",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:1065": {
+          "name": "Form Newsletter",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseFormNewsletter.figma.ts",
+          "component": "PulseFormNewsletter",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:1076": {
+          "name": "Form Contact",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseFormContact.figma.ts",
+          "component": "PulseFormContact",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:1108": {
+          "name": "Form Shipping",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseFormShipping.figma.ts",
+          "component": "PulseFormShipping",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:1150": {
+          "name": "Form (Slot)",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseFormSlot.figma.ts",
+          "component": "PulseFormSlot",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:1152": {
+          "name": "Form Forgot Password",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseFormForgotPassword.figma.ts",
+          "component": "PulseFormForgotPassword",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:1174": {
+          "name": "Card Grid Icon",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseCardGridIcon.figma.ts",
+          "component": "PulseCardGridIcon",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:1282": {
+          "name": "Card Grid Image",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseCardGridImage.figma.ts",
+          "component": "PulseCardGridImage",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:1381": {
+          "name": "Card Grid Content List",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseCardGridContentList.figma.ts",
+          "component": "PulseCardGridContentList",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:1474": {
+          "name": "Card Grid Pricing",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseCardGridPricing.figma.ts",
+          "component": "PulseCardGridPricing",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:1763": {
+          "name": "Card Grid Testimonials",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseCardGridTestimonials.figma.ts",
+          "component": "PulseCardGridTestimonials",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:1889": {
+          "name": "Card Grid Reviews",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseCardGridReviews.figma.ts",
+          "component": "PulseCardGridReviews",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:2048": {
+          "name": "Page Accordion",
+          "status": "in_sync",
+          "template": "code-connect/components/PulsePageAccordion.figma.ts",
+          "component": "PulsePageAccordion",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:2145": {
+          "name": "Page Product",
+          "status": "in_sync",
+          "template": "code-connect/components/PulsePageProduct.figma.ts",
+          "component": "PulsePageProduct",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:2306": {
+          "name": "Page Product Results",
+          "status": "in_sync",
+          "template": "code-connect/components/PulsePageProductResults.figma.ts",
+          "component": "PulsePageProductResults",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:2624": {
+          "name": "Page Newsletter",
+          "status": "in_sync",
+          "template": "code-connect/components/PulsePageNewsletter.figma.ts",
+          "component": "PulsePageNewsletter",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:2663": {
+          "name": "Panel Image Content",
+          "status": "in_sync",
+          "template": "code-connect/components/PulsePanelImageContent.figma.ts",
+          "component": "PulsePanelImageContent",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:2684": {
+          "name": "Panel Image Content Reverse",
+          "status": "in_sync",
+          "template": "code-connect/components/PulsePanelImageContentReverse.figma.ts",
+          "component": "PulsePanelImageContentReverse",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:2705": {
+          "name": "Panel Image",
+          "status": "in_sync",
+          "template": "code-connect/components/PulsePanelImage.figma.ts",
+          "component": "PulsePanelImage",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:2710": {
+          "name": "Panel Image Double",
+          "status": "in_sync",
+          "template": "code-connect/components/PulsePanelImageDouble.figma.ts",
+          "component": "PulsePanelImageDouble",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:2717": {
+          "name": "Hero Basic",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseHeroBasic.figma.ts",
+          "component": "PulseHeroBasic",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:2726": {
+          "name": "Hero Actions",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseHeroActions.figma.ts",
+          "component": "PulseHeroActions",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:2758": {
+          "name": "Hero Newsletter",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseHeroNewsletter.figma.ts",
+          "component": "PulseHeroNewsletter",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:2789": {
+          "name": "Hero Form",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseHeroForm.figma.ts",
+          "component": "PulseHeroForm",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:2888": {
+          "name": "Hero Image",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseHeroImage.figma.ts",
+          "component": "PulseHeroImage",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:2915": {
+          "name": "Hero (Slot)",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseHeroSlot.figma.ts",
+          "component": "PulseHeroSlot",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:2920": {
+          "name": "Footer",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseFooter.figma.ts",
+          "component": "PulseFooter",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:3080": {
+          "name": "AI Chatbot",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseAIChatbot.figma.ts",
+          "component": "PulseAIChatbot",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:3217": {
+          "name": "Header",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseHeader.figma.ts",
+          "component": "PulseHeader",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "7:3311": {
+          "name": "Header Auth",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseHeaderAuth.figma.ts",
+          "component": "PulseHeaderAuth",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "12:22": {
+          "name": "Radio Group",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseRadioGroup.figma.ts",
+          "component": "PulseRadioGroup",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "12:47": {
+          "name": "Checkbox Group",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseCheckboxGroup.figma.ts",
+          "component": "PulseCheckboxGroup",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "12:128": {
+          "name": "Menu Shortcut",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseMenuShortcut.figma.ts",
+          "component": "PulseMenuShortcut",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "12:186": {
+          "name": "_Component Annotation",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseComponentAnnotation.figma.ts",
+          "component": "PulseComponentAnnotation",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "12:206": {
+          "name": "_Component Note",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseComponentNote.figma.ts",
+          "component": "PulseComponentNote",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "12:207": {
+          "name": ".Slot",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseSlot.figma.ts",
+          "component": "PulseSlot",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "20:66": {
+          "name": "Icon Button Danger",
+          "status": "in_sync",
+          "template": "code-connect/components/PulseIconButtonDanger.figma.ts",
+          "component": "PulseIconButtonDanger",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        }
+      }
+    },
+    "react-native": {
+      "platform": "react-native",
+      "label": "React Native",
+      "counts": {
+        "in_sync": 5,
+        "drift": 0,
+        "unmapped": 124,
+        "orphan": 0
+      },
+      "iconConnections": 0,
+      "duplicates": [],
+      "results": {
+        "3:129": {
+          "name": "Button",
+          "status": "in_sync",
+          "template": "code-connect/Button.figma.ts",
+          "component": "Button",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:133": {
+          "name": "Icon Button",
+          "status": "in_sync",
+          "template": "code-connect/IconButton.figma.ts",
+          "component": "IconButton",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "5:188": {
+          "name": "Button Group",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:234": {
+          "name": "Button Danger",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:7641": {
+          "name": "Examples / Home Page",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:8263": {
+          "name": "Examples/About",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:9066": {
+          "name": "Examples/Contact Us",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:9385": {
+          "name": "Examples/Pricing",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:10259": {
+          "name": "Examples/Waitlist",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:10507": {
+          "name": "Examples/Landing Page",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:11290": {
+          "name": "Examples/Article",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:11497": {
+          "name": "Examples/Shop",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:12330": {
+          "name": "Examples/Product Detail Page",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:13063": {
+          "name": "Examples/Portfolio",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:13458": {
+          "name": "Examples/AI Chat",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:13881": {
+          "name": "Examples/Slot",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14069": {
+          "name": "Accordion Item",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14082": {
+          "name": "Accordion",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14114": {
+          "name": "AI Sidebar",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14146": {
+          "name": "AI Chat -> Chat Response",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14150": {
+          "name": "AI Chat -> Code Block",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14155": {
+          "name": "AI -> Conversation",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14169": {
+          "name": "AI Chat -> User message",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14171": {
+          "name": "AI Chat Box",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14220": {
+          "name": "Avatar",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14245": {
+          "name": "Avatar Block",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14251": {
+          "name": "Avatar Group",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14397": {
+          "name": "Calendar",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14526": {
+          "name": "Calendar Button",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14541": {
+          "name": "Calendar Select Group",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14556": {
+          "name": "Calendar Month Field",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14575": {
+          "name": "Calendar Year Field",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14602": {
+          "name": "Card",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14703": {
+          "name": "Product Info Card",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14712": {
+          "name": "Testimonial Card",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14721": {
+          "name": "Stats Card",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14729": {
+          "name": "Review Card",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14752": {
+          "name": "Pricing Card",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14867": {
+          "name": "Card (Slot)",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14893": {
+          "name": "Dialog Body",
+          "status": "unmapped",
+          "issues": []
+        },
+        "5:14931": {
+          "name": "Dialog",
+          "status": "unmapped",
+          "issues": []
+        },
+        "6:166": {
+          "name": "Checkbox Field",
+          "status": "unmapped",
+          "issues": []
+        },
+        "6:219": {
+          "name": "Date Picker Field",
+          "status": "unmapped",
+          "issues": []
+        },
+        "6:264": {
+          "name": "Date Input Field",
+          "status": "unmapped",
+          "issues": []
+        },
+        "6:327": {
+          "name": "Input Field",
+          "status": "in_sync",
+          "template": "code-connect/InputField.figma.ts",
+          "component": "InputField",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "6:364": {
+          "name": "Radio Field",
+          "status": "unmapped",
+          "issues": []
+        },
+        "6:397": {
+          "name": "Select Field",
+          "status": "unmapped",
+          "issues": []
+        },
+        "6:466": {
+          "name": "Search",
+          "status": "unmapped",
+          "issues": []
+        },
+        "6:483": {
+          "name": "Slider Field",
+          "status": "unmapped",
+          "issues": []
+        },
+        "6:508": {
+          "name": "Switch Field",
+          "status": "in_sync",
+          "template": "code-connect/SwitchField.figma.ts",
+          "component": "SwitchField",
+          "issues": [],
+          "allowed": [],
+          "fingerprint": null
+        },
+        "6:533": {
+          "name": "Textarea Field",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:53": {
+          "name": "Menu",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:111": {
+          "name": "Menu Header",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:116": {
+          "name": "Menu Heading",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:119": {
+          "name": "Menu Separator",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:121": {
+          "name": "Menu Item",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:206": {
+          "name": "Navigation Button",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:255": {
+          "name": "Navigation Button List",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:304": {
+          "name": "Navigation Pill List",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:335": {
+          "name": "Navigation Pill",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:449": {
+          "name": "Notification",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:530": {
+          "name": "Pagination",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:561": {
+          "name": "Pagination Gap",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:563": {
+          "name": "Pagination Next",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:576": {
+          "name": "Pagination Previous",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:589": {
+          "name": "Pagination Page",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:598": {
+          "name": "Pagination List",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:631": {
+          "name": "Tab",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:640": {
+          "name": "Tabs",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:654": {
+          "name": "Tag",
+          "status": "in_sync",
+          "template": "code-connect/Tag.figma.ts",
+          "component": "Tag",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "State",
+              "reason": "Hover は React Native では実行時の押下状態で表すため、props にしない"
+            }
+          ],
+          "fingerprint": null
+        },
+        "7:735": {
+          "name": "Tag Toggle Group",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:754": {
+          "name": "Tag Toggle",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:779": {
+          "name": "Text Content Heading",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:786": {
+          "name": "Text Content Title",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:793": {
+          "name": "Text Link List",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:832": {
+          "name": "Text List",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:869": {
+          "name": "Text Price",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:880": {
+          "name": "Text Small",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:882": {
+          "name": "Text Code",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:884": {
+          "name": "Text Strong",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:886": {
+          "name": "Text Link",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:888": {
+          "name": "Text Emphasis",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:890": {
+          "name": "Text",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:892": {
+          "name": "Text Subheading",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:894": {
+          "name": "Text Heading",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:896": {
+          "name": "Text Subtitle",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:898": {
+          "name": "Text Title Page",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:900": {
+          "name": "Text Title Hero",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:902": {
+          "name": "Text List Item",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:904": {
+          "name": "Text Link List Item",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:931": {
+          "name": "Tooltip",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:1012": {
+          "name": "Form Register",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:1044": {
+          "name": "Form Log In",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:1065": {
+          "name": "Form Newsletter",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:1076": {
+          "name": "Form Contact",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:1108": {
+          "name": "Form Shipping",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:1150": {
+          "name": "Form (Slot)",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:1152": {
+          "name": "Form Forgot Password",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:1174": {
+          "name": "Card Grid Icon",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:1282": {
+          "name": "Card Grid Image",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:1381": {
+          "name": "Card Grid Content List",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:1474": {
+          "name": "Card Grid Pricing",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:1763": {
+          "name": "Card Grid Testimonials",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:1889": {
+          "name": "Card Grid Reviews",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:2048": {
+          "name": "Page Accordion",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:2145": {
+          "name": "Page Product",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:2306": {
+          "name": "Page Product Results",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:2624": {
+          "name": "Page Newsletter",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:2663": {
+          "name": "Panel Image Content",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:2684": {
+          "name": "Panel Image Content Reverse",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:2705": {
+          "name": "Panel Image",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:2710": {
+          "name": "Panel Image Double",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:2717": {
+          "name": "Hero Basic",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:2726": {
+          "name": "Hero Actions",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:2758": {
+          "name": "Hero Newsletter",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:2789": {
+          "name": "Hero Form",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:2888": {
+          "name": "Hero Image",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:2915": {
+          "name": "Hero (Slot)",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:2920": {
+          "name": "Footer",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:3080": {
+          "name": "AI Chatbot",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:3217": {
+          "name": "Header",
+          "status": "unmapped",
+          "issues": []
+        },
+        "7:3311": {
+          "name": "Header Auth",
+          "status": "unmapped",
+          "issues": []
+        },
+        "12:22": {
+          "name": "Radio Group",
+          "status": "unmapped",
+          "issues": []
+        },
+        "12:47": {
+          "name": "Checkbox Group",
+          "status": "unmapped",
+          "issues": []
+        },
+        "12:128": {
+          "name": "Menu Shortcut",
+          "status": "unmapped",
+          "issues": []
+        },
+        "12:186": {
+          "name": "_Component Annotation",
+          "status": "unmapped",
+          "issues": []
+        },
+        "12:206": {
+          "name": "_Component Note",
+          "status": "unmapped",
+          "issues": []
+        },
+        "12:207": {
+          "name": ".Slot",
+          "status": "unmapped",
+          "issues": []
+        },
+        "20:66": {
+          "name": "Icon Button Danger",
+          "status": "unmapped",
+          "issues": []
+        }
+      }
+    }
+  },
+  "checkedAt": "2026-12-14T06:58:38.818Z"
+}

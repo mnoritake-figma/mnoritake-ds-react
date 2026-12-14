@@ -1,0 +1,38 @@
+name: ds-sync PR check (React)
+
+# テンプレートや部品を触る PR で、Figma のスナップショットと突き合わせる。
+# main の照合結果（sync/state/report.json）より不一致が増えたときだけ落とす（ラチェット）。
+# トークン不要: Figma 側はスナップショットを読むだけ。
+
+on:
+  pull_request:
+    paths:
+      - "src/figma/**"
+      - "src/ui/**"
+      - "figma.config.json"
+      - "docs/code-connect/property-limitations.json"
+      - "sync/**"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: mnoritake-figma/mnoritake-ds-swift
+          path: .platforms/swift
+      - uses: actions/checkout@v4
+        with:
+          repository: mnoritake-figma/mnoritake-ds-reactNative
+          path: .platforms/react-native
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --prefix sync
+      # チェッカー自身のテスト（差分を起こして反応を見る 9 場面）
+      - run: node sync/test/scenarios.mjs --swift .platforms/swift --rn .platforms/react-native
+      - run: node sync/ds-sync.mjs pr-check --platform react --dir .

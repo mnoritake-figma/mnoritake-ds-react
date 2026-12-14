@@ -1,0 +1,27 @@
+{
+  "fileKey": "KvZojcUkOfHSSBIixVHjbg",
+  "fileUrl": "https://www.figma.com/design/KvZojcUkOfHSSBIixVHjbg",
+  "platforms": [
+    {
+      "id": "react",
+      "name": "React",
+      "repo": "mnoritake-figma/mnoritake-ds-react",
+      "figmaConfig": "figma.config.json",
+      "allowlist": "docs/code-connect/property-limitations.json"
+    },
+    {
+      "id": "swift",
+      "name": "SwiftUI",
+      "repo": "mnoritake-figma/mnoritake-ds-swift",
+      "figmaConfig": "figma.config.json",
+      "allowlist": "ds-sync.allow.json"
+    },
+    {
+      "id": "react-native",
+      "name": "React Native",
+      "repo": "mnoritake-figma/mnoritake-ds-reactNative",
+      "figmaConfig": "figma.config.json",
+      "allowlist": "ds-sync.allow.json"
+    }
+  ]
+}
