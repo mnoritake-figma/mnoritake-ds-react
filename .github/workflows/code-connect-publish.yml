@@ -20,6 +20,7 @@ on:
 
 permissions:
   contents: read
+  issues: write # 画面で付けた接続があれば Issue にする
 
 jobs:
   publish:
@@ -32,6 +33,7 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - name: publish
+        id: publish
         env:
           FIGMA_ACCESS_TOKEN: ${{ secrets.FIGMA_ACCESS_TOKEN }}
         run: |
@@ -39,4 +41,10 @@ jobs:
             echo "::notice::FIGMA_ACCESS_TOKEN が無いので公開を飛ばします" | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          npx figma connect publish --exit-on-unreadable-files ${{ inputs.force && '--force' || '' }}
+          set -o pipefail
+          npx figma connect publish --exit-on-unreadable-files ${{ inputs.force && '--force' || '' }} 2>&1 | tee publish.log
+      - name: 画面で付けた接続を確かめる
+        if: always() && steps.publish.outcome == 'success'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node sync/scripts/ui-mappings.mjs publish.log

@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { checkPlatform, describeIssue, regressions, STATUS } from "./lib/check.mjs";
-import { diffSnapshots, fetchSnapshot, snapshotFromCaptures } from "./lib/figma.mjs";
+import { diffSnapshots, fetchPublished, fetchSnapshot, publishIndex, snapshotFromCaptures } from "./lib/figma.mjs";
 import { buildManifest } from "./lib/templates.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -13,6 +13,7 @@ const config = JSON.parse(fs.readFileSync(path.join(here, "platforms.json"), "ut
 const stateDir = path.join(here, "state");
 const snapshotPath = path.join(stateDir, "figma-snapshot.json");
 const reportPath = path.join(stateDir, "report.json");
+const publishIndexPath = path.join(stateDir, "publish-index.json");
 
 const args = process.argv.slice(2);
 const command = args[0];
@@ -73,6 +74,39 @@ async function snapshotCommand() {
   summary(lines.join("\n"));
   if (changed || !previous) writeJson(snapshotPath, next);
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `changed=${changed > 0 || !previous}\n`);
+}
+
+/**
+ * Hourly check that replaces a webhook: compare the publish time of every published component
+ * with the last run. Writes `changed=true|false` to GITHUB_OUTPUT; the workflow stops when false.
+ */
+async function pollCommand() {
+  const token = process.env.FIGMA_TOKEN;
+  const output = (v) => process.env.GITHUB_OUTPUT && fs.appendFileSync(process.env.GITHUB_OUTPUT, `changed=${v}\n`);
+  if (!token) {
+    summary("::notice::FIGMA_TOKEN が無いので、公開の有無を確かめられません。照合は続けます。");
+    return output(true);
+  }
+  const published = await fetchPublished({ fileKey: config.fileKey, token });
+  const previous = readJson(publishIndexPath);
+  const next = publishIndex(published);
+  const names = Object.fromEntries(published.map((p) => [p.id, p.name]));
+  const ids = new Set([...Object.keys(next), ...Object.keys(previous ?? {})]);
+  const changed = [...ids].filter((id) => previous?.[id] !== next[id]);
+  if (previous && !changed.length) {
+    summary(`### 公開の確認\n前回から公開に変化はありません（公開済み ${published.length} 件）。照合は飛ばします。`);
+    return output(false);
+  }
+  const label = (id) => (!(id in next) ? "公開をやめた" : !previous?.[id] ? "新しく公開" : "公開し直した");
+  summary(
+    [
+      "### 公開の確認",
+      previous ? `前回から ${changed.length} 件の公開に変化があります。照合します。` : "初回なので、照合します。",
+      ...(previous ? changed.slice(0, 50).map((id) => `- ${label(id)}: ${names[id] ?? id} (${id}) ${next[id] ?? ""}`) : []),
+    ].join("\n"),
+  );
+  writeJson(publishIndexPath, next);
+  output(true);
 }
 
 function checkAll() {
@@ -142,6 +176,7 @@ function prCheckCommand() {
 }
 
 const commands = {
+  poll: pollCommand,
   snapshot: snapshotCommand,
   check: checkCommand,
   "pr-check": prCheckCommand,

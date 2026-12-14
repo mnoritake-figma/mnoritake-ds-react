@@ -212,4 +212,66 @@ await scenario("10. REST: 未公開でもテンプレートが指す部品は読
   }
 });
 
+await scenario("11. 毎時の確認: 公開日時が変わった部品だけを拾い、変化が無ければ照合に進まない", async () => {
+  const { fetchPublished, publishIndex } = await import("../lib/figma.mjs");
+  const meta = (updated) => ({
+    component_sets: [
+      { node_id: "3:129", key: "a", name: "Button", updated_at: updated, containing_frame: { pageName: "Buttons" } },
+      { node_id: "9:1", key: "i", name: "Icon Set", updated_at: "x", containing_frame: { pageName: "Icons" } },
+    ],
+    components: [
+      { node_id: "3:130", key: "v", name: "Variant=Primary", updated_at: "x", containing_frame: { containingStateGroup: { nodeId: "3:129" } } },
+      { node_id: "7:931", key: "t", name: "Tooltip", updated_at: "2026-12-01", containing_frame: { pageName: "Tooltip" } },
+    ],
+  });
+  const realFetch = globalThis.fetch;
+  let updated = "2026-12-01";
+  globalThis.fetch = async (url) => {
+    const m = meta(updated);
+    return new Response(JSON.stringify({ meta: url.endsWith("/component_sets") ? { component_sets: m.component_sets } : { components: m.components } }));
+  };
+  try {
+    const first = publishIndex(await fetchPublished({ fileKey: "f", token: "t" }));
+    assert.deepEqual(Object.keys(first), ["3:129", "7:931"], "アイコンのページと、セットの中のバリアントは数えない");
+    const same = publishIndex(await fetchPublished({ fileKey: "f", token: "t" }));
+    assert.deepEqual(same, first);
+    updated = "2026-12-14";
+    const next = publishIndex(await fetchPublished({ fileKey: "f", token: "t" }));
+    assert.deepEqual(Object.keys(next).filter((id) => next[id] !== first[id]), ["3:129"]);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+await scenario("12. 公開ログ: 画面で付けた接続を拾い、IconButton をアイコンと取り違えない", async () => {
+  const { parseUiMappingWarning, syncUiMappingIssue } = await import("../lib/ui-mappings.mjs");
+  const log = fs.readFileSync(path.join(here, "fixtures", "publish-ui-warning.log"), "utf8");
+  const found = parseUiMappingWarning(log);
+  assert.equal(found.label, "React");
+  assert.deepEqual(found.nodes.map((n) => n.nodeId), ["6:533", "6:508", "6:483", "5:133", "5:683"]);
+  assert.equal(parseUiMappingWarning("Successfully uploaded to Figma, for React:\n-> Button https://x?node-id=3-129\n"), null);
+
+  const issues = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    if (init.method === "GET") return new Response(JSON.stringify(issues.filter((i) => i.state === "open")));
+    if (init.method === "POST" && url.endsWith("/issues")) issues.push({ number: issues.length + 1, state: "open", ...JSON.parse(init.body) });
+    if (init.method === "PATCH") Object.assign(issues[Number(url.split("/").pop()) - 1], JSON.parse(init.body));
+    return new Response("{}", { status: 200 });
+  };
+  process.env.GITHUB_TOKEN = "test";
+  try {
+    const icons = new Set(["5:683"]);
+    assert.equal(await syncUiMappingIssue({ repo: "o/r", label: "React", found, icons }), "opened");
+    assert.match(issues[0].body, /### 部品（4 件）[\s\S]*IconButton[\s\S]*### アイコン（1 件）\nIconActivity/);
+    assert.equal(await syncUiMappingIssue({ repo: "o/r", label: "React", found, icons }), "updated");
+    assert.equal(issues.length, 1);
+    assert.equal(await syncUiMappingIssue({ repo: "o/r", label: "React", found: null, icons }), "closed");
+    assert.equal(issues[0].state, "closed");
+  } finally {
+    globalThis.fetch = realFetch;
+    delete process.env.GITHUB_TOKEN;
+  }
+});
+
 console.log(results.join("\n"));

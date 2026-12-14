@@ -69,22 +69,34 @@ async function get(path, token) {
  * set. Components on the pages named in `skipPages` (icons by default) are left out: icons are
  * connected in bulk and have no properties to drift.
  */
-export async function fetchSnapshot({ fileKey, token, skipPages = ["Icons"], templateIds = [] }) {
+/**
+ * Published component sets, plus published components outside a set, with their last publish
+ * time. Two API calls; this is what the hourly check compares to decide whether to go further.
+ */
+export async function fetchPublished({ fileKey, token, skipPages = ["Icons"] }) {
   const sets = (await get(`/v1/files/${fileKey}/component_sets`, token)).meta.component_sets ?? [];
   const comps = (await get(`/v1/files/${fileKey}/components`, token)).meta.components ?? [];
   const onSkippedPage = (c) => skipPages.includes(c.containing_frame?.pageName);
-  const targets = [
-    ...sets.filter((s) => !onSkippedPage(s)).map((s) => ({ id: s.node_id, key: s.key })),
+  return [
+    ...sets.filter((s) => !onSkippedPage(s)),
     ...comps
       // A variant inside a set is reported under its set; REST has used both field names.
       .filter((c) => !(c.containing_frame?.containingComponentSet ?? c.containing_frame?.containingStateGroup))
-      .filter((c) => !onSkippedPage(c))
-      .map((c) => ({ id: c.node_id, key: c.key })),
-  ];
+      .filter((c) => !onSkippedPage(c)),
+  ].map((c) => ({ id: c.node_id, key: c.key, name: c.name, updatedAt: c.updated_at }));
+}
+
+/** { nodeId: updated_at } of what is published, sorted, for change detection between runs. */
+export function publishIndex(published) {
+  return Object.fromEntries(published.map((p) => [p.id, p.updatedAt ?? null]).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+}
+
+export async function fetchSnapshot({ fileKey, token, skipPages = ["Icons"], templateIds = [], published }) {
+  const targets = (published ?? (await fetchPublished({ fileKey, token, skipPages }))).map((p) => ({ id: p.id, key: p.key }));
   // Templates can point at components that are not published (hidden "_" / "." components, or
   // sets not yet published). Read those nodes directly so they are not mistaken for deletions.
-  const published = new Set(targets.map((t) => t.id));
-  for (const id of templateIds) if (!published.has(id)) targets.push({ id, key: null });
+  const publishedIds = new Set(targets.map((t) => t.id));
+  for (const id of templateIds) if (!publishedIds.has(id)) targets.push({ id, key: null });
   const components = {};
   for (let i = 0; i < targets.length; i += 50) {
     const chunk = targets.slice(i, i + 50);
@@ -95,7 +107,7 @@ export async function fetchSnapshot({ fileKey, token, skipPages = ["Icons"], tem
       if (!doc || (doc.type !== "COMPONENT" && doc.type !== "COMPONENT_SET")) continue; // really gone
       components[t.id] = {
         ...makeComponent({ name: doc.name, key: t.key ?? undefined, properties: doc.componentPropertyDefinitions }),
-        published: published.has(t.id),
+        published: publishedIds.has(t.id),
       };
     }
   }
