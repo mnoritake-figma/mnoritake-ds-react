@@ -293,6 +293,15 @@
               "reason": "Size is obtained from the nested Text Price instance; no Device prop exists."
             }
           ],
+          "notes": [
+            {
+              "kind": "code_value_extra",
+              "prop": "variant",
+              "values": [
+                "default"
+              ]
+            }
+          ],
           "fingerprint": null
         },
         "5:14867": {
@@ -837,6 +846,32 @@
           "component": "Tooltip",
           "issues": [],
           "allowed": [],
+          "notes": [
+            {
+              "kind": "code_value_extra",
+              "prop": "placement",
+              "values": [
+                "end",
+                "start",
+                "bottom right",
+                "bottom left",
+                "bottom start",
+                "bottom end",
+                "top left",
+                "top right",
+                "top start",
+                "top end",
+                "left top",
+                "left bottom",
+                "start top",
+                "start bottom",
+                "right top",
+                "right bottom",
+                "end top",
+                "end bottom"
+              ]
+            }
+          ],
           "fingerprint": null
         },
         "7:1012": {
@@ -905,6 +940,17 @@
           "component": "Section",
           "issues": [],
           "allowed": [],
+          "notes": [
+            {
+              "kind": "code_value_extra",
+              "prop": "padding",
+              "values": [
+                "1600",
+                "800",
+                "4000"
+              ]
+            }
+          ],
           "fingerprint": null
         },
         "7:1282": {
@@ -914,6 +960,17 @@
           "component": "Section",
           "issues": [],
           "allowed": [],
+          "notes": [
+            {
+              "kind": "code_value_extra",
+              "prop": "padding",
+              "values": [
+                "1600",
+                "800",
+                "4000"
+              ]
+            }
+          ],
           "fingerprint": null
         },
         "7:1381": {
@@ -923,6 +980,17 @@
           "component": "Section",
           "issues": [],
           "allowed": [],
+          "notes": [
+            {
+              "kind": "code_value_extra",
+              "prop": "padding",
+              "values": [
+                "1600",
+                "800",
+                "4000"
+              ]
+            }
+          ],
           "fingerprint": null
         },
         "7:1474": {
@@ -932,6 +1000,17 @@
           "component": "Section",
           "issues": [],
           "allowed": [],
+          "notes": [
+            {
+              "kind": "code_value_extra",
+              "prop": "padding",
+              "values": [
+                "1600",
+                "800",
+                "4000"
+              ]
+            }
+          ],
           "fingerprint": null
         },
         "7:1763": {
@@ -941,6 +1020,17 @@
           "component": "Section",
           "issues": [],
           "allowed": [],
+          "notes": [
+            {
+              "kind": "code_value_extra",
+              "prop": "padding",
+              "values": [
+                "1600",
+                "800",
+                "4000"
+              ]
+            }
+          ],
           "fingerprint": null
         },
         "7:1889": {
@@ -950,6 +1040,17 @@
           "component": "Section",
           "issues": [],
           "allowed": [],
+          "notes": [
+            {
+              "kind": "code_value_extra",
+              "prop": "padding",
+              "values": [
+                "1600",
+                "800",
+                "4000"
+              ]
+            }
+          ],
           "fingerprint": null
         },
         "7:2048": {
@@ -959,6 +1060,17 @@
           "component": "Section",
           "issues": [],
           "allowed": [],
+          "notes": [
+            {
+              "kind": "code_value_extra",
+              "prop": "padding",
+              "values": [
+                "800",
+                "1200",
+                "4000"
+              ]
+            }
+          ],
           "fingerprint": null
         },
         "7:2145": {
@@ -968,6 +1080,17 @@
           "component": "Section",
           "issues": [],
           "allowed": [],
+          "notes": [
+            {
+              "kind": "code_value_extra",
+              "prop": "padding",
+              "values": [
+                "800",
+                "1200",
+                "4000"
+              ]
+            }
+          ],
           "fingerprint": null
         },
         "7:2306": {
@@ -977,6 +1100,17 @@
           "component": "Section",
           "issues": [],
           "allowed": [],
+          "notes": [
+            {
+              "kind": "code_value_extra",
+              "prop": "padding",
+              "values": [
+                "800",
+                "1200",
+                "4000"
+              ]
+            }
+          ],
           "fingerprint": null
         },
         "7:2624": {
@@ -986,6 +1120,17 @@
           "component": "Section",
           "issues": [],
           "allowed": [],
+          "notes": [
+            {
+              "kind": "code_value_extra",
+              "prop": "padding",
+              "values": [
+                "800",
+                "1200",
+                "4000"
+              ]
+            }
+          ],
           "fingerprint": null
         },
         "7:2663": {
@@ -1031,6 +1176,17 @@
           "component": "Hero",
           "issues": [],
           "allowed": [],
+          "notes": [
+            {
+              "kind": "code_value_extra",
+              "prop": "padding",
+              "values": [
+                "800",
+                "1200",
+                "4000"
+              ]
+            }
+          ],
           "fingerprint": null
         },
         "7:2726": {
@@ -1040,6 +1196,17 @@
           "component": "Hero",
           "issues": [],
           "allowed": [],
+          "notes": [
+            {
+              "kind": "code_value_extra",
+              "prop": "padding",
+              "values": [
+                "800",
+                "1200",
+                "4000"
+              ]
+            }
+          ],
           "fingerprint": null
         },
         "7:2758": {
@@ -1049,6 +1216,17 @@
           "component": "Hero",
           "issues": [],
           "allowed": [],
+          "notes": [
+            {
+              "kind": "code_value_extra",
+              "prop": "padding",
+              "values": [
+                "800",
+                "1200",
+                "4000"
+              ]
+            }
+          ],
           "fingerprint": null
         },
         "7:2789": {
@@ -1058,6 +1236,17 @@
           "component": "Hero",
           "issues": [],
           "allowed": [],
+          "notes": [
+            {
+              "kind": "code_value_extra",
+              "prop": "padding",
+              "values": [
+                "800",
+                "1200",
+                "4000"
+              ]
+            }
+          ],
           "fingerprint": null
         },
         "7:2888": {
@@ -1067,6 +1256,17 @@
           "component": "Hero",
           "issues": [],
           "allowed": [],
+          "notes": [
+            {
+              "kind": "code_value_extra",
+              "prop": "padding",
+              "values": [
+                "800",
+                "1200",
+                "4000"
+              ]
+            }
+          ],
           "fingerprint": null
         },
         "7:2915": {
@@ -3069,5 +3269,5 @@
       }
     }
   },
-  "checkedAt": "2026-12-14T09:58:22.507Z"
+  "checkedAt": "2026-12-14T10:12:16.605Z"
 }
