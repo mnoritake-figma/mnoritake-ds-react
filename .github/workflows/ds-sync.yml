@@ -62,7 +62,7 @@ jobs:
 
       - name: Figma のスナップショットを取り直す
         id: snapshot
-        run: node sync/ds-sync.mjs snapshot
+        run: node sync/ds-sync.mjs snapshot --repo swift=.platforms/swift --repo react-native=.platforms/react-native
         env:
           FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN || vars.FIGMA_TOKEN }}
 

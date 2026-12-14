@@ -50,7 +50,12 @@ async function snapshotCommand() {
   if (opt("from-captures")) {
     next = snapshotFromCaptures({ fileKey: config.fileKey, files: opt("from-captures").split(",") });
   } else if (token) {
-    next = await fetchSnapshot({ fileKey: config.fileKey, token });
+    // Node ids every platform's templates point at, so unpublished targets are read too.
+    const dirs = repoDirs();
+    const templateIds = config.platforms
+      .filter((p) => dirs[p.id] && fs.existsSync(dirs[p.id]))
+      .flatMap((p) => Object.keys(buildManifest({ repoDir: dirs[p.id], platform: p }).templates));
+    next = await fetchSnapshot({ fileKey: config.fileKey, token, templateIds: [...new Set(templateIds)] });
   } else {
     summary("::notice::FIGMA_TOKEN が無いので、保存済みのスナップショットをそのまま使います。");
     return;
@@ -60,7 +65,7 @@ async function snapshotCommand() {
   const name = (id) => next.components[id]?.name ?? previous?.components?.[id]?.name ?? id;
   const lines = [
     `### Figma スナップショット（${next.source}）`,
-    `部品 ${Object.keys(next.components).length} 件。前回からの変化: 追加 ${diff.added.length} / 削除 ${diff.removed.length} / 変更 ${diff.changed.length}`,
+    `部品 ${Object.keys(next.components).length} 件（うちライブラリ未公開 ${Object.values(next.components).filter((c) => c.published === false).length} 件）。前回からの変化: 追加 ${diff.added.length} / 削除 ${diff.removed.length} / 変更 ${diff.changed.length}`,
     ...diff.added.map((id) => `- 追加: ${name(id)} (${id})`),
     ...diff.removed.map((id) => `- 削除: ${name(id)} (${id})`),
     ...diff.changed.map((id) => `- 変更: ${name(id)} (${id})`),

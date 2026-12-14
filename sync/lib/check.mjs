@@ -21,7 +21,7 @@ export function checkPlatform({ snapshot, manifest }) {
   for (const [id, fig] of Object.entries(snapshot.components)) {
     const t = manifest.templates[id];
     if (!t) {
-      results[id] = { name: fig.name, status: "unmapped", issues: [] };
+      results[id] = { name: fig.name, status: "unmapped", issues: [], ...(fig.published === false ? { unpublished: true } : {}) };
       continue;
     }
     const allow = { ...(manifest.allow[fig.name] ?? {}), ...(manifest.allow[id] ?? {}) };
@@ -51,6 +51,7 @@ export function checkPlatform({ snapshot, manifest }) {
     results[id] = {
       name: fig.name,
       status: issues.length ? "drift" : "in_sync",
+      ...(fig.published === false ? { unpublished: true } : {}),
       template: t.template,
       component: t.component,
       issues,

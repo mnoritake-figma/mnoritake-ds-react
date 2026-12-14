@@ -44,6 +44,7 @@ export function rowFor({ id, config, report, snapshot }) {
     for (const i of r.issues ?? []) details.push(`${p.name}: ${describeIssue(i).replaceAll("`", "")}`);
     for (const a of r.allowed ?? []) allowed.push(`${p.name}: ${a.prop}（${a.reason}）`);
   }
+  if (snapshot?.components?.[id]?.published === false) details.unshift("Figma: ライブラリに未公開（ファイルにはある）");
   const machine = { name, ...props, details, allowed, figmaHash: snapshot?.components?.[id]?.hash ?? "" };
   return { name, props, details, allowed, key: hash(machine) };
 }

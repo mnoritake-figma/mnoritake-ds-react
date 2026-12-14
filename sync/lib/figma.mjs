@@ -69,7 +69,7 @@ async function get(path, token) {
  * set. Components on the pages named in `skipPages` (icons by default) are left out: icons are
  * connected in bulk and have no properties to drift.
  */
-export async function fetchSnapshot({ fileKey, token, skipPages = ["Icons"] }) {
+export async function fetchSnapshot({ fileKey, token, skipPages = ["Icons"], templateIds = [] }) {
   const sets = (await get(`/v1/files/${fileKey}/component_sets`, token)).meta.component_sets ?? [];
   const comps = (await get(`/v1/files/${fileKey}/components`, token)).meta.components ?? [];
   const onSkippedPage = (c) => skipPages.includes(c.containing_frame?.pageName);
@@ -81,6 +81,10 @@ export async function fetchSnapshot({ fileKey, token, skipPages = ["Icons"] }) {
       .filter((c) => !onSkippedPage(c))
       .map((c) => ({ id: c.node_id, key: c.key })),
   ];
+  // Templates can point at components that are not published (hidden "_" / "." components, or
+  // sets not yet published). Read those nodes directly so they are not mistaken for deletions.
+  const published = new Set(targets.map((t) => t.id));
+  for (const id of templateIds) if (!published.has(id)) targets.push({ id, key: null });
   const components = {};
   for (let i = 0; i < targets.length; i += 50) {
     const chunk = targets.slice(i, i + 50);
@@ -88,8 +92,11 @@ export async function fetchSnapshot({ fileKey, token, skipPages = ["Icons"] }) {
     const data = await get(`/v1/files/${fileKey}/nodes?ids=${encodeURIComponent(ids)}&depth=1`, token);
     for (const t of chunk) {
       const doc = data.nodes?.[t.id]?.document;
-      if (!doc) continue;
-      components[t.id] = makeComponent({ name: doc.name, key: t.key, properties: doc.componentPropertyDefinitions });
+      if (!doc || (doc.type !== "COMPONENT" && doc.type !== "COMPONENT_SET")) continue; // really gone
+      components[t.id] = {
+        ...makeComponent({ name: doc.name, key: t.key ?? undefined, properties: doc.componentPropertyDefinitions }),
+        published: published.has(t.id),
+      };
     }
   }
   return { fileKey, source: "rest", fetchedAt: new Date().toISOString(), components: sortById(components) };

@@ -115,7 +115,8 @@ await scenario("7. 許容リストに理由を書いた差分は「一致」の�
 await scenario("8. Notion: 同期キーが同じ行は書き換えず、変わった行だけ更新する", async () => {
   const { rowFor, syncNotion } = await import("../lib/notion.mjs");
   const report = { checkedAt: "2026-12-14T00:00:00Z", platforms: checkAll(snapshot) };
-  const rows = Object.keys(snapshot.components).map((id, n) => ({
+  const ids = [...new Set([...Object.keys(snapshot.components), ...Object.values(report.platforms).flatMap((r) => Object.keys(r.results))])];
+  const rows = ids.map((id, n) => ({
     id: `page-${n}`,
     properties: {
       "Node ID": { rich_text: [{ plain_text: id }] },
@@ -137,7 +138,7 @@ await scenario("8. Notion: 同期キーが同じ行は書き換えず、変わ�
     delete process.env.NOTION_TOKEN;
     delete process.env.NOTION_DATA_SOURCE_ID;
   }
-  assert.deepEqual(calls, ["POST /v1/data_sources/ds/query", "PATCH /v1/pages/page-" + Object.keys(snapshot.components).indexOf(TAG)]);
+  assert.deepEqual(calls, ["POST /v1/data_sources/ds/query", "PATCH /v1/pages/page-" + ids.indexOf(TAG)]);
 });
 
 await scenario("9. Issue: 不一致で起票し、同じ不一致では二重に起票せず、一致したら閉じる", async () => {
@@ -174,6 +175,40 @@ await scenario("9. Issue: 不一致で起票し、同じ不一致では二重に
   } finally {
     globalThis.fetch = realFetch;
     delete process.env.DS_SYNC_GITHUB_TOKEN;
+  }
+});
+
+await scenario("10. REST: 未公開でもテンプレートが指す部品は読み、ノードが無いものだけを落とす", async () => {
+  const { fetchSnapshot } = await import("../lib/figma.mjs");
+  const set = (name, props) => ({ type: "COMPONENT_SET", name, componentPropertyDefinitions: props });
+  const nodes = {
+    "3:129": { document: set("Button", { "Label#1:0": { type: "TEXT" }, Size: { type: "VARIANT", variantOptions: ["Small", "Medium"] } }) },
+    "7:931": { document: set("Tooltip", { Placement: { type: "VARIANT", variantOptions: ["Top", "Bottom"] } }) },
+    "9:999": null, // deleted in Figma
+  };
+  const requested = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    assert.equal(init.headers["X-Figma-Token"], "t");
+    const u = new URL(url);
+    if (u.pathname.endsWith("/component_sets")) {
+      return new Response(JSON.stringify({ meta: { component_sets: [{ node_id: "3:129", key: "k-button", containing_frame: { pageName: "Buttons" } }] } }));
+    }
+    if (u.pathname.endsWith("/components")) return new Response(JSON.stringify({ meta: { components: [] } }));
+    const ids = u.searchParams.get("ids").split(",");
+    requested.push(...ids);
+    return new Response(JSON.stringify({ nodes: Object.fromEntries(ids.map((id) => [id, nodes[id] ?? null])) }));
+  };
+  try {
+    const snap = await fetchSnapshot({ fileKey: "f", token: "t", templateIds: ["3:129", "7:931", "9:999"] });
+    assert.deepEqual(requested.sort(), ["3:129", "7:931", "9:999"]);
+    assert.deepEqual(Object.keys(snap.components), ["3:129", "7:931"]);
+    assert.equal(snap.components["3:129"].published, true);
+    assert.equal(snap.components["7:931"].published, false);
+    assert.deepEqual(snap.components["3:129"].props.Label, { type: "TEXT" });
+    assert.deepEqual(snap.components["3:129"].props.Size.options, ["Medium", "Small"]);
+  } finally {
+    globalThis.fetch = realFetch;
   }
 });
 
