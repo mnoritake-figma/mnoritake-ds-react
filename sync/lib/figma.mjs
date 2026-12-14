@@ -40,10 +40,20 @@ export function makeComponent({ name, key, properties }) {
   return { name, ...(key ? { key } : {}), props, hash: hash({ name, props }) };
 }
 
+// Personal tokens go in X-Figma-Token. If a plan access token is refused there, retry once as a
+// Bearer token and keep using whichever form worked.
+let authStyle = "x-figma-token";
+const authHeaders = (token) => (authStyle === "bearer" ? { Authorization: `Bearer ${token}` } : { "X-Figma-Token": token });
+
 async function get(path, token) {
   for (let attempt = 0; attempt < 4; attempt++) {
-    const res = await fetch(`${API}${path}`, { headers: { "X-Figma-Token": token } });
+    const res = await fetch(`${API}${path}`, { headers: authHeaders(token) });
     if (res.ok) return res.json();
+    if ((res.status === 401 || res.status === 403) && authStyle === "x-figma-token") {
+      console.log(`::notice::${path} が ${res.status} を返したので、Authorization: Bearer で送り直します`);
+      authStyle = "bearer";
+      continue;
+    }
     if (res.status === 429 || res.status >= 500) {
       const wait = Number(res.headers.get("retry-after") ?? 5);
       await new Promise((r) => setTimeout(r, Math.min(wait, 60) * 1000));

@@ -25,6 +25,7 @@ on:
       - "sync/lib/**"
       - "sync/ds-sync.mjs"
       - "sync/platforms.json"
+      - ".github/workflows/ds-sync.yml"
 
 concurrency:
   group: ds-sync
@@ -63,7 +64,7 @@ jobs:
         id: snapshot
         run: node sync/ds-sync.mjs snapshot
         env:
-          FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
+          FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN || vars.FIGMA_TOKEN }}
 
       - name: 3 プラットフォームを照合する
         run: >
@@ -87,8 +88,8 @@ jobs:
       - name: Notion に書き出す
         run: node sync/ds-sync.mjs notion
         env:
-          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-          NOTION_DATA_SOURCE_ID: ${{ vars.NOTION_DATA_SOURCE_ID }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN || vars.NOTION_TOKEN }}
+          NOTION_DATA_SOURCE_ID: ${{ vars.NOTION_DATA_SOURCE_ID || secrets.NOTION_DATA_SOURCE_ID }}
 
       - name: 不一致を Issue にする
         run: node sync/ds-sync.mjs issues
