@@ -79,6 +79,14 @@ jobs:
           repository: mnoritake-figma/mnoritake-ds-reactNative
           path: .platforms/react-native
 
+      # コード側の型（props と値）を読むために、React と RN の依存を入れる。
+      # 入っていなくても誤検出はしない（その部品は「型は確かめていない」と参考に出るだけ）。
+      - name: React と RN の依存を入れる
+        if: steps.gate.outputs.go == 'true'
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm ci --ignore-scripts --no-audit --no-fund --prefix .platforms/react-native
+
       - name: Figma のスナップショットを取り直す
         if: steps.gate.outputs.go == 'true'
         run: node sync/ds-sync.mjs snapshot --repo swift=.platforms/swift --repo react-native=.platforms/react-native

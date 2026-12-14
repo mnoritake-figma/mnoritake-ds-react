@@ -41,7 +41,7 @@ export function rowFor({ id, config, report, snapshot }) {
     if (!r) continue;
     name = r.name ?? name;
     props[p.name] = STATUS[r.status];
-    for (const i of r.issues ?? []) details.push(`${p.name}: ${describeIssue(i).replaceAll("`", "")}`);
+    for (const i of [...(r.issues ?? []), ...(r.notes ?? [])]) details.push(`${p.name}: ${describeIssue(i).replaceAll("`", "")}`);
     for (const a of r.allowed ?? []) allowed.push(`${p.name}: ${a.prop}（${a.reason}）`);
   }
   if (snapshot?.components?.[id]?.published === false) details.unshift("Figma: ライブラリに未公開（ファイルにはある）");

@@ -7,7 +7,8 @@
       "name": "React",
       "repo": "mnoritake-figma/mnoritake-ds-react",
       "figmaConfig": "figma.config.json",
-      "allowlist": "docs/code-connect/property-limitations.json"
+      "allowlist": "docs/code-connect/property-limitations.json",
+      "codeCheck": "typescript"
     },
     {
       "id": "swift",
@@ -21,7 +22,8 @@
       "name": "React Native",
       "repo": "mnoritake-figma/mnoritake-ds-reactNative",
       "figmaConfig": "figma.config.json",
-      "allowlist": "ds-sync.allow.json"
+      "allowlist": "ds-sync.allow.json",
+      "codeCheck": "typescript"
     }
   ]
 }

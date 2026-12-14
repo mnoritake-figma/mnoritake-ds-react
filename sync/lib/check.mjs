@@ -24,15 +24,20 @@ export function checkPlatform({ snapshot, manifest }) {
       results[id] = { name: fig.name, status: "unmapped", issues: [], ...(fig.published === false ? { unpublished: true } : {}) };
       continue;
     }
-    const allow = { ...(manifest.allow[fig.name] ?? {}), ...(manifest.allow[id] ?? {}) };
+    // Allowlist entries may be keyed by the Figma name, the template's component name or the node
+    // id, so renaming the component in Figma does not silently drop them.
+    const allowKeys = [fig.name, t.component, id].filter((k) => k && manifest.allow[k]);
+    const allow = Object.assign({}, ...allowKeys.map((k) => manifest.allow[k]));
     const issues = [];
+    const notes = [];
+    if (manifest.duplicates.includes(id)) issues.push({ kind: "duplicate_template" });
     for (const [prop, use] of Object.entries(t.props)) {
       const def = fig.props[prop];
       if (!def) {
         issues.push({ kind: "missing_prop", prop });
         continue;
       }
-      if (use.types.length && !use.types.includes(def.type)) {
+      if (use.types.some((type) => type !== def.type)) {
         issues.push({ kind: "type_mismatch", prop, figma: def.type, template: use.types.join("/") });
       }
       if (def.type === "VARIANT" && use.values) {
@@ -48,6 +53,10 @@ export function checkPlatform({ snapshot, manifest }) {
       if (allow[prop]) allowed.push({ prop, reason: allow[prop] });
       else issues.push({ kind: "unaccounted", prop });
     }
+    for (const prop of Object.keys(allow)) {
+      if (!fig.props[prop]) issues.push({ kind: "stale_allow", prop });
+    }
+    checkCode(t, issues, notes);
     results[id] = {
       name: fig.name,
       status: issues.length ? "drift" : "in_sync",
@@ -56,6 +65,7 @@ export function checkPlatform({ snapshot, manifest }) {
       component: t.component,
       issues,
       allowed,
+      ...(notes.length ? { notes } : {}),
       // Fingerprint of the exact mismatch, used to avoid opening the same issue twice.
       fingerprint: issues.length ? hash({ id, figma: fig.hash, issues }) : null,
     };
@@ -77,6 +87,33 @@ export function checkPlatform({ snapshot, manifest }) {
   };
 }
 
+/** Template ↔ code: the props and values the template passes must exist on the component. */
+function checkCode(t, issues, notes) {
+  if (t.sourceExists === false) {
+    issues.push({ kind: "source_missing", source: t.source });
+    return;
+  }
+  const code = t.code;
+  if (!code) return;
+  if (code.status === "unresolved") return notes.push({ kind: "code_unresolved" });
+  if (code.status === "no-export") return issues.push({ kind: "code_export_missing", component: t.component });
+  if (code.status !== "ok") return; // e.g. "not-component": an export that is not callable
+  for (const e of t.emits ?? []) {
+    if (!(e.prop in code.props)) {
+      if (!code.indexed) issues.push({ kind: "code_prop_missing", prop: e.prop, component: t.component });
+      continue;
+    }
+    const accepted = code.props[e.prop];
+    if (!accepted || !e.values?.length) continue;
+    const missing = [...new Set(e.values)].filter((v) => !accepted.has(v));
+    if (missing.length) issues.push({ kind: "code_value_missing", prop: e.prop, values: missing.map(String), component: t.component });
+    if (e.complete) {
+      const extra = [...accepted].filter((v) => typeof v === "string" && !e.values.includes(v));
+      if (extra.length) notes.push({ kind: "code_value_extra", prop: e.prop, values: extra });
+    }
+  }
+}
+
 export function describeIssue(i) {
   switch (i.kind) {
     case "missing_prop":
@@ -91,6 +128,24 @@ export function describeIssue(i) {
       return `\`${i.prop}\` がテンプレートで使われておらず、許容リストにも無い`;
     case "orphan":
       return "テンプレートの対象ノードが Figma のスナップショットに無い";
+    case "duplicate_template":
+      return "同じノードを指すテンプレートが複数ある（どれが公開されるか定まらない）";
+    case "stale_allow":
+      return `許容リストの \`${i.prop}\` は Figma にもう無い（許容リストが古い）`;
+    case "source_missing":
+      return `テンプレートのリンク先のファイルがリポジトリに無い（${i.source?.split("/blob/")[1] ?? i.source}）`;
+    case "code_export_missing":
+      return `コードに \`${i.component}\` が見つからない（名前を変えたか消した）`;
+    case "code_prop_missing":
+      return `テンプレートが渡す \`${i.prop}\` を、コードの ${i.component} が受け取らない（コード側で名前が変わった）`;
+    case "code_value_missing":
+      return `テンプレートが \`${i.prop}\` に渡す ${i.values.join(", ")} を、コードの ${i.component} が受け付けない`;
+    case "template_removed":
+      return "テンプレートが消えた（main では接続されていた）";
+    case "code_value_extra":
+      return `参考: コードの \`${i.prop}\` には ${i.values.join(", ")} もあるが、Figma には無い（コードが先行）`;
+    case "code_unresolved":
+      return "参考: 依存が入っていないので、コード側の型は確かめていない";
     default:
       return JSON.stringify(i);
   }
@@ -100,6 +155,11 @@ export function describeIssue(i) {
 export function regressions(baseline, current) {
   const out = [];
   for (const [id, r] of Object.entries(current.results)) {
+    const was = baseline?.results?.[id]?.status;
+    if (r.status === "unmapped" && (was === "in_sync" || was === "drift")) {
+      out.push({ id, name: r.name, issues: [{ kind: "template_removed" }] });
+      continue;
+    }
     if (r.status !== "drift" && r.status !== "orphan") continue;
     const before = baseline?.results?.[id];
     const beforeKinds = new Set((before?.issues ?? []).map((i) => `${i.kind}:${i.prop ?? ""}:${(i.values ?? []).join("|")}`));

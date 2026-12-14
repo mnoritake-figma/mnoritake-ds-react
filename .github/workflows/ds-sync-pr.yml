@@ -33,6 +33,11 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --prefix sync
-      # チェッカー自身のテスト（差分を起こして反応を見る 9 場面）
+      - name: React と RN の依存を入れる（コード側の型を読むため）
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm ci --ignore-scripts --no-audit --no-fund --prefix .platforms/react-native
+      # チェッカー自身のテスト: 12 場面と、ずれ方の 26 パターン
       - run: node sync/test/scenarios.mjs --swift .platforms/swift --rn .platforms/react-native
+      - run: node sync/test/patterns.mjs --rn .platforms/react-native
       - run: node sync/ds-sync.mjs pr-check --platform react --dir .

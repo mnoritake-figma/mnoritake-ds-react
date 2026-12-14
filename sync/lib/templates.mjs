@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
+import { readComponentProps, sourcePath } from "./code.mjs";
 
 const METHOD_TYPE = {
   getEnum: "VARIANT",
@@ -112,7 +113,138 @@ export function readTemplate(file, text, substitutions = {}) {
     source: header("source") ?? null,
     template: file,
     props,
+    ...readExample(sf, selected),
   };
+}
+
+const literal = (n) =>
+  ts.isStringLiteralLike(n) ? n.text : n.kind === ts.SyntaxKind.TrueKeyword ? true : n.kind === ts.SyntaxKind.FalseKeyword ? false : undefined;
+
+/**
+ * What the template hands to the code: the root element of `figma.code`…`` and the props
+ * written on it, with the values each prop can take when it comes from a getEnum/getBoolean map.
+ * Returns { root, emits: [{ prop, values, complete }] } or {} when there is no code example.
+ */
+function readExample(sf, selected) {
+  // Variables that hold the result of a map: const size = instance.getEnum("Size", { Medium: "medium" })
+  const vars = {};
+  const collect = (node) => {
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer && ts.isCallExpression(node.initializer)) {
+      const call = node.initializer;
+      const method = ts.isPropertyAccessExpression(call.expression) ? call.expression.name.text : null;
+      const onSelected = method && selected.has(call.expression.expression.getText(sf));
+      const map = call.arguments[1];
+      if (onSelected && (method === "getEnum" || method === "getBoolean") && map && ts.isObjectLiteralExpression(map)) {
+        const values = map.properties.filter(ts.isPropertyAssignment).map((p) => literal(p.initializer));
+        vars[node.name.text] = {
+          values: values.filter((v) => v !== undefined),
+          // getEnum with only literal values is the full list the template can produce
+          complete: method === "getEnum" && values.every((v) => v !== undefined),
+        };
+      }
+    }
+    ts.forEachChild(node, collect);
+  };
+  collect(sf);
+
+  let tagged;
+  const findTagged = (node) => {
+    if (!tagged && ts.isTaggedTemplateExpression(node) && /^figma\.(code|tsx)$/.test(node.tag.getText(sf))) tagged = node;
+    ts.forEachChild(node, findTagged);
+  };
+  findTagged(sf);
+  if (!tagged || !ts.isTemplateExpression(tagged.template)) {
+    const raw = tagged?.template.text;
+    if (raw === undefined) return {};
+    return parseRoot(raw, []);
+  }
+  const t = tagged.template;
+  let text = t.head.text;
+  const exprs = [];
+  t.templateSpans.forEach((span, i) => {
+    exprs.push(span.expression);
+    text += `__E${i}__` + span.literal.text;
+  });
+  return parseRoot(text, exprs, vars, sf);
+}
+
+function parseRoot(text, exprs, vars = {}, sf) {
+  // Root tag: <Button …, or a placeholder choosing between names: <${hasLabel ? "InputField" : "Input"}
+  const open = /<(?:([A-Z][A-Za-z0-9.]*)|__E(\d+)__)/.exec(text);
+  if (!open) return {};
+  let root = open[1] ?? null;
+  const rootCandidates = [];
+  if (open[2] !== undefined) {
+    const walk = (n) => {
+      if (ts.isStringLiteralLike(n)) rootCandidates.push(n.text);
+      ts.forEachChild(n, walk);
+    };
+    if (exprs[Number(open[2])]) walk(exprs[Number(open[2])]);
+  }
+  // Scan the opening tag up to its closing ">" at brace depth 0 (values can contain "=>").
+  let i = open.index + open[0].length;
+  let depth = 0;
+  let quote = null;
+  const start = i;
+  for (; i < text.length; i++) {
+    const c = text[i];
+    if (quote) {
+      if (c === quote) quote = null;
+    } else if (c === '"' || c === "'") quote = c;
+    else if (c === "{") depth++;
+    else if (c === "}") depth--;
+    else if (c === ">" && depth === 0) break;
+  }
+  // Only attributes of the root element count: blank out what sits inside {…} (values, nested
+  // JSX such as asset={<Image src=… />}), except a brace that holds just one ${…} placeholder.
+  const raw = text.slice(start, i);
+  let tag = "";
+  depth = 0;
+  for (let k = 0; k < raw.length; k++) {
+    const c = raw[k];
+    if (c === "{") {
+      const close = raw.indexOf("}", k);
+      const inner = close === -1 ? "" : raw.slice(k + 1, close);
+      if (depth === 0 && /^\s*__E\d+__\s*$/.test(inner)) {
+        tag += raw.slice(k, close + 1);
+        k = close;
+        continue;
+      }
+      depth++;
+      tag += depth === 1 ? "{" : " ";
+      continue;
+    }
+    if (c === "}") {
+      depth--;
+      tag += depth === 0 ? "}" : " ";
+      continue;
+    }
+    tag += depth > 0 ? " " : c;
+  }
+  const emits = [];
+  const fromVar = (idx) => {
+    const e = exprs[idx];
+    return e && ts.isIdentifier(e) ? vars[e.text] : undefined;
+  };
+  // Attributes written directly: name="..." / name={...}
+  const attr = /(?<=^|\s)([A-Za-z_][\w-]*)\s*=\s*("(__E(\d+)__|[^"]*)"|\{\s*__E(\d+)__\s*\}|\{)/g;
+  let m;
+  while ((m = attr.exec(tag))) {
+    const idx = m[4] ?? m[5];
+    const v = idx !== undefined ? fromVar(Number(idx)) : undefined;
+    const staticValue = m[2].startsWith('"') && idx === undefined ? m[3] : undefined;
+    emits.push({ prop: m[1], values: v?.values ?? (staticValue !== undefined ? [staticValue] : null), complete: v?.complete ?? false });
+  }
+  // Props spread by the renderProp helper: ${rp("variant", variant)}
+  for (const [, idx] of tag.matchAll(/(?<![="{])\s__E(\d+)__/g)) {
+    const e = exprs[Number(idx)];
+    if (!e || !ts.isCallExpression(e) || !/renderProp$|^rp$/.test(e.expression.getText(sf))) continue;
+    const [name, value] = e.arguments;
+    if (!name || !ts.isStringLiteralLike(name)) continue;
+    const v = value && ts.isIdentifier(value) ? vars[value.text] : undefined;
+    emits.push({ prop: name.text, values: v?.values ?? null, complete: v?.complete ?? false });
+  }
+  return { root, rootCandidates, emits };
 }
 
 /**
@@ -141,6 +273,21 @@ export function buildManifest({ repoDir, platform }) {
     if (!t.nodeId) continue;
     if (templates[t.nodeId]) duplicates.push(t.nodeId);
     templates[t.nodeId] = t;
+  }
+  // Code side: does the file the template links to exist, and (TypeScript) does the component
+  // accept the props and values the template passes?
+  const ownRepo = (platform.repo ?? "").toLowerCase();
+  for (const t of Object.values(templates)) {
+    if (t.source && t.source.toLowerCase().includes(`github.com/${ownRepo}/`)) {
+      t.sourceExists = fs.existsSync(sourcePath(repoDir, t.source));
+    }
+  }
+  if (platform.codeCheck === "typescript") {
+    const targets = Object.values(templates)
+      .filter((t) => t.sourceExists && t.component && (t.root === t.component || t.rootCandidates?.includes(t.component)))
+      .map((t) => ({ id: t.nodeId, file: sourcePath(repoDir, t.source), exportName: t.component }));
+    const code = readComponentProps(repoDir, targets);
+    for (const [id, info] of Object.entries(code)) templates[id].code = info;
   }
   const allow = platform.allowlist ? readAllowlist(path.join(repoDir, platform.allowlist)) : {};
   return { platform: platform.id, label: config.label, templates, duplicates, iconConnections, allow };

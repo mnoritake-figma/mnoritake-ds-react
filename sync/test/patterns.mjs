@@ -1,0 +1,261 @@
+// Drift pattern audit: every way Figma and the templates/code can fall apart, each caused on
+// purpose against a copy of the React Native repository and the real Figma snapshot.
+// Prints one line per pattern: whether ds-sync catches it the way it should.
+//   node sync/test/patterns.mjs [--rn ../mnoritake-ds-reactNative]
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { checkPlatform, regressions } from "../lib/check.mjs";
+import { diffSnapshots, makeComponent } from "../lib/figma.mjs";
+import { buildManifest } from "../lib/templates.mjs";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const sync = path.resolve(here, "..");
+const config = JSON.parse(fs.readFileSync(path.join(sync, "platforms.json"), "utf8"));
+const arg = (n, d) => (process.argv.includes(`--${n}`) ? process.argv[process.argv.indexOf(`--${n}`) + 1] : d);
+const rnDir = path.resolve(arg("rn", path.join(sync, "..", "..", "mnoritake-ds-reactnative")));
+const reactDir = path.resolve(sync, "..");
+const platform = config.platforms.find((p) => p.id === "react-native");
+const base = JSON.parse(fs.readFileSync(path.join(sync, "state", "figma-snapshot.json"), "utf8"));
+const clone = (v) => JSON.parse(JSON.stringify(v));
+
+const BUTTON = "3:129";
+const TAG = "7:654";
+const SWITCH = "6:508";
+
+function edit(snap, id, mutate) {
+  const c = snap.components[id];
+  const props = clone(c.props);
+  mutate(props);
+  const defs = Object.fromEntries(Object.entries(props).map(([n, p]) => [n, { name: n, type: p.type, variantOptions: p.options }]));
+  snap.components[id] = { ...makeComponent({ name: c.name, key: c.key, properties: defs }), published: c.published };
+}
+
+/** Copy of the RN repo (with a symlink to its node_modules so types still resolve). */
+function workCopy(mutate) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ds-pattern-"));
+  fs.cpSync(rnDir, dir, { recursive: true, filter: (s) => !s.includes(`${path.sep}node_modules`) && !s.endsWith(`${path.sep}.git`) });
+  if (fs.existsSync(path.join(rnDir, "node_modules"))) fs.symlinkSync(path.join(rnDir, "node_modules"), path.join(dir, "node_modules"));
+  const file = (rel) => path.join(dir, rel);
+  const replace = (rel, from, to) => {
+    const text = fs.readFileSync(file(rel), "utf8");
+    if (!text.includes(from)) throw new Error(`pattern setup: "${from}" not in ${rel}`);
+    fs.writeFileSync(file(rel), text.replace(from, to));
+  };
+  mutate?.({ dir, file, replace });
+  return dir;
+}
+
+const run = (snapshot, dir) => checkPlatform({ snapshot, manifest: buildManifest({ repoDir: dir, platform }) });
+const baselineDir = workCopy();
+const baseline = run(base, baselineDir);
+const kinds = (r, id) => (r.results[id]?.issues ?? []).map((i) => i.kind);
+const notes = (r, id) => (r.results[id]?.notes ?? []).map((i) => i.kind);
+
+const rows = [];
+async function pattern(group, name, expect, fn) {
+  let got;
+  try {
+    got = await fn();
+  } catch (e) {
+    got = { ok: false, detail: `エラー: ${e.message}` };
+  }
+  rows.push({ group, name, expect, ok: got.ok, detail: got.detail });
+}
+
+// ---------- Figma 側が変わる ----------
+await pattern("Figma", "Variant の値が増えた（コードが追いついていない）", "要対応: option_added", () => {
+  const s = clone(base);
+  edit(s, TAG, (p) => p.Scheme.options.push("Info"));
+  const r = run(s, baselineDir);
+  return { ok: kinds(r, TAG).includes("option_added"), detail: kinds(r, TAG).join(",") };
+});
+await pattern("Figma", "Variant の値が減った", "要対応: option_removed", () => {
+  const s = clone(base);
+  edit(s, TAG, (p) => (p.Scheme.options = p.Scheme.options.filter((o) => o !== "Warning")));
+  const r = run(s, baselineDir);
+  return { ok: kinds(r, TAG).includes("option_removed"), detail: kinds(r, TAG).join(",") };
+});
+await pattern("Figma", "Variant の値の名前が変わった", "要対応: 追加と削除の両方", () => {
+  const s = clone(base);
+  edit(s, TAG, (p) => (p.Scheme.options = p.Scheme.options.map((o) => (o === "Danger" ? "Critical" : o))));
+  const k = kinds(run(s, baselineDir), TAG);
+  return { ok: k.includes("option_added") && k.includes("option_removed"), detail: k.join(",") };
+});
+await pattern("Figma", "プロパティが増えた", "要対応: unaccounted", () => {
+  const s = clone(base);
+  edit(s, TAG, (p) => (p["Has Icon"] = { type: "BOOLEAN" }));
+  const k = kinds(run(s, baselineDir), TAG);
+  return { ok: k.includes("unaccounted"), detail: k.join(",") };
+});
+await pattern("Figma", "プロパティが消えた", "要対応: missing_prop", () => {
+  const s = clone(base);
+  edit(s, TAG, (p) => delete p.Removable);
+  const k = kinds(run(s, baselineDir), TAG);
+  return { ok: k.includes("missing_prop"), detail: k.join(",") };
+});
+await pattern("Figma", "プロパティの名前が変わった", "要対応: missing_prop と unaccounted", () => {
+  const s = clone(base);
+  edit(s, TAG, (p) => {
+    p.Text = p.Label;
+    delete p.Label;
+  });
+  const k = kinds(run(s, baselineDir), TAG);
+  return { ok: k.includes("missing_prop") && k.includes("unaccounted"), detail: k.join(",") };
+});
+await pattern("Figma", "プロパティの種類が変わった（真偽→Variant）", "要対応: type_mismatch", () => {
+  const s = clone(base);
+  edit(s, TAG, (p) => (p.Removable = { type: "VARIANT", options: ["No", "Yes"] }));
+  const k = kinds(run(s, baselineDir), TAG);
+  return { ok: k.includes("type_mismatch"), detail: k.join(",") };
+});
+await pattern("Figma", "新しい部品ができた（テンプレートが無い）", "未対応、かつ追加として見える", () => {
+  const s = clone(base);
+  s.components["99:1"] = { ...makeComponent({ name: "Badge", properties: { Tone: { type: "VARIANT", variantOptions: ["A"] } } }), published: true };
+  const r = run(s, baselineDir);
+  const added = diffSnapshots(base, s).added;
+  return { ok: r.results["99:1"]?.status === "unmapped" && added.includes("99:1"), detail: `${r.results["99:1"]?.status} / added=${added}` };
+});
+await pattern("Figma", "部品が消えた", "Figma から削除", () => {
+  const s = clone(base);
+  delete s.components[TAG];
+  const r = run(s, baselineDir);
+  return { ok: r.results[TAG]?.status === "orphan", detail: r.results[TAG]?.status };
+});
+await pattern("Figma", "部品を作り直した（ノード ID が変わった）", "旧 ID が削除、新 ID が未対応", () => {
+  const s = clone(base);
+  s.components["99:2"] = s.components[TAG];
+  delete s.components[TAG];
+  const r = run(s, baselineDir);
+  return { ok: r.results[TAG]?.status === "orphan" && r.results["99:2"]?.status === "unmapped", detail: `${r.results[TAG]?.status} / ${r.results["99:2"]?.status}` };
+});
+await pattern("Figma", "部品名だけ変わった", "照合は一致のまま（変更としては記録）", () => {
+  const s = clone(base);
+  s.components[TAG] = { ...makeComponent({ name: "Chip", properties: Object.fromEntries(Object.entries(base.components[TAG].props).map(([n, p]) => [n, { name: n, type: p.type, variantOptions: p.options }])) }), published: true };
+  const r = run(s, baselineDir);
+  return { ok: r.results[TAG]?.status === "in_sync" && diffSnapshots(base, s).changed.includes(TAG), detail: r.results[TAG]?.status };
+});
+await pattern("Figma", "値の並び順だけ変わった", "変化なし", () => {
+  const s = clone(base);
+  edit(s, TAG, (p) => p.Scheme.options.reverse());
+  return { ok: diffSnapshots(base, s).changed.length === 0, detail: `changed=${diffSnapshots(base, s).changed}` };
+});
+await pattern("Figma", "部品を非公開にした（ファイルには残る）", "照合は続け、未公開と分かる", () => {
+  const s = clone(base);
+  s.components[TAG] = { ...s.components[TAG], published: false };
+  const r = run(s, baselineDir);
+  return { ok: r.results[TAG]?.status === "in_sync" && r.results[TAG]?.unpublished === true, detail: JSON.stringify({ s: r.results[TAG]?.status, u: r.results[TAG]?.unpublished }) };
+});
+
+// ---------- コード側が変わる ----------
+await pattern("コード", "コンポーネントの prop 名を変えた（テンプレート未更新）", "要対応: code_prop_missing", () => {
+  const dir = workCopy(({ replace }) => {
+    replace("src/components/Tag.tsx", "  scheme?: TagScheme;", "  tone?: TagScheme;");
+    replace("src/components/Tag.tsx", 'scheme = "brand"', 'tone: scheme = "brand"');
+  });
+  const k = kinds(run(base, dir), TAG);
+  return { ok: k.includes("code_prop_missing"), detail: k.join(",") || "検出なし" };
+});
+await pattern("コード", "コンポーネントの値を減らした（warning を削除）", "要対応: code_value_missing", () => {
+  const dir = workCopy(({ replace }) => replace("src/components/Tag.tsx", ' | "warning";', ";"));
+  const k = kinds(run(base, dir), TAG);
+  return { ok: k.includes("code_value_missing"), detail: k.join(",") || "検出なし" };
+});
+await pattern("コード", "コンポーネントに値を足した（コードが先行）", "参考として見える（要対応にはしない）", () => {
+  const dir = workCopy(({ replace }) => replace("src/components/Tag.tsx", ' | "warning";', ' | "warning" | "info";'));
+  const r = run(base, dir);
+  return { ok: r.results[TAG]?.status === "in_sync" && notes(r, TAG).includes("code_value_extra"), detail: `${r.results[TAG]?.status} notes=${notes(r, TAG)}` };
+});
+await pattern("コード", "コンポーネントのファイルを消した・移した", "要対応: source_missing", () => {
+  const dir = workCopy(({ file }) => fs.renameSync(file("src/components/Tag.tsx"), file("src/components/Chip.tsx")));
+  const k = kinds(run(base, dir), TAG);
+  return { ok: k.includes("source_missing"), detail: k.join(",") || "検出なし" };
+});
+await pattern("コード", "テンプレートの対応表から値を消した", "要対応: option_added（PR で落ちる）", () => {
+  const dir = workCopy(({ replace }) => replace("code-connect/Tag.figma.ts", ', Warning: "warning"', ""));
+  const r = run(base, dir);
+  return { ok: kinds(r, TAG).includes("option_added") && regressions(baseline, r).length > 0, detail: kinds(r, TAG).join(",") };
+});
+await pattern("コード", "テンプレートのプロパティ名を打ち間違えた", "要対応: missing_prop", () => {
+  const dir = workCopy(({ replace }) => replace("code-connect/Tag.figma.ts", 'getEnum("Variant"', 'getEnum("Varient"'));
+  const k = kinds(run(base, dir), TAG);
+  return { ok: k.includes("missing_prop"), detail: k.join(",") };
+});
+await pattern("コード", "テンプレートの読み方を間違えた（Variant を getString）", "要対応: type_mismatch", () => {
+  const dir = workCopy(({ replace }) => replace("code-connect/Tag.figma.ts", 'instance.getString("Label")', 'instance.getString("Variant")'));
+  const k = kinds(run(base, dir), TAG);
+  return { ok: k.includes("type_mismatch"), detail: k.join(",") };
+});
+await pattern("コード", "テンプレートを消した", "PR で落ちる（一致→未対応）", () => {
+  const dir = workCopy(({ file }) => fs.rmSync(file("code-connect/Tag.figma.ts")));
+  const r = run(base, dir);
+  return { ok: r.results[TAG]?.status === "unmapped" && regressions(baseline, r).some((x) => x.id === TAG), detail: `${r.results[TAG]?.status} regressions=${regressions(baseline, r).map((x) => x.id)}` };
+});
+await pattern("コード", "同じノードにテンプレートが2つ", "要対応: duplicate_template", () => {
+  const dir = workCopy(({ file }) => fs.copyFileSync(file("code-connect/Tag.figma.ts"), file("code-connect/Tag2.figma.ts")));
+  const k = kinds(run(base, dir), TAG);
+  return { ok: k.includes("duplicate_template"), detail: k.join(",") || "検出なし" };
+});
+await pattern("コード", "テンプレートが別の部品のノードを指している", "要対応（中身が合わない）", () => {
+  const dir = workCopy(({ replace }) => replace("code-connect/Tag.figma.ts", "node-id=7-654", "node-id=6-508"));
+  const k = kinds(run(base, dir), SWITCH);
+  return { ok: k.length > 0, detail: k.join(",") || "検出なし" };
+});
+
+await pattern("コード", "React: Button の prop 名を変えた（型が入り組んだ部品でも拾う）", "要対応: code_prop_missing", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ds-pattern-react-"));
+  for (const e of ["src", "figma.config.json", "tsconfig.json", "package.json", "docs"]) fs.cpSync(path.join(reactDir, e), path.join(dir, e), { recursive: true });
+  if (fs.existsSync(path.join(reactDir, "node_modules"))) fs.symlinkSync(path.join(reactDir, "node_modules"), path.join(dir, "node_modules"));
+  const f = path.join(dir, "src/ui/primitives/Button/Button.tsx");
+  const text = fs.readFileSync(f, "utf8");
+  const from = 'export type ButtonProps = DistributiveOmit<ButtonBaseProps, "variant"> & {\n  variant?:';
+  if (!text.includes(from)) throw new Error("pattern setup: Button props changed shape");
+  fs.writeFileSync(f, text.replace(from, from.replace("  variant?:", "  tone?:")));
+  const react = config.platforms.find((p) => p.id === "react");
+  const r = checkPlatform({ snapshot: base, manifest: buildManifest({ repoDir: dir, platform: react }) });
+  const k = (r.results[BUTTON]?.issues ?? []).map((i) => i.kind);
+  return { ok: k.includes("code_prop_missing"), detail: k.join(",") || `検出なし ${JSON.stringify(r.results[BUTTON]?.notes ?? [])}` };
+});
+
+// ---------- 許容リスト ----------
+await pattern("許容リスト", "許容したプロパティが Figma から消えた（古い許容）", "要対応: stale_allow", () => {
+  const s = clone(base);
+  edit(s, TAG, (p) => delete p.State);
+  const k = kinds(run(s, baselineDir), TAG);
+  return { ok: k.includes("stale_allow"), detail: k.join(",") || "検出なし" };
+});
+
+// ---------- 運用 ----------
+await pattern("運用", "Figma のトークンが切れた", "失敗として見える（黙って通らない）", async () => {
+  const { fetchSnapshot } = await import("../lib/figma.mjs");
+  const real = globalThis.fetch;
+  globalThis.fetch = async () => new Response("expired", { status: 403 });
+  try {
+    await fetchSnapshot({ fileKey: "f", token: "t" });
+    return { ok: false, detail: "通ってしまった" };
+  } catch (e) {
+    return { ok: /403/.test(e.message), detail: e.message.slice(0, 60) };
+  } finally {
+    globalThis.fetch = real;
+  }
+});
+
+const width = Math.max(...rows.map((r) => r.name.length));
+let group = "";
+for (const r of rows) {
+  if (r.group !== group) console.log(`\n[${(group = r.group)}]`);
+  console.log(`${r.ok ? "検出 " : "穴   "} ${r.name.padEnd(width)}  期待: ${r.expect}  結果: ${r.detail ?? ""}`);
+}
+console.log(`
+[検出しないもの（既知の限界）]
+- Figma の子レイヤー名の変更（テンプレートの findInstance / findText が名前で探す層）: スナップショットに子の名前を持っていない
+- プロパティの既定値の変更: 見た目の調整で反応しないよう、わざと比べていない
+- インスタンス入れ替えの候補（preferred values）の変更: 比べていない
+- SwiftUI のコードの中身: リンク先のファイルの有無だけ見る（Swift の型は読まない）
+- テンプレートが部品名と別の要素を出している 6 本（FormBox→Form、Panel→Section など）: props の型は読まない
+- 公開した後の未公開の編集: ファイルの今の状態を読むので、照合に入る`);
+
+const holes = rows.filter((r) => !r.ok);
+console.log(`\n${rows.length} パターン中、期待どおり ${rows.length - holes.length}、穴 ${holes.length}`);
+if (holes.length) process.exitCode = 1;
