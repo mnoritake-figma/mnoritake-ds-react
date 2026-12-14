@@ -94,14 +94,14 @@ async function pollCommand() {
   const ids = new Set([...Object.keys(next), ...Object.keys(previous ?? {})]);
   const changed = [...ids].filter((id) => previous?.[id] !== next[id]);
   if (previous && !changed.length) {
-    summary(`### 公開の確認\n前回から公開に変化はありません（公開済み ${published.length} 件）。照合は飛ばします。`);
+    summary(`### 公開の確認\n前回から公開に変化はありません（公開済み ${published.length} 件）。`);
     return output(false);
   }
   const label = (id) => (!(id in next) ? "公開をやめた" : !previous?.[id] ? "新しく公開" : "公開し直した");
   summary(
     [
       "### 公開の確認",
-      previous ? `前回から ${changed.length} 件の公開に変化があります。照合します。` : "初回なので、照合します。",
+      previous ? `前回から ${changed.length} 件の公開に変化があります。` : "初回の記録です。",
       ...(previous ? changed.slice(0, 50).map((id) => `- ${label(id)}: ${names[id] ?? id} (${id}) ${next[id] ?? ""}`) : []),
     ].join("\n"),
   );

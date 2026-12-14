@@ -64,6 +64,7 @@ jobs:
           echo "起動: ${{ github.event_name }} ${{ github.event.schedule }} ${{ github.event.client_payload.source }}" >> "$GITHUB_STEP_SUMMARY"
           if [ "${{ github.event.schedule }}" = "41 * * * *" ] && [ "${{ steps.poll.outputs.changed }}" != "true" ]; then
             echo "go=false" >> "$GITHUB_OUTPUT"
+            echo "毎時の確認で公開に変化が無いので、照合は飛ばします。" >> "$GITHUB_STEP_SUMMARY"
           else
             echo "go=true" >> "$GITHUB_OUTPUT"
           fi
