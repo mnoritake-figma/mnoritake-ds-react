@@ -97,7 +97,7 @@ function checkCode(t, issues, notes) {
   }
   const code = t.code;
   if (!code) return;
-  if (code.status === "unresolved") return notes.push({ kind: "code_unresolved" });
+  if (code.status === "unresolved") return notes.push({ kind: "code_unresolved", reason: code.reason });
   if (code.status === "no-export") return issues.push({ kind: "code_export_missing", component: t.component });
   if (code.status !== "ok") return; // e.g. "not-component": an export that is not callable
   for (const e of t.emits ?? []) {
@@ -150,7 +150,7 @@ export function describeIssue(i) {
     case "code_value_extra":
       return `参考: コードの \`${i.prop}\` には ${i.values.join(", ")} もあるが、Figma には無い（コードが先行）`;
     case "code_unresolved":
-      return "参考: 依存が入っていないので、コード側の型は確かめていない";
+      return `参考: コード側の API は確かめていない（${i.reason ?? "読めなかった"}）`;
     default:
       return JSON.stringify(i);
   }

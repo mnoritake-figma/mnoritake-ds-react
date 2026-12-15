@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
-import { readComponentProps, sourcePath } from "./code.mjs";
+import { readCodeApi, sourcePath } from "./code/index.mjs";
 
 const METHOD_TYPE = {
   getEnum: "VARIANT",
@@ -43,7 +43,7 @@ function nodeIdFromUrl(url) {
 }
 
 /** Parse one template file into { nodeId, component, source, props }. */
-export function readTemplate(file, text, substitutions = {}) {
+export function readTemplate(file, text, substitutions = {}, { language } = {}) {
   const header = (k) => new RegExp(`^//\\s*${k}=(.+)$`, "m").exec(text)?.[1].trim();
   let url = header("url") ?? "";
   for (const [k, v] of Object.entries(substitutions)) url = url.replaceAll(k, v);
@@ -113,7 +113,7 @@ export function readTemplate(file, text, substitutions = {}) {
     source: header("source") ?? null,
     template: file,
     props,
-    ...readExample(sf, selected),
+    ...readExample(sf, selected, language),
   };
 }
 
@@ -125,7 +125,7 @@ const literal = (n) =>
  * written on it, with the values each prop can take when it comes from a getEnum/getBoolean map.
  * Returns { root, emits: [{ prop, values, complete }] } or {} when there is no code example.
  */
-function readExample(sf, selected) {
+function readExample(sf, selected, language) {
   // Variables that hold the result of a map: const size = instance.getEnum("Size", { Medium: "medium" })
   const vars = {};
   const collect = (node) => {
@@ -149,7 +149,21 @@ function readExample(sf, selected) {
   };
   collect(sf);
 
+  // The example of the default export comes first: helper functions in a template can hold
+  // other figma.code`…` fragments (Swift templates build children with figma.code``).
   let tagged;
+  const findExample = (node) => {
+    if (
+      !tagged &&
+      ts.isPropertyAssignment(node) &&
+      node.name.getText(sf) === "example" &&
+      ts.isTaggedTemplateExpression(node.initializer) &&
+      /^figma\.(code|tsx)$/.test(node.initializer.tag.getText(sf))
+    )
+      tagged = node.initializer;
+    ts.forEachChild(node, findExample);
+  };
+  findExample(sf);
   const findTagged = (node) => {
     if (!tagged && ts.isTaggedTemplateExpression(node) && /^figma\.(code|tsx)$/.test(node.tag.getText(sf))) tagged = node;
     ts.forEachChild(node, findTagged);
@@ -158,7 +172,7 @@ function readExample(sf, selected) {
   if (!tagged || !ts.isTemplateExpression(tagged.template)) {
     const raw = tagged?.template.text;
     if (raw === undefined) return {};
-    return parseRoot(raw, []);
+    return language === "swift" ? parseSwiftCall(raw, []) : parseRoot(raw, []);
   }
   const t = tagged.template;
   let text = t.head.text;
@@ -167,7 +181,63 @@ function readExample(sf, selected) {
     exprs.push(span.expression);
     text += `__E${i}__` + span.literal.text;
   });
-  return parseRoot(text, exprs, vars, sf);
+  return language === "swift" ? parseSwiftCall(text, exprs, vars) : parseRoot(text, exprs, vars, sf);
+}
+
+/** `.\`warning\`` → "warning": the enum case a Swift template writes for a variant value. */
+const swiftCase = (v) => (typeof v === "string" ? /^\s*\.?`?([A-Za-z_]\w*)`?\s*$/.exec(v)?.[1] ?? null : null);
+
+/**
+ * Swift counterpart of parseRoot: the example starts with a call `PulseTag(label: …, scheme: …)`.
+ * Only the labelled arguments of that outer call count; calls nested in an argument such as
+ * `AnyView(VStack(alignment: .leading) { … })` belong to other types.
+ */
+function parseSwiftCall(text, exprs, vars = {}) {
+  const open = /^\s*([A-Z][A-Za-z0-9_]*(?:\.[A-Z][A-Za-z0-9_]*)*)\s*\(/.exec(text);
+  if (!open) return {};
+  const root = open[1];
+  const args = [];
+  let depth = 1;
+  let quote = false;
+  let current = "";
+  for (let i = open[0].length; i < text.length; i++) {
+    const c = text[i];
+    if (quote) {
+      if (c === "\\") {
+        current += c + (text[i + 1] ?? "");
+        i++;
+        continue;
+      }
+      if (c === '"') quote = false;
+    } else if (c === '"') quote = true;
+    else if ("([{".includes(c)) depth++;
+    else if (")]}".includes(c)) {
+      depth--;
+      if (depth === 0) break;
+    } else if (c === "," && depth === 1) {
+      args.push(current);
+      current = "";
+      continue;
+    }
+    current += c;
+  }
+  if (current.trim()) args.push(current);
+  const emits = [];
+  for (const arg of args) {
+    const m = /^\s*`?([A-Za-z_]\w*)`?\s*:\s*([\s\S]*?)\s*$/.exec(arg);
+    if (!m) continue; // unlabelled argument
+    const [, prop, value] = m;
+    const placeholder = /^__E(\d+)__$/.exec(value);
+    const e = placeholder ? exprs[Number(placeholder[1])] : null;
+    const v = e && ts.isIdentifier(e) ? vars[e.text] : undefined;
+    let values = null;
+    if (v?.values) {
+      const cases = v.values.map(swiftCase);
+      values = cases.every(Boolean) ? cases : null;
+    } else if (!placeholder && swiftCase(value) && value.trim().startsWith(".")) values = [swiftCase(value)];
+    emits.push({ prop, values, complete: (v?.complete ?? false) && values !== null, figmaProp: v?.figmaProp ?? null });
+  }
+  return { root, rootCandidates: [], emits };
 }
 
 function parseRoot(text, exprs, vars = {}, sf) {
@@ -271,24 +341,24 @@ export function buildManifest({ repoDir, platform }) {
       continue;
     }
     if (!file.endsWith(".figma.ts") && !file.endsWith(".figma.tsx")) continue;
-    const t = readTemplate(file, fs.readFileSync(path.join(root, file), "utf8"), config.documentUrlSubstitutions);
+    const t = readTemplate(file, fs.readFileSync(path.join(root, file), "utf8"), config.documentUrlSubstitutions, { language: config.language });
     if (!t.nodeId) continue;
     if (templates[t.nodeId]) duplicates.push(t.nodeId);
     templates[t.nodeId] = t;
   }
-  // Code side: does the file the template links to exist, and (TypeScript) does the component
-  // accept the props and values the template passes?
+  // Does the file the template links to exist?
   const ownRepo = (platform.repo ?? "").toLowerCase();
   for (const t of Object.values(templates)) {
     if (t.source && t.source.toLowerCase().includes(`github.com/${ownRepo}/`)) {
       t.sourceExists = fs.existsSync(sourcePath(repoDir, t.source));
     }
   }
-  if (platform.codeCheck === "typescript") {
+  // Code side, any language: does the component the example calls accept those arguments and values?
+  if (platform.codeCheck) {
     const targets = Object.values(templates)
       .filter((t) => t.sourceExists && t.component && (t.root === t.component || t.rootCandidates?.includes(t.component)))
-      .map((t) => ({ id: t.nodeId, file: sourcePath(repoDir, t.source), exportName: t.component }));
-    const code = readComponentProps(repoDir, targets);
+      .map((t) => ({ id: t.nodeId, file: sourcePath(repoDir, t.source), name: t.component }));
+    const code = readCodeApi(platform, repoDir, targets);
     for (const [id, info] of Object.entries(code)) templates[id].code = info;
   }
   const allow = platform.allowlist ? readAllowlist(path.join(repoDir, platform.allowlist)) : {};

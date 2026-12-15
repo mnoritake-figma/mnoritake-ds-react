@@ -1,15 +1,8 @@
-// Code side of ds-sync for TypeScript platforms: read the props a component really accepts with
-// the TypeScript checker, so a template that passes a renamed prop or an unknown value is caught
-// even when Figma did not change at all.
+// Code reader for React and React Native: the props a component really accepts, read with the
+// TypeScript checker (the same compiler API that tsserver uses in the editor).
 import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
-
-/** Map a template's `source=` GitHub URL to a file in the repository checkout. */
-export function sourcePath(repoDir, sourceUrl) {
-  const m = /\/blob\/[^/]+\/(.+)$/.exec(sourceUrl ?? "");
-  return m ? path.join(repoDir, m[1]) : null;
-}
 
 function loadProgram(repoDir, files) {
   const configFile = ts.findConfigFile(repoDir, ts.sys.fileExists, "tsconfig.json");
@@ -36,12 +29,12 @@ function literalValues(checker, type) {
 }
 
 /**
- * For each { id, file, exportName }, return { status, props } where props maps a prop name to
+ * For each { id, file, name }, return { status, props } where props maps a prop name to
  * its literal values (Set) or null when any value is allowed. status is "ok", "missing" (the
  * file is not there), "no-export", or "unresolved" (the types depend on packages that are not
  * installed, so the result would be guesswork and is skipped).
  */
-export function readComponentProps(repoDir, targets) {
+export function readTypeScript(repoDir, targets) {
   const out = {};
   const existing = targets.filter((t) => t.file && fs.existsSync(t.file));
   for (const t of targets) if (!t.file || !fs.existsSync(t.file)) out[t.id] = { status: "missing" };
@@ -55,11 +48,11 @@ export function readComponentProps(repoDir, targets) {
       .concat(program.getSyntacticDiagnostics(sf))
       .some((d) => d.code === 2307 || d.code === 2792); // cannot find module
     if (unresolved) {
-      out[t.id] = { status: "unresolved" };
+      out[t.id] = { status: "unresolved", reason: "依存が入っていない" };
       continue;
     }
     const moduleSymbol = checker.getSymbolAtLocation(sf);
-    const exp = moduleSymbol && checker.getExportsOfModule(moduleSymbol).find((s) => s.name === t.exportName);
+    const exp = moduleSymbol && checker.getExportsOfModule(moduleSymbol).find((s) => s.name === t.name);
     if (!exp) {
       out[t.id] = { status: "no-export" };
       continue;

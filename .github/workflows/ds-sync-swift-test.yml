@@ -1,0 +1,46 @@
+name: ds-sync Swift patterns (macOS)
+
+# 照合役の Swift の読み取りを変えたときに、Swift リポジトリのコードを実際に書き換えて
+# symbol graph を作り直し、ds-sync がずれを拾うか（拾いすぎないか）を確かめる。
+# SwiftUI は macOS にしか無いので macOS で動かす。照合役を触る PR のときだけ。
+
+on:
+  pull_request:
+    paths:
+      - "sync/lib/**"
+      - "sync/test/swift-code.mjs"
+      - "sync/test/fixtures/**"
+      - "sync/platforms.json"
+      - ".github/workflows/ds-sync-swift-test.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  swift-patterns:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      # 両方のリポジトリにまたがる変更は、同じ名前のブランチで出す。あればそちらを使う
+      - name: Swift リポジトリの対になるブランチを探す
+        id: pair
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          ref=main
+          if [ -n "$BRANCH" ] && git ls-remote --exit-code --heads https://github.com/mnoritake-figma/mnoritake-ds-swift "$BRANCH" >/dev/null 2>&1; then
+            ref="$BRANCH"
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+          echo "Swift リポジトリ: $ref" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/checkout@v4
+        with:
+          repository: mnoritake-figma/mnoritake-ds-swift
+          ref: ${{ steps.pair.outputs.ref }}
+          path: .platforms/swift
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --prefix sync
+      - run: node sync/test/swift-code.mjs --swift .platforms/swift --with-swift
