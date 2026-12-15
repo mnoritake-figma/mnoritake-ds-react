@@ -9,7 +9,7 @@ const rp = figma.helpers.react.renderProp;
 const variant = instance.getEnum("Variant", {"Primary": "primary", "Neutral": "neutral", "Subtle": "subtle"});
 const icon = renderInstance(instance.getInstanceSwap("Icon"));
 const isDisabled = instance.getEnum("State", {"Default": false, "Hover": false, "Disabled": true});
-const size = instance.getEnum("Size", {"Medium": "medium", "Small": "small"});
+const size = instance.getEnum("Size", {"Medium": "medium"});
 
 
 function renderInstance(node: ReturnType<typeof figma.selectedInstance.getInstanceSwap>) {

@@ -12,7 +12,7 @@ export interface TooltipProps extends Omit<RACPopoverProps, "children"> {
   children: React.ReactNode;
 }
 
-export function Tooltip({
+export function HelpTooltip({
   children,
   className,
   offset = 16,

@@ -12,6 +12,7 @@ const description = instance.getBoolean("Has Description", {
   true: instance.getString("Description"),
   false: undefined,
 });
+const hasIcon = instance.getBoolean("Has Icon");
 const defaultSelected = instance.getEnum("Value Type", {"Unchecked": false, "Checked": true});
 const isDisabled = instance.getEnum("State", {"Disabled": true, "Default": false});
 

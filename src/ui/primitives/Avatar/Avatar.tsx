@@ -9,7 +9,7 @@ type SharedAvatarProps = {
   square?: boolean;
   initials?: string;
   alt?: string;
-  size?: "small" | "medium" | "large";
+  size?: "small" | "medium";
 };
 
 function renderInitialsAndImage({

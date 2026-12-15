@@ -18,7 +18,7 @@ type TagScheme = "brand" | "danger" | "positive" | "warning" | "neutral";
 type TagVariant = "primary" | "secondary";
 
 type SharedTagProps = {
-  scheme?: TagScheme;
+  tone?: TagScheme;
   variant?: TagVariant;
 };
 
@@ -29,14 +29,14 @@ export type TagProps = SharedTagProps &
   React.ComponentPropsWithoutRef<"span">;
 export function Tag({
   children,
-  scheme = "brand",
+  tone = "brand",
   variant = "primary",
   onRemove,
   ...props
 }: TagProps) {
   const classNames = clsx(
     "tag",
-    `tag-scheme-${scheme}`,
+    `tag-scheme-${tone}`,
     `tag-variant-${variant}`,
   );
   return (
@@ -55,7 +55,7 @@ export type TagButtonProps = SharedTagProps & AnchorOrButtonProps;
 export const TagButton = React.forwardRef(function Tag(
   {
     className,
-    scheme = "brand",
+    tone = "brand",
     variant = "primary",
     ...props
   }: TagButtonProps,
@@ -65,7 +65,7 @@ export const TagButton = React.forwardRef(function Tag(
     className,
     "tag",
     "tag-button",
-    `tag-scheme-${scheme}`,
+    `tag-scheme-${tone}`,
     `tag-variant-${variant}`,
   );
 

@@ -1,5 +1,5 @@
 // url=<FIGMA_ACCORDION_ACCORDION>
-// source=https://github.com/mnoritake-figma/mnoritake-ds-react/blob/main/src/ui/primitives/Accordion/Accordion.tsx
+// source=https://github.com/mnoritake-figma/mnoritake-ds-react/blob/main/src/ui/primitives/Accordion/AccordionRoot.tsx
 // component=Accordion
 
 import figma from "figma";

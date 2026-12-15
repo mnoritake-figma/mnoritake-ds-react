@@ -5,6 +5,7 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
+const sizeText = instance.getString("Size");
 const rp = figma.helpers.react.renderProp;
 const variant = instance.getEnum("Variant", {"Primary": "primary", "Neutral": "neutral", "Subtle": "subtle"});
 const label = instance.getString("Label");
