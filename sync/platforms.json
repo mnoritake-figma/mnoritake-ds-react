@@ -15,7 +15,9 @@
       "name": "SwiftUI",
       "repo": "mnoritake-figma/mnoritake-ds-swift",
       "figmaConfig": "figma.config.json",
-      "allowlist": "ds-sync.allow.json"
+      "allowlist": "ds-sync.allow.json",
+      "codeCheck": "swift-symbolgraph",
+      "symbolGraph": "api/PulseDS.symbols.json"
     },
     {
       "id": "react-native",

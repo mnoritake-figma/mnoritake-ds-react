@@ -43,7 +43,9 @@ Webhook は使いません。受け口（外から呼べるサーバー）を持
 | 未対応 | そのプラットフォームにテンプレートが無い |
 | Figma から削除 | テンプレートの対象ノードが Figma のファイルに無い |
 
-- **コード側（テンプレート ↔ コンポーネント）**：テンプレートがコードに渡す props と値を、コンポーネントが本当に受け取るかを TypeScript の型チェッカーで確かめます（React と React Native）。テンプレートのリンク先のファイルがあるかは、SwiftUI も含めて全部見ます。
+- **コード側（テンプレート ↔ コンポーネント）**：テンプレートがコードに渡す引数と値を、コンポーネントが本当に受け取るかを確かめます。テンプレートのリンク先のファイルがあるかは全部見ます。
+  - React と React Native：TypeScript の型チェッカーで props の型を読みます（`codeCheck: "typescript"`）。
+  - SwiftUI：Swift コンパイラが書き出す **symbol graph**（Xcode のドキュメントや DocC が使う公開 API の JSON）から、`init` の引数ラベルと、引数の型が enum ならその case を読みます（`codeCheck: "swift-symbolgraph"`）。型の解決（typealias、別ファイルの enum、extension の init）はコンパイラが済ませているので、ds-sync は JSON を引くだけです。symbol graph は SwiftUI のある macOS でしか作れないので、Swift リポジトリの CI（`macos-latest`）が `scripts/symbol-graph.sh` で作り、main では `api/PulseDS.symbols.json` として commit します。毎時の照合（Ubuntu）はそのファイルを読むだけです。確かめるのは「テンプレートが書く呼び出しが、公開 API と合っているか」です。
 
 ### 要対応になるもの
 
@@ -54,9 +56,9 @@ Webhook は使いません。受け口（外から呼べるサーバー）を持
 | `missing_prop` | テンプレートが読むプロパティが Figma に無い | Figma で Label を Text に改名した |
 | `unaccounted` | Figma のプロパティをテンプレートが使っておらず、許容リストにも無い | Figma で Has Icon を足した |
 | `type_mismatch` | 読み方の種類が違う | Variant を getString で読んでいる |
-| `code_prop_missing` | テンプレートが渡す prop をコンポーネントが受け取らない | コードで `scheme` を `tone` に改名した |
-| `code_value_missing` | テンプレートが渡す値をコンポーネントが受け付けない | コードの `scheme` から `"warning"` を消した |
-| `code_export_missing` | テンプレートが指すコンポーネントがコードに無い | 書き出し名を変えた |
+| `code_prop_missing` | テンプレートが渡す prop（Swift は init の引数）をコンポーネントが受け取らない | コードで `scheme` を `tone` に改名した |
+| `code_value_missing` | テンプレートが渡す値をコンポーネントが受け付けない | コードの `scheme` から `"warning"`（Swift は `case warning`）を消した |
+| `code_export_missing` | テンプレートが指すコンポーネントがコードに無い | 書き出し名（Swift は型の名前）を変えた |
 | `source_missing` | テンプレートのリンク先のファイルが無い | コンポーネントのファイルを移した |
 | `duplicate_template` | 同じノードを指すテンプレートが複数ある | テンプレートを複製したまま |
 | `stale_allow` | 許容リストのプロパティが Figma にもう無い | 許容した State が Figma から消えた |
@@ -102,6 +104,8 @@ node sync/ds-sync.mjs pr-check --platform react-native --dir ../mnoritake-ds-rea
 # 差分を起こして反応を見る 12 場面と、ずれ方の 26 パターン（React と RN の依存を入れてから）
 node sync/test/scenarios.mjs --swift ../mnoritake-ds-swift --rn ../mnoritake-ds-reactNative
 node sync/test/patterns.mjs --rn ../mnoritake-ds-reactNative
+# Swift: symbol graph の読み取り（どこでも）と、コードを書き換えるパターン（macOS で swift があるときだけ）
+node sync/test/swift-code.mjs --swift ../mnoritake-ds-swift
 # Figma から取り直す（トークンがあるとき）
 FIGMA_TOKEN=... node sync/ds-sync.mjs poll
 FIGMA_TOKEN=... node sync/ds-sync.mjs snapshot --repo swift=../mnoritake-ds-swift --repo react-native=../mnoritake-ds-reactNative
@@ -110,8 +114,8 @@ FIGMA_TOKEN=... node sync/ds-sync.mjs snapshot --repo swift=../mnoritake-ds-swif
 ## 限界
 
 - **検出しないもの**：Figma の子レイヤー名の変更（テンプレートの `findInstance` が名前で探す層）、プロパティの既定値の変更、インスタンス入れ替えの候補の変更。
-- SwiftUI はコードの中身（props）を読みません。リンク先のファイルの有無だけ見ます。
-- React のテンプレートのうち 6 本（FormBox→Form、Panel→Section、MenuItem→MenuDescription）は、部品名と別の要素を出しているので props の型を読みません。残り 91 本と RN の 5 本は型まで確かめます。
+- SwiftUI：引数の型を enum から `String` などに変えると、値は確かめられなくなります（引数名の照合は効きます）。Swift のコードがコンパイルできない PR では symbol graph が作れないので、その PR のチェックは失敗します。main の `api/PulseDS.symbols.json` がまだ無いあいだは、照合は「参考: コード側の API は確かめていない」になります。
+- React のテンプレートのうち 6 本（FormBox→Form、Panel→Section、MenuItem→MenuDescription）は、部品名と別の要素を出しているので props の型を読みません。残り 91 本と RN の 5 本は型まで、SwiftUI の 129 本は引数と enum の case まで確かめます。
 - プロパティは Figma のファイルの**今の**状態から読みます。公開した後にさらに編集していると、その未公開の編集も照合に入ります。
 - アイコン（287 種 × 6 サイズ）はプロパティが無いので照合の対象外です。
 - GitHub は、リポジトリに 60 日動きが無いと定期実行を止めます。照合結果が変わるたびに ds-sync が commit するので普段は問題ありませんが、長く何も変わらない時期は注意が要ります。
