@@ -35,7 +35,7 @@ function body({ config, platform, id, result }) {
     "",
     "### 直し方",
     "- テンプレートを Figma に合わせる（値の対応を足す・名前を直す）",
-    "- 意図した差分なら `ds-sync.allow.json` に理由と一緒に書く",
+    `- 意図した差分なら \`${platform.allowlist ?? "ds-sync.allow.json"}\` に理由と一緒に書く`,
     "",
     "この Issue は ds-sync が自動で作りました。テンプレートが一致すると自動で閉じます。",
   ].join("\n");

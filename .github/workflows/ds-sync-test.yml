@@ -1,0 +1,42 @@
+name: ds-sync self-tests
+
+# 照合役（sync/）を変える PR で、照合役自身のテストを動かす。
+# テストは「main の時点のリポジトリが Figma と一致している」前提で、わざとずれを起こして反応を見る。
+# 部品やテンプレートの PR に混ぜると、その PR のずれでテストが落ちて照合結果が見えなくなるので分けている。
+
+on:
+  pull_request:
+    paths:
+      - "sync/**"
+      - ".github/workflows/ds-sync-test.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: mnoritake-figma/mnoritake-ds-swift
+          path: .platforms/swift
+      - uses: actions/checkout@v4
+        with:
+          repository: mnoritake-figma/mnoritake-ds-reactNative
+          path: .platforms/react-native
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --prefix sync
+      - name: React と RN の依存を入れる（コード側の型を読むため）
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm ci --ignore-scripts --no-audit --no-fund --prefix .platforms/react-native
+      # 12 場面と、ずれ方の 27 パターン
+      - run: node sync/test/scenarios.mjs --swift .platforms/swift --rn .platforms/react-native
+      - run: node sync/test/patterns.mjs --rn .platforms/react-native
+      # Swift の symbol graph の読み取り（fixture）。コードを書き換えるパターンは macOS のワークフローで
+      - run: node sync/test/swift-code.mjs --swift .platforms/swift
