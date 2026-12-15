@@ -1,7 +1,7 @@
 {
   "fileKey": "KvZojcUkOfHSSBIixVHjbg",
   "source": "rest",
-  "fetchedAt": "2026-12-15T05:53:37.973Z",
+  "fetchedAt": "2026-12-15T05:54:59.891Z",
   "components": {
     "3:129": {
       "name": "Button",
@@ -1457,12 +1457,6 @@
         "Removable": {
           "type": "BOOLEAN"
         },
-        "Helper Text": {
-          "type": "TEXT"
-        },
-        "Leading Icon": {
-          "type": "INSTANCE_SWAP"
-        },
         "Label": {
           "type": "TEXT"
         },
@@ -1491,7 +1485,7 @@
           ]
         }
       },
-      "hash": "6a68e9eb24b1a027",
+      "hash": "cec4fcb44905d411",
       "published": true
     },
     "7:735": {
