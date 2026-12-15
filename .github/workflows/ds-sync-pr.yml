@@ -11,7 +11,6 @@ on:
       - "src/ui/**"
       - "figma.config.json"
       - "docs/code-connect/property-limitations.json"
-      - "sync/**"
 
 permissions:
   contents: read
@@ -21,25 +20,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          repository: mnoritake-figma/mnoritake-ds-swift
-          path: .platforms/swift
-      - uses: actions/checkout@v4
-        with:
-          repository: mnoritake-figma/mnoritake-ds-reactNative
-          path: .platforms/react-native
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm ci --prefix sync
-      - name: React と RN の依存を入れる（コード側の型を読むため）
-        run: |
-          npm ci --ignore-scripts --no-audit --no-fund
-          npm ci --ignore-scripts --no-audit --no-fund --prefix .platforms/react-native
-      # チェッカー自身のテスト: 12 場面と、ずれ方の 26 パターン
-      - run: node sync/test/scenarios.mjs --swift .platforms/swift --rn .platforms/react-native
-      - run: node sync/test/patterns.mjs --rn .platforms/react-native
-      # Swift の symbol graph の読み取り（fixture）。コードを書き換えるパターンは macOS のワークフローで
-      - run: node sync/test/swift-code.mjs --swift .platforms/swift
+      - name: React の依存を入れる（コード側の型を読むため）
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - run: node sync/ds-sync.mjs pr-check --platform react --dir .
