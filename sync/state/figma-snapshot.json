@@ -1,7 +1,7 @@
 {
   "fileKey": "KvZojcUkOfHSSBIixVHjbg",
   "source": "rest",
-  "fetchedAt": "2026-12-15T05:48:29.053Z",
+  "fetchedAt": "2026-12-15T05:50:09.776Z",
   "components": {
     "3:129": {
       "name": "Button",
@@ -1474,7 +1474,7 @@
           "type": "VARIANT",
           "options": [
             "Default",
-            "Pressed"
+            "Hover"
           ]
         },
         "Variant": {
@@ -1485,7 +1485,7 @@
           ]
         }
       },
-      "hash": "d9578a6b817693d4",
+      "hash": "cec4fcb44905d411",
       "published": true
     },
     "7:735": {
