@@ -940,17 +940,6 @@
           "component": "Section",
           "issues": [],
           "allowed": [],
-          "notes": [
-            {
-              "kind": "code_value_extra",
-              "prop": "padding",
-              "values": [
-                "1600",
-                "800",
-                "4000"
-              ]
-            }
-          ],
           "fingerprint": null
         },
         "7:1282": {
@@ -960,17 +949,6 @@
           "component": "Section",
           "issues": [],
           "allowed": [],
-          "notes": [
-            {
-              "kind": "code_value_extra",
-              "prop": "padding",
-              "values": [
-                "1600",
-                "800",
-                "4000"
-              ]
-            }
-          ],
           "fingerprint": null
         },
         "7:1381": {
@@ -980,17 +958,6 @@
           "component": "Section",
           "issues": [],
           "allowed": [],
-          "notes": [
-            {
-              "kind": "code_value_extra",
-              "prop": "padding",
-              "values": [
-                "1600",
-                "800",
-                "4000"
-              ]
-            }
-          ],
           "fingerprint": null
         },
         "7:1474": {
@@ -1000,17 +967,6 @@
           "component": "Section",
           "issues": [],
           "allowed": [],
-          "notes": [
-            {
-              "kind": "code_value_extra",
-              "prop": "padding",
-              "values": [
-                "1600",
-                "800",
-                "4000"
-              ]
-            }
-          ],
           "fingerprint": null
         },
         "7:1763": {
@@ -1020,17 +976,6 @@
           "component": "Section",
           "issues": [],
           "allowed": [],
-          "notes": [
-            {
-              "kind": "code_value_extra",
-              "prop": "padding",
-              "values": [
-                "1600",
-                "800",
-                "4000"
-              ]
-            }
-          ],
           "fingerprint": null
         },
         "7:1889": {
@@ -1040,17 +985,6 @@
           "component": "Section",
           "issues": [],
           "allowed": [],
-          "notes": [
-            {
-              "kind": "code_value_extra",
-              "prop": "padding",
-              "values": [
-                "1600",
-                "800",
-                "4000"
-              ]
-            }
-          ],
           "fingerprint": null
         },
         "7:2048": {
@@ -1060,17 +994,6 @@
           "component": "Section",
           "issues": [],
           "allowed": [],
-          "notes": [
-            {
-              "kind": "code_value_extra",
-              "prop": "padding",
-              "values": [
-                "800",
-                "1200",
-                "4000"
-              ]
-            }
-          ],
           "fingerprint": null
         },
         "7:2145": {
@@ -1080,17 +1003,6 @@
           "component": "Section",
           "issues": [],
           "allowed": [],
-          "notes": [
-            {
-              "kind": "code_value_extra",
-              "prop": "padding",
-              "values": [
-                "800",
-                "1200",
-                "4000"
-              ]
-            }
-          ],
           "fingerprint": null
         },
         "7:2306": {
@@ -1100,17 +1012,6 @@
           "component": "Section",
           "issues": [],
           "allowed": [],
-          "notes": [
-            {
-              "kind": "code_value_extra",
-              "prop": "padding",
-              "values": [
-                "800",
-                "1200",
-                "4000"
-              ]
-            }
-          ],
           "fingerprint": null
         },
         "7:2624": {
@@ -1120,17 +1021,6 @@
           "component": "Section",
           "issues": [],
           "allowed": [],
-          "notes": [
-            {
-              "kind": "code_value_extra",
-              "prop": "padding",
-              "values": [
-                "800",
-                "1200",
-                "4000"
-              ]
-            }
-          ],
           "fingerprint": null
         },
         "7:2663": {
@@ -1176,17 +1066,6 @@
           "component": "Hero",
           "issues": [],
           "allowed": [],
-          "notes": [
-            {
-              "kind": "code_value_extra",
-              "prop": "padding",
-              "values": [
-                "800",
-                "1200",
-                "4000"
-              ]
-            }
-          ],
           "fingerprint": null
         },
         "7:2726": {
@@ -1196,17 +1075,6 @@
           "component": "Hero",
           "issues": [],
           "allowed": [],
-          "notes": [
-            {
-              "kind": "code_value_extra",
-              "prop": "padding",
-              "values": [
-                "800",
-                "1200",
-                "4000"
-              ]
-            }
-          ],
           "fingerprint": null
         },
         "7:2758": {
@@ -1216,17 +1084,6 @@
           "component": "Hero",
           "issues": [],
           "allowed": [],
-          "notes": [
-            {
-              "kind": "code_value_extra",
-              "prop": "padding",
-              "values": [
-                "800",
-                "1200",
-                "4000"
-              ]
-            }
-          ],
           "fingerprint": null
         },
         "7:2789": {
@@ -1236,17 +1093,6 @@
           "component": "Hero",
           "issues": [],
           "allowed": [],
-          "notes": [
-            {
-              "kind": "code_value_extra",
-              "prop": "padding",
-              "values": [
-                "800",
-                "1200",
-                "4000"
-              ]
-            }
-          ],
           "fingerprint": null
         },
         "7:2888": {
@@ -1256,17 +1102,6 @@
           "component": "Hero",
           "issues": [],
           "allowed": [],
-          "notes": [
-            {
-              "kind": "code_value_extra",
-              "prop": "padding",
-              "values": [
-                "800",
-                "1200",
-                "4000"
-              ]
-            }
-          ],
           "fingerprint": null
         },
         "7:2915": {
@@ -3269,5 +3104,5 @@
       }
     }
   },
-  "checkedAt": "2026-12-15T01:14:04.767Z"
+  "checkedAt": "2026-12-15T01:23:25.083Z"
 }
