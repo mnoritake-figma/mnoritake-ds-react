@@ -5,7 +5,7 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
-const hasLabel = instance.getPropertyValue("Has Label");
+const hasLabel = instance.getBoolean("Has Label");
 
 const rp = figma.helpers.react.renderProp;
 

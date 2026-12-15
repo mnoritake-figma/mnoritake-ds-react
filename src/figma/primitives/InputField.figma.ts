@@ -5,7 +5,7 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
-const hasLabel = instance.getPropertyValue("Has Label");
+const hasLabel = instance.getBoolean("Has Label");
 
 const isDisabled = instance.getEnum("State", {"Disabled": true, "Default": false, "Error": false});
 const value = instance.getEnum("Value Type", {"Default": instance.getString("Value"), "Placeholder": undefined});

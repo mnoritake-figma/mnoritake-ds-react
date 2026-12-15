@@ -99,6 +99,8 @@ Figma のトークンはどちらもプランアクセストークンで、個�
 npm ci --prefix sync
 # 照合（Swift と RN は横に clone しておく）
 node sync/ds-sync.mjs check --repo swift=../mnoritake-ds-swift --repo react-native=../mnoritake-ds-reactNative
+# 公式 CLI の parse 結果（公開される接続）が、ds-sync の読んだリポジトリと合っているか（数・重複・ラベル・リンク先）
+node sync/ds-sync.mjs parse-check --platform swift --dir ../mnoritake-ds-swift --parsed ../mnoritake-ds-swift/.code-connect/parsed.json
 # 1 プラットフォームの PR チェック
 node sync/ds-sync.mjs pr-check --platform react-native --dir ../mnoritake-ds-reactNative
 # 差分を起こして反応を見る 12 場面と、ずれ方の 26 パターン（React と RN の依存を入れてから）
