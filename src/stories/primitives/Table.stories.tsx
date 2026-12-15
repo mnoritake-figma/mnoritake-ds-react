@@ -94,7 +94,7 @@ export const StoryTableComplex: Story = {
               <TableCell>{user.name}</TableCell>
               <TableCell>{user.handle}</TableCell>
               <TableCell>
-                <Tag color={user.access === "user" ? "warning" : "danger"}>
+                <Tag size="small" color={user.access === "user" ? "warning" : "danger"}>
                   {user.access}
                 </Tag>
               </TableCell>

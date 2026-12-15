@@ -24,7 +24,7 @@ export const StoryTag: StoryObj<
   }
 > = {
   name: "Tag",
-  args: { "[removable]": false, variant: "primary" },
+  args: { "[removable]": false, variant: "primary", size: "medium" },
   render: ({ "[removable]": isRemovable, ...args }) => (
     <Flex wrap alignPrimary="center" gap="300">
       <Tag

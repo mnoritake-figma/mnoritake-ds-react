@@ -24,13 +24,19 @@ type SharedTagProps = {
 
 type TagRemovableProps = { onRemove?: (e: RACPressEvent) => void };
 
+type TagSize = "small" | "medium";
+/** Required: the tag's size. There is no default; every caller must choose one. */
+type TagSizeProps = { size: TagSize };
+
 export type TagProps = SharedTagProps &
   TagRemovableProps &
+  TagSizeProps &
   React.ComponentPropsWithoutRef<"span">;
 export function Tag({
   children,
   scheme = "brand",
   variant = "primary",
+  size,
   onRemove,
   ...props
 }: TagProps) {
@@ -38,6 +44,7 @@ export function Tag({
     "tag",
     `tag-scheme-${scheme}`,
     `tag-variant-${variant}`,
+    `tag-size-${size}`,
   );
   return (
     <span {...props} className={classNames}>
