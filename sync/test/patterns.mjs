@@ -218,6 +218,14 @@ await pattern("コード", "React: Button の prop 名を変えた（型が入�
   return { ok: k.includes("code_prop_missing"), detail: k.join(",") || `検出なし ${JSON.stringify(r.results[BUTTON]?.notes ?? [])}` };
 });
 
+await pattern("コード", "換算型の対応（Platform を見て padding を決める）では「コードが先行」を出さない", "Card Grid Reviews に参考なし、Tooltip にはあり", () => {
+  const react = config.platforms.find((p) => p.id === "react");
+  const r = checkPlatform({ snapshot: base, manifest: buildManifest({ repoDir: reactDir, platform: react }) });
+  const cardGrid = notes(r, "7:1889");
+  const tooltip = notes(r, "7:931");
+  return { ok: cardGrid.length === 0 && tooltip.includes("code_value_extra"), detail: `Card Grid Reviews=${cardGrid.join(",") || "なし"} / Tooltip=${tooltip.join(",") || "なし"}` };
+});
+
 // ---------- 許容リスト ----------
 await pattern("許容リスト", "許容したプロパティが Figma から消えた（古い許容）", "要対応: stale_allow", () => {
   const s = clone(base);

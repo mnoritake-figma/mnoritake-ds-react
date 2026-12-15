@@ -87,6 +87,8 @@ export function checkPlatform({ snapshot, manifest }) {
   };
 }
 
+const sameName = (a, b) => !!a && !!b && a.toLowerCase().replace(/[\s_-]/g, "") === b.toLowerCase().replace(/[\s_-]/g, "");
+
 /** Template ↔ code: the props and values the template passes must exist on the component. */
 function checkCode(t, issues, notes) {
   if (t.sourceExists === false) {
@@ -107,7 +109,10 @@ function checkCode(t, issues, notes) {
     if (!accepted || !e.values?.length) continue;
     const missing = [...new Set(e.values)].filter((v) => !accepted.has(v));
     if (missing.length) issues.push({ kind: "code_value_missing", prop: e.prop, values: missing.map(String), component: t.component });
-    if (e.complete) {
+    // "Code is ahead of Figma" only means something when the Figma property and the prop are the
+    // same thing (Placement → placement). A derived mapping such as Platform → padding on a shared
+    // layout component naturally uses a few of many values, so it says nothing about Figma.
+    if (e.complete && sameName(e.figmaProp, e.prop)) {
       const extra = [...accepted].filter((v) => typeof v === "string" && !e.values.includes(v));
       if (extra.length) notes.push({ kind: "code_value_extra", prop: e.prop, values: extra });
     }

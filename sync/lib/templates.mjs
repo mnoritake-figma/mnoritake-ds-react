@@ -136,7 +136,9 @@ function readExample(sf, selected) {
       const map = call.arguments[1];
       if (onSelected && (method === "getEnum" || method === "getBoolean") && map && ts.isObjectLiteralExpression(map)) {
         const values = map.properties.filter(ts.isPropertyAssignment).map((p) => literal(p.initializer));
+        const source = call.arguments[0];
         vars[node.name.text] = {
+          figmaProp: source && ts.isStringLiteralLike(source) ? source.text : null,
           values: values.filter((v) => v !== undefined),
           // getEnum with only literal values is the full list the template can produce
           complete: method === "getEnum" && values.every((v) => v !== undefined),
@@ -233,7 +235,7 @@ function parseRoot(text, exprs, vars = {}, sf) {
     const idx = m[4] ?? m[5];
     const v = idx !== undefined ? fromVar(Number(idx)) : undefined;
     const staticValue = m[2].startsWith('"') && idx === undefined ? m[3] : undefined;
-    emits.push({ prop: m[1], values: v?.values ?? (staticValue !== undefined ? [staticValue] : null), complete: v?.complete ?? false });
+    emits.push({ prop: m[1], values: v?.values ?? (staticValue !== undefined ? [staticValue] : null), complete: v?.complete ?? false, figmaProp: v?.figmaProp ?? null });
   }
   // Props spread by the renderProp helper: ${rp("variant", variant)}
   for (const [, idx] of tag.matchAll(/(?<![="{])\s__E(\d+)__/g)) {
@@ -242,7 +244,7 @@ function parseRoot(text, exprs, vars = {}, sf) {
     const [name, value] = e.arguments;
     if (!name || !ts.isStringLiteralLike(name)) continue;
     const v = value && ts.isIdentifier(value) ? vars[value.text] : undefined;
-    emits.push({ prop: name.text, values: v?.values ?? null, complete: v?.complete ?? false });
+    emits.push({ prop: name.text, values: v?.values ?? null, complete: v?.complete ?? false, figmaProp: v?.figmaProp ?? null });
   }
   return { root, rootCandidates, emits };
 }
