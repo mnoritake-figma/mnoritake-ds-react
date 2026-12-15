@@ -138,7 +138,7 @@ export function describeIssue(i) {
     case "stale_allow":
       return `許容リストの \`${i.prop}\` は Figma にもう無い（許容リストが古い）`;
     case "source_missing":
-      return `テンプレートのリンク先のファイルがリポジトリに無い（${i.source?.split("/blob/")[1] ?? i.source}）`;
+      return `テンプレートのリンク先のファイルがリポジトリに無い（${i.source?.split("/blob/")[1]?.replace(/^[^/]+\//, "") ?? i.source}）`;
     case "code_export_missing":
       return `コードに \`${i.component}\` が見つからない（名前を変えたか消した）`;
     case "code_prop_missing":
