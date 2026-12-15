@@ -1,13 +1,13 @@
 {
   "snapshotSource": "rest",
-  "snapshotFetchedAt": "2026-12-15T05:50:09.776Z",
+  "snapshotFetchedAt": "2026-12-15T05:53:37.973Z",
   "platforms": {
     "react": {
       "platform": "react",
       "label": "React",
       "counts": {
-        "in_sync": 97,
-        "drift": 0,
+        "in_sync": 96,
+        "drift": 1,
         "unmapped": 32,
         "orphan": 0
       },
@@ -646,17 +646,26 @@
         },
         "7:654": {
           "name": "Tag",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/primitives/tag/Tag.figma.ts",
           "component": "Tag",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Helper Text"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Leading Icon"
+            }
+          ],
           "allowed": [
             {
               "prop": "State",
               "reason": "Hover is an interaction state controlled by CSS."
             }
           ],
-          "fingerprint": null
+          "fingerprint": "f8303138dfa44a38"
         },
         "7:735": {
           "name": "Tag Toggle Group",
@@ -1228,8 +1237,8 @@
       "platform": "swift",
       "label": "SwiftUI",
       "counts": {
-        "in_sync": 129,
-        "drift": 0,
+        "in_sync": 128,
+        "drift": 1,
         "unmapped": 0,
         "orphan": 0
       },
@@ -1865,12 +1874,21 @@
         },
         "7:654": {
           "name": "Tag",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulseTag.figma.ts",
           "component": "PulseTag",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Helper Text"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Leading Icon"
+            }
+          ],
           "allowed": [],
-          "fingerprint": null
+          "fingerprint": "f8303138dfa44a38"
         },
         "7:735": {
           "name": "Tag Toggle Group",
@@ -2413,8 +2431,8 @@
       "platform": "react-native",
       "label": "React Native",
       "counts": {
-        "in_sync": 5,
-        "drift": 0,
+        "in_sync": 4,
+        "drift": 1,
         "unmapped": 124,
         "orphan": 0
       },
@@ -2790,17 +2808,26 @@
         },
         "7:654": {
           "name": "Tag",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/Tag.figma.ts",
           "component": "Tag",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Helper Text"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Leading Icon"
+            }
+          ],
           "allowed": [
             {
               "prop": "State",
               "reason": "Hover は React Native では実行時の押下状態で表すため、props にしない"
             }
           ],
-          "fingerprint": null
+          "fingerprint": "f8303138dfa44a38"
         },
         "7:735": {
           "name": "Tag Toggle Group",
@@ -3104,5 +3131,5 @@
       }
     }
   },
-  "checkedAt": "2026-12-15T05:50:12.980Z"
+  "checkedAt": "2026-12-15T05:53:41.297Z"
 }
