@@ -22,8 +22,9 @@ function labelsOf(component) {
 
 /**
  * The type a parameter (or a typealias) refers to, when it is exactly one declared type, possibly
- * optional: `scheme: SchemeValue`, `scheme: SchemeValue?`. Arrays, closures, tuples and generic
- * types are not a single choice of values, so they return null.
+ * optional: `scheme: SchemeValue`, `scheme: PulseTag.SchemeValue?` (the compiler writes a nested
+ * type as one identifier per level, so the last one of a dotted chain is the type). Arrays,
+ * closures, tuples and generic types are not a single choice of values, so they return null.
  */
 function singleType(fragments, after) {
   let started = after === undefined;
@@ -38,15 +39,13 @@ function singleType(fragments, after) {
       continue;
     }
     if (f.kind === "typeIdentifier") {
-      if (id) return null;
       id = f.preciseIdentifier ?? null;
       shape += "T";
-    } else if (f.kind === "text") shape += f.spelling;
-    else if (f.kind === "identifier" || f.kind === "externalParam" || f.kind === "internalParam") continue;
+    } else if (f.kind === "identifier" || f.kind === "externalParam" || f.kind === "internalParam") continue;
     else shape += f.spelling;
   }
   shape = shape.split("=")[0];
-  return id && /^\s*T[?!]?\s*\)?\s*$/.test(shape) ? id : null;
+  return id && /^\s*T(?:\.T)*[?!]?\s*\)?\s*$/.test(shape) ? id : null;
 }
 
 export function loadSymbolGraph(file) {

@@ -5,10 +5,10 @@
 //   with associated values, a type with no public init.
 // Part 2 (macOS with Swift): edit a copy of the Swift repository the way a developer would,
 //   rebuild its symbol graph with the repository's own script, and check that ds-sync reports the
-//   change (or, for refactors that keep the API, does not). Skipped when `swift` is not available,
-//   unless --require-swift is given.
+//   change (or, for refactors that keep the API, does not). Only with --with-swift (the macOS
+//   workflow): Linux runners have Swift too, but no SwiftUI.
 //
-//   node sync/test/swift-code.mjs [--swift ../mnoritake-ds-swift] [--require-swift]
+//   node sync/test/swift-code.mjs [--swift ../mnoritake-ds-swift] [--with-swift]
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -40,7 +40,7 @@ console.log("■ symbol graph の読み取り（fixture）");
   record("init の引数ラベル（外部ラベル scheme、内部名 s）を読む", "scheme" in tag && !("s" in tag), tag);
   record("enum の case を読む", same(tag.scheme, ["brand", "danger", "neutral", "positive", "warning"]), tag.scheme);
   record("typealias をたどり、省略可能（?）でも case を読む", same(tag.state, ["default", "hover"]), tag.state);
-  record("関連値つきの case は名前だけ（custom(_:) → custom）", same(tag.variant, ["custom", "primary", "secondary"]), tag.variant);
+  record("入れ子の型（PulseTag.VariantValue）と、関連値つきの case（custom(_:) → custom）", same(tag.variant, ["custom", "primary", "secondary"]), tag.variant);
   record("配列・クロージャ・他モジュールの型は「値は問わない」", tag.textContent === null && tag.action === null && tag.children === null, tag);
   record("init が複数あれば引数を合わせる（init(_:size:) の size）、ラベルなしは数えない", "size" in tag && !("_" in tag), tag);
   record("public な init が無い型は、受け取る引数なし", r.PulseChip.status === "ok" && same(plain(r.PulseChip.props), {}), r.PulseChip);
@@ -59,9 +59,10 @@ const hasSwift = (() => {
     return false;
   }
 })();
-if (!hasSwift) {
-  console.log("\n■ Swift のコードを書き換えるパターン: swift が無いので飛ばす（macOS の CI で動かす）");
-  if (flag("require-swift")) record("swift が使える", false);
+if (!flag("with-swift")) {
+  console.log("\n■ Swift のコードを書き換えるパターン: 飛ばす（--with-swift を付けて macOS で動かす）");
+} else if (!hasSwift) {
+  record("swift が使える", false);
 } else {
   console.log("\n■ Swift のコードを書き換えるパターン（symbol graph を作り直して照合）");
   const swiftDir = path.resolve(arg("swift", path.join(sync, "..", "..", "mnoritake-ds-swift")));

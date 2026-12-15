@@ -420,6 +420,15 @@
               },
               {
                 "kind": "typeIdentifier",
+                "spelling": "PulseTag",
+                "preciseIdentifier": "s:7PulseDS8PulseTagV"
+              },
+              {
+                "kind": "text",
+                "spelling": "."
+              },
+              {
+                "kind": "typeIdentifier",
                 "spelling": "VariantValue",
                 "preciseIdentifier": "s:7PulseDS8PulseTagV12VariantValueO"
               }

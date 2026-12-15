@@ -43,4 +43,4 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --prefix sync
-      - run: node sync/test/swift-code.mjs --swift .platforms/swift --require-swift
+      - run: node sync/test/swift-code.mjs --swift .platforms/swift --with-swift
