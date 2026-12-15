@@ -1,13 +1,13 @@
 {
   "snapshotSource": "rest",
-  "snapshotFetchedAt": "2026-12-15T05:04:12.890Z",
+  "snapshotFetchedAt": "2026-12-15T05:05:52.641Z",
   "platforms": {
     "react": {
       "platform": "react",
       "label": "React",
       "counts": {
-        "in_sync": 92,
-        "drift": 5,
+        "in_sync": 97,
+        "drift": 0,
         "unmapped": 32,
         "orphan": 0
       },
@@ -16,45 +16,21 @@
       "results": {
         "3:129": {
           "name": "Button",
-          "status": "drift",
+          "status": "in_sync",
           "template": "src/figma/primitives/button/Button.figma.ts",
           "component": "Button",
-          "issues": [
-            {
-              "kind": "option_added",
-              "prop": "Size",
-              "values": [
-                "Compact"
-              ]
-            },
-            {
-              "kind": "option_removed",
-              "prop": "Size",
-              "values": [
-                "Small"
-              ]
-            }
-          ],
+          "issues": [],
           "allowed": [],
-          "fingerprint": "1aab0cd208e910a6"
+          "fingerprint": null
         },
         "5:133": {
           "name": "Icon Button",
-          "status": "drift",
+          "status": "in_sync",
           "template": "src/figma/primitives/IconButton.figma.ts",
           "component": "IconButton",
-          "issues": [
-            {
-              "kind": "missing_prop",
-              "prop": "Variant"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Style"
-            }
-          ],
+          "issues": [],
           "allowed": [],
-          "fingerprint": "2c7cc1895b9fe0d0"
+          "fingerprint": null
         },
         "5:188": {
           "name": "Button Group",
@@ -193,17 +169,12 @@
         },
         "5:14220": {
           "name": "Avatar",
-          "status": "drift",
+          "status": "in_sync",
           "template": "src/figma/primitives/avatar/Avatar.figma.ts",
           "component": "Avatar",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Has Badge"
-            }
-          ],
+          "issues": [],
           "allowed": [],
-          "fingerprint": "8c1f9704514f994e"
+          "fingerprint": null
         },
         "5:14245": {
           "name": "Avatar Block",
@@ -432,21 +403,12 @@
         },
         "6:508": {
           "name": "Switch Field",
-          "status": "drift",
+          "status": "in_sync",
           "template": "src/figma/primitives/SwitchField.figma.ts",
           "component": "SwitchField",
-          "issues": [
-            {
-              "kind": "missing_prop",
-              "prop": "Label"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Title"
-            }
-          ],
+          "issues": [],
           "allowed": [],
-          "fingerprint": "7e9364673e621c89"
+          "fingerprint": null
         },
         "6:533": {
           "name": "Textarea Field",
@@ -684,25 +646,17 @@
         },
         "7:654": {
           "name": "Tag",
-          "status": "drift",
+          "status": "in_sync",
           "template": "src/figma/primitives/tag/Tag.figma.ts",
           "component": "Tag",
-          "issues": [
-            {
-              "kind": "option_added",
-              "prop": "Scheme",
-              "values": [
-                "Info"
-              ]
-            }
-          ],
+          "issues": [],
           "allowed": [
             {
               "prop": "State",
               "reason": "Hover is an interaction state controlled by CSS."
             }
           ],
-          "fingerprint": "1e2556ed7e2e25a7"
+          "fingerprint": null
         },
         "7:735": {
           "name": "Tag Toggle Group",
@@ -1274,8 +1228,8 @@
       "platform": "swift",
       "label": "SwiftUI",
       "counts": {
-        "in_sync": 124,
-        "drift": 5,
+        "in_sync": 129,
+        "drift": 0,
         "unmapped": 0,
         "orphan": 0
       },
@@ -1284,45 +1238,21 @@
       "results": {
         "3:129": {
           "name": "Button",
-          "status": "drift",
+          "status": "in_sync",
           "template": "code-connect/components/PulseButton.figma.ts",
           "component": "PulseButton",
-          "issues": [
-            {
-              "kind": "option_added",
-              "prop": "Size",
-              "values": [
-                "Compact"
-              ]
-            },
-            {
-              "kind": "option_removed",
-              "prop": "Size",
-              "values": [
-                "Small"
-              ]
-            }
-          ],
+          "issues": [],
           "allowed": [],
-          "fingerprint": "1aab0cd208e910a6"
+          "fingerprint": null
         },
         "5:133": {
           "name": "Icon Button",
-          "status": "drift",
+          "status": "in_sync",
           "template": "code-connect/components/PulseIconButton.figma.ts",
           "component": "PulseIconButton",
-          "issues": [
-            {
-              "kind": "missing_prop",
-              "prop": "Variant"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Style"
-            }
-          ],
+          "issues": [],
           "allowed": [],
-          "fingerprint": "2c7cc1895b9fe0d0"
+          "fingerprint": null
         },
         "5:188": {
           "name": "Button Group",
@@ -1524,17 +1454,12 @@
         },
         "5:14220": {
           "name": "Avatar",
-          "status": "drift",
+          "status": "in_sync",
           "template": "code-connect/components/PulseAvatar.figma.ts",
           "component": "PulseAvatar",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Has Badge"
-            }
-          ],
+          "issues": [],
           "allowed": [],
-          "fingerprint": "8c1f9704514f994e"
+          "fingerprint": null
         },
         "5:14245": {
           "name": "Avatar Block",
@@ -1757,21 +1682,12 @@
         },
         "6:508": {
           "name": "Switch Field",
-          "status": "drift",
+          "status": "in_sync",
           "template": "code-connect/components/PulseSwitchField.figma.ts",
           "component": "PulseSwitchField",
-          "issues": [
-            {
-              "kind": "missing_prop",
-              "prop": "Label"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Title"
-            }
-          ],
+          "issues": [],
           "allowed": [],
-          "fingerprint": "7e9364673e621c89"
+          "fingerprint": null
         },
         "6:533": {
           "name": "Textarea Field",
@@ -1949,20 +1865,12 @@
         },
         "7:654": {
           "name": "Tag",
-          "status": "drift",
+          "status": "in_sync",
           "template": "code-connect/components/PulseTag.figma.ts",
           "component": "PulseTag",
-          "issues": [
-            {
-              "kind": "option_added",
-              "prop": "Scheme",
-              "values": [
-                "Info"
-              ]
-            }
-          ],
+          "issues": [],
           "allowed": [],
-          "fingerprint": "1e2556ed7e2e25a7"
+          "fingerprint": null
         },
         "7:735": {
           "name": "Tag Toggle Group",
@@ -2505,8 +2413,8 @@
       "platform": "react-native",
       "label": "React Native",
       "counts": {
-        "in_sync": 1,
-        "drift": 4,
+        "in_sync": 5,
+        "drift": 0,
         "unmapped": 124,
         "orphan": 0
       },
@@ -2515,45 +2423,21 @@
       "results": {
         "3:129": {
           "name": "Button",
-          "status": "drift",
+          "status": "in_sync",
           "template": "code-connect/Button.figma.ts",
           "component": "Button",
-          "issues": [
-            {
-              "kind": "option_added",
-              "prop": "Size",
-              "values": [
-                "Compact"
-              ]
-            },
-            {
-              "kind": "option_removed",
-              "prop": "Size",
-              "values": [
-                "Small"
-              ]
-            }
-          ],
+          "issues": [],
           "allowed": [],
-          "fingerprint": "1aab0cd208e910a6"
+          "fingerprint": null
         },
         "5:133": {
           "name": "Icon Button",
-          "status": "drift",
+          "status": "in_sync",
           "template": "code-connect/IconButton.figma.ts",
           "component": "IconButton",
-          "issues": [
-            {
-              "kind": "missing_prop",
-              "prop": "Variant"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Style"
-            }
-          ],
+          "issues": [],
           "allowed": [],
-          "fingerprint": "2c7cc1895b9fe0d0"
+          "fingerprint": null
         },
         "5:188": {
           "name": "Button Group",
@@ -2799,21 +2683,12 @@
         },
         "6:508": {
           "name": "Switch Field",
-          "status": "drift",
+          "status": "in_sync",
           "template": "code-connect/SwitchField.figma.ts",
           "component": "SwitchField",
-          "issues": [
-            {
-              "kind": "missing_prop",
-              "prop": "Label"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Title"
-            }
-          ],
+          "issues": [],
           "allowed": [],
-          "fingerprint": "7e9364673e621c89"
+          "fingerprint": null
         },
         "6:533": {
           "name": "Textarea Field",
@@ -2915,25 +2790,17 @@
         },
         "7:654": {
           "name": "Tag",
-          "status": "drift",
+          "status": "in_sync",
           "template": "code-connect/Tag.figma.ts",
           "component": "Tag",
-          "issues": [
-            {
-              "kind": "option_added",
-              "prop": "Scheme",
-              "values": [
-                "Info"
-              ]
-            }
-          ],
+          "issues": [],
           "allowed": [
             {
               "prop": "State",
               "reason": "Hover は React Native では実行時の押下状態で表すため、props にしない"
             }
           ],
-          "fingerprint": "1e2556ed7e2e25a7"
+          "fingerprint": null
         },
         "7:735": {
           "name": "Tag Toggle Group",
@@ -3237,5 +3104,5 @@
       }
     }
   },
-  "checkedAt": "2026-12-15T05:04:15.330Z"
+  "checkedAt": "2026-12-15T05:05:55.586Z"
 }
