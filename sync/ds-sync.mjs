@@ -6,6 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { checkPlatform, describeIssue, regressions, STATUS } from "./lib/check.mjs";
 import { diffSnapshots, fetchPublished, fetchSnapshot, publishIndex, snapshotFromCaptures } from "./lib/figma.mjs";
+import { checkParsed } from "./lib/parse-check.mjs";
 import { buildManifest } from "./lib/templates.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -175,7 +176,25 @@ function prCheckCommand() {
   } else summary("\nmain より増えた不一致はありません。");
 }
 
+/** `figma connect parse` output vs the repository: what will be published is what ds-sync checks. */
+function parseCheckCommand() {
+  const id = opt("platform");
+  const p = config.platforms.find((x) => x.id === id);
+  if (!p) throw new Error(`unknown platform ${id}`);
+  const repoDir = path.resolve(opt("dir", "."));
+  const parsedPath = path.resolve(opt("parsed", path.join(repoDir, ".code-connect", "parsed.json")));
+  const docs = readJson(parsedPath);
+  if (!Array.isArray(docs)) throw new Error(`parse の結果が読めない: ${parsedPath}`);
+  const { problems, counts } = checkParsed({ docs, manifest: buildManifest({ repoDir, platform: p }), platform: p, fileKey: config.fileKey, repoDir });
+  summary(`### ${p.name}: 公開される接続の確認\nparse ${counts.docs} 件（テンプレート ${counts.templates} 本、アイコン ${counts.icons} 件）`);
+  if (problems.length) {
+    summary(problems.map((x) => `- ${x}`).join("\n"));
+    process.exitCode = 1;
+  } else summary("問題なし");
+}
+
 const commands = {
+  "parse-check": parseCheckCommand,
   poll: pollCommand,
   snapshot: snapshotCommand,
   check: checkCommand,
