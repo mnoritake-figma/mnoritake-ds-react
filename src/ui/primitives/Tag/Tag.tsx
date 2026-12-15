@@ -14,7 +14,7 @@ import {
 import { AnchorOrButton, type AnchorOrButtonProps } from "utils";
 import "./tag.css";
 
-type TagScheme = "brand" | "danger" | "positive" | "warning" | "neutral";
+import type { TagScheme } from "./tag-types";
 type TagVariant = "primary" | "secondary";
 
 type SharedTagProps = {
