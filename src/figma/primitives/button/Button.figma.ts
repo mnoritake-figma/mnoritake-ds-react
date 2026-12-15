@@ -16,7 +16,7 @@ const iconEndSwap = instance.getInstanceSwap("Icon End");
 const iconEnd = instance.getBoolean("Has Icon End", {
   true: renderInstance(iconEndSwap),
 });
-const size = instance.getEnum("Size", {"Medium": "medium", "Small": "small"});
+const size = instance.getEnum("Size", {"Medium": "medium", "Small": "sm"});
 const isDisabled = instance.getEnum("State", {"Default": false, "Hover": false, "Disabled": true});
 
 

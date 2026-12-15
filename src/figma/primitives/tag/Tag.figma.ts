@@ -13,7 +13,7 @@ const onRemove = instance.getBoolean("Removable", {
 });
 const label = instance.getString("Label");
 const variant = instance.getEnum("Variant", {"Primary": "primary", "Secondary": "secondary"});
-const scheme = figma.selectedInstance.getEnum("Scheme", {"Brand": "brand", "Neutral": "neutral", "Positive": "positive", "Danger": "danger", "Warning": "warning"});
+const scheme = figma.selectedInstance.getEnum("Scheme", {"Brand": "brand", "Neutral": "neutral", "Positive": "positive", "Danger": "danger"});
 
 export default {
   id: "Tag",
