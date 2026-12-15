@@ -1,7 +1,7 @@
 {
   "fileKey": "KvZojcUkOfHSSBIixVHjbg",
   "source": "rest",
-  "fetchedAt": "2026-12-14T09:18:56.361Z",
+  "fetchedAt": "2026-12-15T05:04:12.890Z",
   "components": {
     "3:129": {
       "name": "Button",
@@ -41,12 +41,12 @@
         "Size": {
           "type": "VARIANT",
           "options": [
-            "Medium",
-            "Small"
+            "Compact",
+            "Medium"
           ]
         }
       },
-      "hash": "962ea6232a9f5199",
+      "hash": "b39b675ef131376f",
       "published": true
     },
     "5:133": {
@@ -56,7 +56,7 @@
         "Icon": {
           "type": "INSTANCE_SWAP"
         },
-        "Variant": {
+        "Style": {
           "type": "VARIANT",
           "options": [
             "Neutral",
@@ -80,7 +80,7 @@
           ]
         }
       },
-      "hash": "36576dcca3b91380",
+      "hash": "2b53be943a400ae9",
       "published": true
     },
     "5:188": {
@@ -436,6 +436,9 @@
         "Initials": {
           "type": "TEXT"
         },
+        "Has Badge": {
+          "type": "BOOLEAN"
+        },
         "Type": {
           "type": "VARIANT",
           "options": [
@@ -459,7 +462,7 @@
           ]
         }
       },
-      "hash": "f6e0a57faf72fbc0",
+      "hash": "018eb6870b458939",
       "published": true
     },
     "5:14245": {
@@ -1034,7 +1037,7 @@
         "Has Label": {
           "type": "BOOLEAN"
         },
-        "Label": {
+        "Title": {
           "type": "TEXT"
         },
         "Has Description": {
@@ -1055,7 +1058,7 @@
           ]
         }
       },
-      "hash": "bfbaa8ea62319992",
+      "hash": "91db1d4474ec66fe",
       "published": true
     },
     "6:533": {
@@ -1465,6 +1468,7 @@
           "options": [
             "Brand",
             "Danger",
+            "Info",
             "Neutral",
             "Positive",
             "Warning"
@@ -1485,7 +1489,7 @@
           ]
         }
       },
-      "hash": "cec4fcb44905d411",
+      "hash": "845c2bb4ce32dd77",
       "published": true
     },
     "7:735": {
