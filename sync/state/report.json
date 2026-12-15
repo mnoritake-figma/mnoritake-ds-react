@@ -1,6 +1,6 @@
 {
   "snapshotSource": "rest",
-  "snapshotFetchedAt": "2026-12-15T05:54:59.891Z",
+  "snapshotFetchedAt": "2026-12-15T05:58:22.588Z",
   "platforms": {
     "react": {
       "platform": "react",
@@ -645,7 +645,7 @@
           "fingerprint": null
         },
         "7:654": {
-          "name": "Tag",
+          "name": "Chip",
           "status": "in_sync",
           "template": "src/figma/primitives/tag/Tag.figma.ts",
           "component": "Tag",
@@ -1864,7 +1864,7 @@
           "fingerprint": null
         },
         "7:654": {
-          "name": "Tag",
+          "name": "Chip",
           "status": "in_sync",
           "template": "code-connect/components/PulseTag.figma.ts",
           "component": "PulseTag",
@@ -2789,7 +2789,7 @@
           "issues": []
         },
         "7:654": {
-          "name": "Tag",
+          "name": "Chip",
           "status": "in_sync",
           "template": "code-connect/Tag.figma.ts",
           "component": "Tag",
@@ -3104,5 +3104,5 @@
       }
     }
   },
-  "checkedAt": "2026-12-15T05:55:02.405Z"
+  "checkedAt": "2026-12-15T05:58:26.050Z"
 }
