@@ -30,3 +30,6 @@ dist-ssr
 # split repo
 .code-connect/
 .env
+
+# テスト用の公開ログは残す
+!sync/test/fixtures/*.log
