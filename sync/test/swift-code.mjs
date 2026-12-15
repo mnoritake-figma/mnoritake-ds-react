@@ -14,7 +14,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { checkPlatform } from "../lib/check.mjs";
+import { checkPlatform, checkRequired } from "../lib/check.mjs";
 import { readSwiftSymbolGraph } from "../lib/code/swift-symbolgraph.mjs";
 import { buildManifest } from "../lib/templates.mjs";
 
@@ -46,6 +46,26 @@ console.log("■ symbol graph の読み取り（fixture）");
   record("public な init が無い型は、受け取る引数なし", r.PulseChip.status === "ok" && same(plain(r.PulseChip.props), {}), r.PulseChip);
   record("型の typealias（PulseBadge = PulseTag）をたどる", same(plain(r.PulseBadge.props), tag), r.PulseBadge);
   record("宣言が無い型は no-export", r.Nope.status === "no-export", r.Nope);
+  // 省略できない引数（init の宣言の ` = …` から読む）
+  const sigs = r.PulseTag.signatures ?? [];
+  const main = sigs.find((x) => x.params.includes("removable"));
+  const short = sigs.find((x) => x.params.includes("size"));
+  record("init ごとに、既定値の無い引数を読む（label だけが必須）", same(main?.required, ["label"]), sigs);
+  record("ラベルなしで既定値の無い引数を数える（init(_:size:) の 1 個）", short?.requiredPositional === 1 && same(short?.required, []), short);
+  const judge = (emits, extra = {}) => {
+    const issues = [];
+    checkRequired({ component: "PulseTag", root: "PulseTag", emits: emits.map((prop) => ({ prop })), ...extra }, r.PulseTag, issues);
+    return issues;
+  };
+  record("必須の label を渡していれば一致", judge(["label", "scheme"]).length === 0);
+  record("必須の label を渡していなければ要対応", judge(["removable", "scheme"])[0]?.kind === "code_required_missing" && same(judge(["removable", "scheme"])[0]?.props, ["label"]), judge(["removable", "scheme"]));
+  record("別の init（位置引数＋size）で呼べるなら一致", judge(["size"], { positional: 1 }).length === 0, judge(["size"], { positional: 1 }));
+  record("テンプレートの引数が読めないとき（opaqueArgs）は判定しない", judge([], { opaqueArgs: true }).length === 0);
+  const old = readSwiftSymbolGraph(here, [target("PulseTag")], { symbolGraph: "fixtures/PulseDS.symbols.json" });
+  delete old.PulseTag.signatures; // 既定値の情報が無い古い symbol graph
+  const issuesOld = [];
+  checkRequired({ component: "PulseTag", root: "PulseTag", emits: [] }, old.PulseTag, issuesOld);
+  record("既定値の情報が無い古い symbol graph では判定しない", issuesOld.length === 0);
   const missing = readSwiftSymbolGraph(here, [target("PulseTag")], { symbolGraph: "fixtures/none.json" });
   record("symbol graph が無ければ unresolved（理由つき）", missing.PulseTag.status === "unresolved" && !!missing.PulseTag.reason, missing.PulseTag);
 }
@@ -147,6 +167,14 @@ if (!flag("with-swift")) {
     replace(TAG_SWIFT, "`scheme`: SchemeValue = .`brand`", "`scheme`: String = \"Brand\"");
     replace(TAG_SWIFT, '"Scheme": scheme.rawValue', '"Scheme": scheme');
   });
+
+  // 省略できない引数（C4 と同じ形）→ 要対応
+  pattern("コード: 既存の init に既定値の無い引数を足す（テンプレートは渡していない）", { status: "drift", issues: ["code_required_missing"] }, ({ replace }) =>
+    replace(TAG_SWIFT, "action: @escaping () -> Void = {}) {", "action: @escaping () -> Void = {}, accessibilityID: String) {"));
+  pattern("コード: 引数の既定値を外す（textContent）", { status: "drift", issues: ["code_required_missing"] }, ({ replace }) =>
+    replace(TAG_SWIFT, "textContent: [String] = []", "textContent: [String]"));
+  pattern("書き方: 必須の引数を持つ init を extension で足す（既存の init で呼べる）", { status: "in_sync", scheme: SCHEME }, ({ write }) =>
+    write("Sources/PulseDS/PulseTag+Convenience.swift", "import SwiftUI\n\npublic extension PulseTag {\n    init(_ text: String, tone: SchemeValue) {\n        self.init(label: text, scheme: tone)\n    }\n}\n"));
 
   // Code ahead of Figma → 一致のまま参考を出す
   pattern("コード: case を足す（info）→ 参考: コードが先行", { status: "in_sync", notes: ["code_value_extra"] }, ({ replace }) =>

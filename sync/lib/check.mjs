@@ -90,6 +90,27 @@ export function checkPlatform({ snapshot, manifest }) {
 const sameName = (a, b) => !!a && !!b && a.toLowerCase().replace(/[\s_-]/g, "") === b.toLowerCase().replace(/[\s_-]/g, "");
 
 /** Template ↔ code: the props and values the template passes must exist on the component. */
+/**
+ * Can the call the template writes be made at all? Some signature (union member, or public init)
+ * must take every argument the template passes and need nothing more: its required arguments
+ * must all be passed. Judged only when the template's arguments are fully readable.
+ */
+export function checkRequired(t, code, issues) {
+  if (!code.signatures?.length || t.opaqueArgs || t.root !== t.component) return;
+  const passed = new Set((t.emits ?? []).map((e) => e.prop));
+  if (t.hasChildren) passed.add("children");
+  let best = null;
+  for (const sig of code.signatures) {
+    if (!sig.indexed && ![...passed].every((p) => sig.params.includes(p))) continue;
+    const missing = sig.required.filter((r) => !passed.has(r));
+    const positional = Math.max(0, (sig.requiredPositional ?? 0) - (t.positional ?? 0));
+    if (!missing.length && !positional) return;
+    const size = missing.length + positional;
+    if (!best || size < best.size) best = { missing, positional, size };
+  }
+  if (best) issues.push({ kind: "code_required_missing", props: best.missing, positional: best.positional, component: t.component });
+}
+
 function checkCode(t, issues, notes) {
   if (t.sourceExists === false) {
     issues.push({ kind: "source_missing", source: t.source });
@@ -117,10 +138,17 @@ function checkCode(t, issues, notes) {
       if (extra.length) notes.push({ kind: "code_value_extra", prop: e.prop, values: extra });
     }
   }
+  // Arguments that don't exist are already reported above; only then is "too few" meaningful.
+  if (!issues.some((i) => i.kind === "code_prop_missing")) checkRequired(t, code, issues);
 }
 
 export function describeIssue(i) {
   switch (i.kind) {
+    case "code_required_missing": {
+      const names = i.props.map((p) => `\`${p}\``);
+      if (i.positional) names.push(`ラベルなしの引数 ${i.positional} 個`);
+      return `コードの ${i.component} は ${names.join("、")} を省略できないのに、テンプレートが渡していない（このコード例はそのままでは通らない）`;
+    }
     case "missing_prop":
       return `\`${i.prop}\` がテンプレートにあるが Figma に無い（名前変更か削除）`;
     case "type_mismatch":

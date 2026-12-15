@@ -15,6 +15,9 @@ function loadProgram(repoDir, files) {
   return ts.createProgram(files, options);
 }
 
+// Props React supplies itself; a template never writes them.
+const NOT_PASSED = new Set(["key", "ref"]);
+
 function literalValues(checker, type) {
   const parts = type.isUnion() ? type.types : [type];
   const values = new Set();
@@ -29,8 +32,9 @@ function literalValues(checker, type) {
 }
 
 /**
- * For each { id, file, name }, return { status, props } where props maps a prop name to
- * its literal values (Set) or null when any value is allowed. status is "ok", "missing" (the
+ * For each { id, file, name }, return { status, props, signatures } where props maps a prop name
+ * to its literal values (Set) or null when any value is allowed, and signatures lists, per member
+ * of a union props type, the props it takes and the ones that are not optional. status is "ok", "missing" (the
  * file is not there), "no-export", or "unresolved" (the types depend on packages that are not
  * installed, so the result would be guesswork and is skipped).
  */
@@ -73,9 +77,18 @@ export function readTypeScript(repoDir, targets) {
     const members = propsType.isUnion() ? propsType.types : [propsType];
     const props = {};
     let indexed = false;
+    // One signature per union member: which props it takes and which of them can't be left out.
+    const signatures = [];
     for (const m of members) {
-      if (checker.getIndexInfosOfType(m).some((i) => i.keyType.flags & ts.TypeFlags.String)) indexed = true;
-      for (const p of checker.getPropertiesOfType(checker.getApparentType(m))) {
+      const memberIndexed = checker.getIndexInfosOfType(m).some((i) => i.keyType.flags & ts.TypeFlags.String);
+      if (memberIndexed) indexed = true;
+      const memberProps = checker.getPropertiesOfType(checker.getApparentType(m));
+      signatures.push({
+        params: memberProps.map((p) => p.name),
+        required: memberProps.filter((p) => !(p.flags & ts.SymbolFlags.Optional) && !NOT_PASSED.has(p.name)).map((p) => p.name),
+        indexed: memberIndexed,
+      });
+      for (const p of memberProps) {
         const values = literalValues(checker, checker.getTypeOfSymbolAtLocation(p, sf));
         const prev = props[p.name];
         if (prev === undefined) props[p.name] = values;
@@ -83,7 +96,7 @@ export function readTypeScript(repoDir, targets) {
         else props[p.name] = null;
       }
     }
-    out[t.id] = { status: "ok", props, indexed };
+    out[t.id] = { status: "ok", props, indexed, signatures };
   }
   return out;
 }

@@ -75,6 +75,32 @@ function resolve(g, id, hops = 0) {
   return TYPE_KINDS.has(e.kind) ? e : null;
 }
 
+/**
+ * Which parameters of an init have a default value, from the init's full declaration fragments
+ * (`init(removable: Bool = true, label: String, …)`): each parameter starts at an externalParam
+ * fragment, and a default shows as ` = …` text before the next one. Returns null when the
+ * declaration is not in the symbol graph (an older one), so nothing is judged from a guess.
+ */
+function defaultsOf(fragments) {
+  if (!fragments?.length) return null;
+  const params = [];
+  for (const f of fragments) {
+    if (f.kind === "externalParam") params.push({ text: "" });
+    else if (params.length) params[params.length - 1].text += f.spelling ?? "";
+  }
+  return params.map((p) => {
+    // " = …" at bracket depth 0 of this parameter's own text
+    let depth = 0;
+    for (let i = 0; i < p.text.length; i++) {
+      const c = p.text[i];
+      if ("([{".includes(c)) depth++;
+      else if (")]}".includes(c)) depth--;
+      else if (c === "=" && depth === 0 && p.text[i + 1] !== "=" && p.text[i - 1] !== "=" && p.text[i - 1] !== "!") return true;
+    }
+    return false;
+  });
+}
+
 function enumCases(g, e) {
   if (e?.kind !== "swift.enum") return null;
   const cases = g.children(e.path, "swift.enum.case").map((c) => c.path.at(-1).replace(/\(.*$/, ""));
@@ -105,9 +131,21 @@ export function readSwiftSymbolGraph(repoDir, targets, platform) {
       continue;
     }
     const props = {};
+    // One signature per public init: the labels it takes and the ones without a default value.
+    // Unlabelled parameters without a default are counted, since a template passes them by position.
+    let signatures = [];
     for (const init of g.children(type.path, "swift.init")) {
       const labels = labelsOf(init.path.at(-1));
       const params = init.symbol.functionSignature?.parameters ?? [];
+      const defaults = defaultsOf(init.symbol.declarationFragments);
+      if (!defaults || defaults.length !== labels.length) signatures = null;
+      else if (signatures) {
+        signatures.push({
+          params: labels.filter(Boolean),
+          required: labels.filter((l, i) => l && !defaults[i]),
+          requiredPositional: labels.filter((l, i) => !l && !defaults[i]).length,
+        });
+      }
       labels.forEach((label, i) => {
         if (!label) return; // unlabelled argument: nothing for a template to name
         const values = enumCases(g, resolve(g, singleType(params[i]?.declarationFragments, ":")));
@@ -116,7 +154,7 @@ export function readSwiftSymbolGraph(repoDir, targets, platform) {
         else props[label] = null;
       });
     }
-    out[t.id] = { status: "ok", props, indexed: false };
+    out[t.id] = { status: "ok", props, indexed: false, ...(signatures ? { signatures } : {}) };
   }
   return out;
 }
