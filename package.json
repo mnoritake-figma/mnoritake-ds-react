@@ -17,7 +17,7 @@
     "script:tokens": "cd scripts/tokens; node --env-file=../../.env app.mjs --skip-rest-api; cd -;",
     "script:tokens:rest": "cd scripts/tokens; node --env-file=../../.env app.mjs; cd -;",
     "codeconnect:parse": "node -e \"require('fs').mkdirSync('.code-connect', {recursive:true})\" && figma connect parse --outFile .code-connect/parsed.json --skip-update-check --exit-on-unreadable-files",
-    "codeconnect:validate": "npm run codeconnect:parse && node scripts/validate-code-connect.mjs && node scripts/check-code-connect-previews.cjs"
+    "codeconnect:validate": "npm run codeconnect:parse && node sync/ds-sync.mjs parse-check --platform react --dir ."
   },
   "prettier": {
     "plugins": [

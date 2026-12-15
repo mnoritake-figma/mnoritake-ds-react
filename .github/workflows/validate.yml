@@ -16,4 +16,7 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm run app:build
+      # 公式 CLI の parse と、ds-sync の parse-check（公開される接続の数・重複・ラベル・リンク先）。
+      # テンプレートと Figma・コードの照合は ds-sync PR check が行う
+      - run: npm ci --prefix sync
       - run: npm run codeconnect:validate
