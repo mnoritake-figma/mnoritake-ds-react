@@ -1,7 +1,7 @@
 {
   "fileKey": "KvZojcUkOfHSSBIixVHjbg",
   "source": "rest",
-  "fetchedAt": "2026-12-15T05:58:22.588Z",
+  "fetchedAt": "2026-12-15T05:59:43.255Z",
   "components": {
     "3:129": {
       "name": "Button",
@@ -1451,7 +1451,7 @@
       "published": true
     },
     "7:654": {
-      "name": "Chip",
+      "name": "Tag",
       "key": "c5dea4a24bd80d43e72e435b16f5997f199f1077",
       "props": {
         "Removable": {
@@ -1485,7 +1485,7 @@
           ]
         }
       },
-      "hash": "2d11310a6f7b961f",
+      "hash": "cec4fcb44905d411",
       "published": true
     },
     "7:735": {
