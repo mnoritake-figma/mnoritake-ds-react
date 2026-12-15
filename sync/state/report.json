@@ -1,6 +1,6 @@
 {
   "snapshotSource": "rest",
-  "snapshotFetchedAt": "2026-12-15T05:05:52.641Z",
+  "snapshotFetchedAt": "2026-12-15T05:48:29.053Z",
   "platforms": {
     "react": {
       "platform": "react",
@@ -1228,8 +1228,8 @@
       "platform": "swift",
       "label": "SwiftUI",
       "counts": {
-        "in_sync": 129,
-        "drift": 0,
+        "in_sync": 128,
+        "drift": 1,
         "unmapped": 0,
         "orphan": 0
       },
@@ -1865,12 +1865,27 @@
         },
         "7:654": {
           "name": "Tag",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulseTag.figma.ts",
           "component": "PulseTag",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "option_added",
+              "prop": "State",
+              "values": [
+                "Pressed"
+              ]
+            },
+            {
+              "kind": "option_removed",
+              "prop": "State",
+              "values": [
+                "Hover"
+              ]
+            }
+          ],
           "allowed": [],
-          "fingerprint": null
+          "fingerprint": "a081bb87f8b3c5a9"
         },
         "7:735": {
           "name": "Tag Toggle Group",
@@ -3104,5 +3119,5 @@
       }
     }
   },
-  "checkedAt": "2026-12-15T05:37:23.883Z"
+  "checkedAt": "2026-12-15T05:48:32.727Z"
 }
