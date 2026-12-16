@@ -17,7 +17,7 @@ const scheme = figma.selectedInstance.getEnum("Scheme", {"Brand": "brand", "Neut
 
 export default {
   id: "Tag",
-  imports: ['import { Tag } from "primitives";'],
+  imports: ['import { Tags } from "primitive";'],
   example: figma.code`<Tag
       ${rp("onRemove", onRemove)}
       ${rp("variant", variant)}
