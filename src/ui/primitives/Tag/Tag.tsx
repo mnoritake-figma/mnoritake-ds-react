@@ -14,15 +14,19 @@ import {
 import { AnchorOrButton, type AnchorOrButtonProps } from "utils";
 import "./tag.css";
 
-type TagScheme = "brand" | "danger" | "positive" | "warning" | "neutral";
-type TagVariant = "primary" | "secondary";
+type TagSchemeBase = "brand" | "danger" | "positive";
+type TagColorScheme = TagSchemeBase | "neutral" | "warning";
+export type TagVariant = (typeof tagVariants)[number];
+const tagVariants = ["secondary", "primary"] as const;
 
-type SharedTagProps = {
-  scheme?: TagScheme;
+interface SharedTagProps {
+  scheme?: TagColorScheme;
   variant?: TagVariant;
-};
+}
 
-type TagRemovableProps = { onRemove?: (e: RACPressEvent) => void };
+interface TagRemovableProps {
+  onRemove?(e: RACPressEvent): void;
+}
 
 export type TagProps = SharedTagProps &
   TagRemovableProps &
