@@ -80,7 +80,7 @@ export async function syncNotion({ config, report }) {
     const properties = {
       名前: { title: [{ type: "text", text: { content: row.name } }] },
       "Node ID": text(id),
-      Figma: { url: `${config.fileUrl}?node-id=${id.replace(":", "-")}` },
+      Figma: { url: id.startsWith("allowlist:") ? null : `${config.fileUrl}?node-id=${id.replace(":", "-")}` },
       差分の内容: text(row.details.join("\n")),
       許容した差分: text(row.allowed.join("\n")),
       最終確認: { date: { start: report.checkedAt ?? new Date().toISOString() } },
@@ -95,5 +95,12 @@ export async function syncNotion({ config, report }) {
       created++;
     }
   }
-  console.log(`Notion: 追加 ${created} / 更新 ${updated} / 変化なし ${skipped}`);
+  // Rows for allowlist keys that name no component exist only while the key is wrong.
+  let removed = 0;
+  for (const [id, row] of existing) {
+    if (!id.startsWith("allowlist:") || ids.has(id)) continue;
+    await call("PATCH", `/pages/${row.id}`, { in_trash: true });
+    removed++;
+  }
+  console.log(`Notion: 追加 ${created} / 更新 ${updated} / 変化なし ${skipped} / 許容リストの行を片付け ${removed}`);
 }

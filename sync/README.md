@@ -40,7 +40,7 @@ Webhook は使いません。受け口（外から呼べるサーバー）を持
   1. 各リポジトリの `figma.config.json` に従ってテンプレートを集め、公式 CLI（`@figma/code-connect`、`sync/package.json` で固定）の `parseRawFile` で読みます。`figma connect parse` と同じ処理で、ヘッダー（url・component・source、`documentUrlSubstitutions`）と、Figma が実行する JavaScript（TypeScript を変換したもの）が得られます。parse-check は、ここで実行した JavaScript と CLI の parse の結果が一字一句同じかも確かめます。
   2. その JavaScript を、Figma の**全状態**で実行します。状態は `state/figma-snapshot.json` の property 定義から作ります（VARIANT は全選択肢、BOOLEAN は true・false、TEXT は空文字と空でない文字、INSTANCE_SWAP は代表の 1 つ、SLOT は中身ありと空）。TEXT が空の状態は、必須の確認（`code_required_missing`）からだけ外します（デザイナーの入力の問題で、コードのずれではないため）。ほかの確認では空の状態も回します。テンプレートが入れ子のレイヤー（`findInstance(…).getEnum` など）を読んだら、その対応表のキーも状態に加えます。全組み合わせが 256 を超えたら、どの 2 つの property の値の組も 1 回は通る組み合わせ（ペアワイズ）に、「全部オン」「全部オフ」から 1 つずつ変えた状態を足して回します（どちらで回したかは report の `run.mode` に残ります）。
   3. 実行は CLI のテスト（`e2e_parse_command_raw.test.ts`）にある実行の約束どおりです：`require('figma')` だけが使え、最後の `export default` を `return` にした関数として、別の V8 コンテキスト（`node:vm`、1 状態 1 秒まで）で動かします。`figma` は `lib/run/figma-mock.mjs` のモックで、`figma.helpers.react.*` は CLI の `dist/react/parser_template_helpers.js` の関数（`_fcc_renderReactProp` など）をそのまま使います。
-  4. モックは、選択中のインスタンスの property を読むたびに「どのメソッドで・どの property を・そのときの値・対応表のキー・キーがあったか」を記録します。**「Figma の property を読んでいるか」「対応表に Figma の値がすべてあるか」は、この記録で判定します。** 例外で止まった状態でも、止まるまでの読み取りは使います（全状態で失敗しても `missing_prop`・`option_added` は出ます）。ただし、失敗した状態が 1 つでもある部品では、「使っていない」の判定（`unaccounted`・`figma_prop_unused`）はしません。止まった後に読むはずの property を誤って「使っていない」と数えるためです。その部品は `template_error` で要対応になり、判定しなかった property は参考の `figma_prop_unjudged` に残ります。
+  4. モックは、選択中のインスタンスの property を読むたびに「どのメソッドで・どの property を・そのときの値・対応表のキー・キーがあったか」を記録します。**「Figma の property を読んでいるか」「対応表に Figma の値がすべてあるか」は、この記録で判定します。** 例外で止まった状態でも、止まるまでの読み取りは使います（全状態で失敗しても `missing_prop`・`option_added` は出ます）。「使っていない」の判定（`unaccounted`・`figma_prop_unused`）は、最後まで動いた状態で行います。`unaccounted` は、最後まで動いた状態の読み取りに、失敗した状態が失敗するまでに読んだものも足して判定します（足すのは「読んだ」と数える側だけなので、誤報を減らす向きにしか働きません）。`figma_prop_unused` は、最後まで動いた状態どうしの組だけで比べます。**全状態で失敗したときだけ**、この 2 つは判定せず参考の `figma_prop_unjudged` に残します（止まった後に読むはずの property を「使っていない」と誤るため。その部品は `template_error` で要対応になります）。
      読んだ property が**出力に効いているか**は、その property の値だけが違う状態の組（ほかの property は入れ子のレイヤーも含めて同じ）の出力を比べて確かめます。全組み合わせで回す部品では、ほかの property と組み合わさったときだけ効くもの（Has Label が true のときだけ出る Label など）も、その組で出力が変わるので誤検知しません。ペアワイズで回す部品は、覆う組み合わせの各状態から property を 1 つずつ変えた状態も回して、その周りで比べます。
   5. 出てきたコード例（`figma.code` の結果）を、公開のパーサーで読みます。React・RN は TypeScript の `createSourceFile`（TSX）、SwiftUI は tree-sitter-swift です。一番外側の要素（呼び出し）の名前、書いた props（引数ラベル）と値、子要素があるかを、状態ごとに記録します。**「どの prop にどの値を出したか」はこの記録で判定します。**
   入れ子のインスタンスの中身（そのレイヤーの property）は、その部品自身のテンプレートで見ます。
@@ -77,7 +77,7 @@ Webhook は使いません。受け口（外から呼べるサーバー）を持
 | `code_export_missing` | テンプレートが指すコンポーネントがコードに無い | 書き出し名（Swift は型の名前）を変えた |
 | `source_missing` | テンプレートのリンク先のファイルが無い | コンポーネントのファイルを移した |
 | `duplicate_template` | 同じノードを指すテンプレートが複数ある | テンプレートを複製したまま |
-| `stale_allow` | 許容リストのプロパティが Figma にもう無い（`side: "code"` はコードの props にもう無い） | 許容した State が Figma から消えた |
+| `stale_allow` | 許容リストのプロパティが Figma にもう無い（`side: "code"` はコードの props にもう無い。`side: "key"` はキーがどの部品にも当たらない） | 許容した State が Figma から消えた、部品名の打ち間違い |
 | `template_removed`（PR のみ） | main では接続されていた部品のテンプレートが消えた | テンプレートを消した |
 
 **参考（要対応にはしない）**：`code_value_extra`（コードの方が値が多い＝コードが先行。例：Tooltip の placement）、`code_unresolved`（依存が入っておらず型を確かめていない）、`code_prop_function_skipped`（関数型なので数えなかった props）、`code_prop_other_signature`（テンプレートが使っていない union のメンバー・init の props）、`code_required_unjudged`（`{...props}` の展開や後置クロージャで判定しなかった状態）、`code_not_compared`（コード例の先頭が別の要素）、`allow_unneeded`（許容したのに渡している）、`figma_prop_unjudged`（使っているかを判定しなかった Figma の property）は、Notion の「差分の内容」に「参考:」として出すだけです。実行の記録（状態の数、ペアワイズか、モックが仮定した点）は report の `run` に残ります。
@@ -108,7 +108,7 @@ Webhook は使いません。受け口（外から呼べるサーバー）を持
 }
 ```
 
-全部品に効く項目（`"*"` など）はありません。テンプレートから引数が消えたことを隠さないよう、許容は部品ごとに書きます（生成コードが全部品の init に付ける Swift の `textContent` などは、同じ理由の文を部品ごとに書く。案の生成スクリプトがそうします）。
+全部品に効く項目（`"*"` など）はありません。どの部品（Figma の名前・テンプレートの component 名・ノード ID）にも当たらないキーは、打ち間違いか部品が消えたものとして、そのキーの行（`許容リスト: <キー>`）に `stale_allow` を出します（Notion の行と Issue になり、PR のラチェットの対象。キーを直すと行は消え、Issue は閉じ、Notion の行はゴミ箱に移ります）。テンプレートから引数が消えたことを隠さないよう、許容は部品ごとに書きます（生成コードが全部品の init に付ける Swift の `textContent` などは、同じ理由の文を部品ごとに書く。案の生成スクリプトがそうします）。
 
 - `code-only`（コードのみ）：コードにしか無く、Figma に出す予定もない。
 - `pending-figma`（Figma の対応待ち）：Figma に property ができたらテンプレートで渡す。Figma に `figmaProperty`（省略時は prop と同じ名前。大文字小文字・空白・記号と先頭の is / has / show を無視して比べる）が現れたら `allow_pending_resolved` で知らせる。
@@ -145,7 +145,7 @@ node sync/ds-sync.mjs pr-check --platform react-native --dir ../mnoritake-ds-rea
 node sync/test/run-templates.mjs
 # 差分を起こして反応を見る 12 場面と、ずれ方のパターン（React と RN の依存を入れてから）
 node sync/test/scenarios.mjs --swift ../mnoritake-ds-swift --rn ../mnoritake-ds-reactNative
-node sync/test/patterns.mjs --rn ../mnoritake-ds-reactNative
+node sync/test/patterns.mjs --rn ../mnoritake-ds-reactNative --swift ../mnoritake-ds-swift
 # Swift: symbol graph の読み取り（どこでも）と、コードを書き換えるパターン（macOS で swift があるときだけ）
 node sync/test/swift-code.mjs --swift ../mnoritake-ds-swift
 # Figma から取り直す（トークンがあるとき）
@@ -157,6 +157,7 @@ FIGMA_TOKEN=... node sync/ds-sync.mjs snapshot --repo swift=../mnoritake-ds-swif
 
 - **検出しないもの**：Figma の子レイヤー名の変更（テンプレートの `findInstance` が名前で探す層）、プロパティの既定値の変更、インスタンス入れ替えの候補の変更、出したコード例の型（`tsc`・`swift build` はかけない。比べるのは名前と値だけ）、テンプレートが書いた式の中身（`onPress={() => {}}` のような値は「何かを渡している」とだけ数える）。
 - **子レイヤーに左右される出力**：ds-sync は部品のレイヤー構造を持っていないので、`findLayers`・`findConnectedInstances` は「見つからない」、`figma.properties.children([…])` は「名前ごとに接続済みのインスタンスが 1 つある」、`findInstance`・`findText` は「ある」として実行します。子レイヤーの有無で変わる出力の違いは見ません（report の `run.warnings` に残ります）。
+- **一部の状態だけ例外になる部品**：例外の後でしか読まない property が、例外になる状態でだけ読まれる作りだと、`unaccounted` と誤ります（その部品には `template_error` も出ます）。値の違いが例外になる状態でしか出力に現れない property は、`figma_prop_unused` と誤ることがあります。
 - **出力に効いているか（`figma_prop_unused`）**：比べられる組が無い property（値が 1 つしか無い INSTANCE_SWAP など）と、実行に失敗する状態がある部品の property は判定せず、参考の `figma_prop_unjudged` に残します（`reason` が `single_value` / `template_error` / `no_pair`）。ペアワイズの部品では、覆う組み合わせの周りでしか比べないので、4 つ以上の property がそろったときだけ効くものを「効いていない」と誤ることがあります（今の main では全組み合わせと結果が同じ）。読んだ値を出力以外（例外を投げる条件など）にだけ使う property も「効いていない」になります。
 - **状態**：INSTANCE_SWAP は代表の 1 つ（Code Connect のあるインスタンス）だけで、「空」や「Code Connect の無いインスタンス」では回しません。ペアワイズで回した部品は、3 つ以上の property が特定の組み合わせのときだけ起きる違いを見落とすことがあります（`DS_SYNC_STATE_LIMIT` で上限を上げると全組み合わせで回せます。今の main では全組み合わせと結果が同じことを確かめています）。
 - 必須の引数（`code_required_missing`）：TEXT が空の状態は判定しません（方針。デザイナーが文字を消した状態はコードのずれとして扱わない）。`{...props}` の展開（オブジェクトリテラルの展開は中身を読みます）や Swift の後置クロージャがある状態は判定しません。`prop={undefined}`・`nil` は「渡していない」と数えます。`label="${…}"` のように直接書いた属性は、空文字でも「渡している」と数えます。Swift は init の宣言（`declarationFragments`）が入った symbol graph が要るので、それより古い `api/PulseDS.symbols.json` では判定しません。

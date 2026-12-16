@@ -50,12 +50,13 @@ export function checkPlatform({ snapshot, manifest }) {
     const run = t.run;
     const ok = run.runs.filter((r) => !r.error);
     checkErrors(run, issues);
-    // What the template read counts even in states where it then threw (missing_prop …). But a
-    // state that threw may have stopped before reading the rest, so "not used" is not judged for a
-    // template that fails anywhere: template_error already makes it drift.
-    const partial = ok.length < run.runs.length;
-    checkFigma({ fig, run, allow, issues, notes, allowed, partial });
-    checkUnused({ run, allow, issues, notes, allowed, partial });
+    // What the template read counts even in states where it then threw (missing_prop …). "Not used"
+    // (unaccounted, figma_prop_unused) is judged on the states that ran through, plus what the
+    // failed states read before they threw; only when every state fails is it not judged at all
+    // (a failed state may have stopped before reading the rest; template_error makes it drift).
+    const allFailed = ok.length === 0;
+    checkFigma({ fig, run, allow, issues, notes, allowed, allFailed });
+    checkUnused({ run, allow, issues, notes, allowed, allFailed });
     if (ok.length) {
       checkOutput(run, issues);
       checkCode({ t, fig, run, ok, allow, issues, notes, allowed });
@@ -76,6 +77,19 @@ export function checkPlatform({ snapshot, manifest }) {
       // Fingerprint of the exact mismatch, used to avoid opening the same issue twice.
       fingerprint: issues.length ? hash({ id, figma: fig.hash, issues }) : null,
     };
+  }
+  // Allowlist keys that name no component with a template (a typo, a component that is gone, or
+  // "*" — there is no entry for every component): reported as a row of their own, so they show in
+  // Notion and as an Issue, and count for the ratchet.
+  const matched = new Set();
+  for (const [id, t] of Object.entries(manifest.templates)) {
+    const fig = snapshot.components[id];
+    for (const k of [fig?.name, t.component, id]) if (k) matched.add(k);
+  }
+  for (const key of Object.keys(manifest.allow)) {
+    if (matched.has(key)) continue;
+    const issues = [{ kind: "stale_allow", side: "key", prop: key, file: manifest.allowlistFile }];
+    results[`allowlist:${key}`] = { name: `許容リスト: ${key}`, status: "drift", allowlistKey: key, template: manifest.allowlistFile, issues, allowed: [], fingerprint: hash({ key, issues }) };
   }
   for (const [id, t] of Object.entries(manifest.templates)) {
     if (!snapshot.components[id]) {
@@ -131,7 +145,7 @@ function checkOutput(run, issues) {
 }
 
 /** Figma ↔ template, from what the template read while it ran. */
-function checkFigma({ fig, run, allow, issues, notes, allowed, partial }) {
+function checkFigma({ fig, run, allow, issues, notes, allowed, allFailed }) {
   const reads = run.runs.flatMap((r) => r.reads);
   const used = new Set();
   const missing = new Set();
@@ -173,7 +187,7 @@ function checkFigma({ fig, run, allow, issues, notes, allowed, partial }) {
   for (const prop of Object.keys(fig.props)) {
     if (used.has(prop)) continue;
     if (allow.figma[prop]) allowed.push({ prop, reason: allow.figma[prop].reason });
-    else if (partial) notes.push({ kind: "figma_prop_unjudged", prop, reason: "template_error" });
+    else if (allFailed) notes.push({ kind: "figma_prop_unjudged", prop, reason: "template_error" });
     else issues.push({ kind: "unaccounted", prop });
   }
   for (const prop of Object.keys(allow.figma)) {
@@ -190,7 +204,7 @@ function checkFigma({ fig, run, allow, issues, notes, allowed, partial }) {
  * (Label only when Has Label is on) still changes the output in those states. In pairwise mode
  * the comparison is made around each state of the covering set. Allowlisted properties are skipped.
  */
-function checkUnused({ run, allow, issues, notes, allowed, partial }) {
+function checkUnused({ run, allow, issues, notes, allowed, allFailed }) {
   const ok = run.runs.filter((r) => !r.error && r.signature);
   const read = new Set(run.runs.flatMap((r) => r.reads.filter((x) => !x.error).map((x) => x.prop)));
   for (const d of run.dims) {
@@ -199,12 +213,13 @@ function checkUnused({ run, allow, issues, notes, allowed, partial }) {
       if (!allowed.some((a) => !a.side && a.prop === d.key)) allowed.push({ prop: d.key, reason: allow.figma[d.key].reason });
       continue;
     }
-    // Nothing to compare: one value only (INSTANCE_SWAP), or states that threw (see checkPlatform)
+    // Nothing to compare: one value only (INSTANCE_SWAP), or no state ran through (see checkPlatform).
+    // Otherwise only pairs of states that both ran through are compared.
     if (d.values.length < 2) {
       notes.push({ kind: "figma_prop_unjudged", prop: d.key, reason: "single_value" });
       continue;
     }
-    if (partial) {
+    if (allFailed) {
       notes.push({ kind: "figma_prop_unjudged", prop: d.key, reason: "template_error" });
       continue;
     }
@@ -433,6 +448,8 @@ export function describeIssue(i) {
     case "duplicate_template":
       return "同じノードを指すテンプレートが複数ある（どれが公開されるか定まらない）";
     case "stale_allow":
+      if (i.side === "key")
+        return `許容リスト${i.file ? `（${i.file}）` : ""}の「${i.prop}」は、どの部品（Figma の名前・テンプレートの component 名・ノード ID）にも当たらない（打ち間違いか、部品かテンプレートが消えた。"*" のような全部品向けの書き方は無い）`;
       return i.side === "code"
         ? `許容リストの \`${i.prop}\`（コード）は、コードの ${i.component} にもう無い（許容リストが古い）`
         : `許容リストの \`${i.prop}\` は Figma にもう無い（許容リストが古い）`;

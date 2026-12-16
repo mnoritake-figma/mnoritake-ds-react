@@ -127,6 +127,7 @@ export function buildManifest({ repoDir, platform, snapshot }) {
     for (const [id, info] of Object.entries(code)) m.templates[id].code = info;
   }
   m.allow = platform.allowlist ? readAllowlist(path.join(repoDir, platform.allowlist)) : {};
+  m.allowlistFile = platform.allowlist ?? null;
   return m;
 }
 

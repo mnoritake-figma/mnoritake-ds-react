@@ -246,6 +246,25 @@ await pattern("Figma", "Text を空にした状態（デザイナーの入力）
   const r = run(base, baselineDir);
   return { ok: !(r.results[TAG]?.issues ?? []).some((i) => i.kind === "code_required_missing"), detail: kinds(r, TAG).join(",") || "なし" };
 });
+// main 自体に「一部の状態だけ例外になる」テンプレートがあるときも、ほかのずれを見逃さない
+const throwOnWarning = ({ replace }) =>
+  replace("code-connect/Tag.figma.ts", 'Warning: "warning" });\n', 'Warning: "warning" });\nif (scheme === "warning") throw new Error("Warning はまだ");\n');
+await pattern("コード", "Scheme=Warning だけ例外になる Tag で、onRemove を出さなくなった（S2）", "要対応: figma_prop_unused（例外があっても判定を止めない）", () => {
+  const before = run(base, workCopy(throwOnWarning));
+  const after = run(base, workCopy((x) => {
+    throwOnWarning(x);
+    x.replace("code-connect/Tag.figma.ts", '      ${rp("onRemove", onRemove)}\n', "");
+  }));
+  const fresh = regressions(before, after).find((x) => x.id === TAG)?.issues ?? [];
+  return { ok: fresh.some((i) => i.kind === "figma_prop_unused" && i.prop === "Removable"), detail: fresh.map((i) => `${i.kind}:${i.prop}`).join(",") || "検出なし" };
+});
+await pattern("Figma", "Scheme=Warning だけ例外になる Tag に、Figma で Has Badge を足した（S1）", "要対応: unaccounted（例外があっても判定を止めない）", () => {
+  const dir = workCopy(throwOnWarning);
+  const s = clone(base);
+  edit(s, TAG, (p) => (p["Has Badge"] = { type: "BOOLEAN" }));
+  const fresh = regressions(run(base, dir), run(s, dir)).find((x) => x.id === TAG)?.issues ?? [];
+  return { ok: fresh.some((i) => i.kind === "unaccounted" && i.prop === "Has Badge"), detail: fresh.map((i) => `${i.kind}:${i.prop}`).join(",") || "検出なし" };
+});
 await pattern("コード", "コンポーネントのファイルを消した・移した", "要対応: source_missing", () => {
   const dir = workCopy(({ file }) => fs.renameSync(file("src/components/Tag.tsx"), file("src/components/Chip.tsx")));
   const k = kinds(run(base, dir), TAG);

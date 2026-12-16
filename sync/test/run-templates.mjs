@@ -194,10 +194,22 @@ await test("最初の行で例外になるテンプレート（Swift の PulseBu
   const k = issues(r, "4:5").map((i) => `${i.kind}:${i.prop ?? ""}`).sort();
   assert.deepEqual(k, ["missing_prop:Label", "template_error:"]);
   assert.deepEqual(notes(r, "4:5", "figma_prop_unjudged").map((n) => n.prop).sort(), ["State", "Text"]);
-  // 一部の状態だけ落ちる（例外の後に State を読む）: State は unaccounted にしない
+  // 一部の状態だけ落ちる（例外の後に State を読むが、成功した状態で読んでいる）: State は unaccounted にしない
   const dir2 = workCopy((d) => writeTemplate(d, "Partial", "4:6", 'if (instance.getBoolean("Broken")) throw new Error("x")\nconst state = instance.getEnum("State", { Default: "default", Hover: "hover" })\nexport default { example: figma.code`<Badge label="x" tone="${state}" />` }'));
   const r2 = check(snapshot({ "4:6": component("Partial", { Broken: B, State: V("Default", "Hover") }) }), dir2);
   assert.deepEqual(issues(r2, "4:6").map((i) => i.kind), ["template_error"]);
+});
+
+await test("一部の状態だけ例外になる部品でも、成功した状態で「使っていない」を判定する（例外があっても Figma に足した property や、出力に効かない property を見逃さない）", () => {
+  const body =
+    'if (instance.getEnum("Scheme", { Brand: "brand", Warning: "warning" }) === "warning") throw new Error("warning")\nconst removable = instance.getBoolean("Removable", { true: "x", false: undefined })\nexport default { example: figma.code`<Badge label="x" />` }';
+  const dir = workCopy((d) => writeTemplate(d, "SomeFail", "4:8", body));
+  // S2: Removable を読むが出力に効かない（成功した状態どうしで比べる）。S1: Figma に Has Badge を足した
+  const r = check(snapshot({ "4:8": component("Some Fail", { Scheme: V("Brand", "Warning"), Removable: B, "Has Badge": B }) }), dir);
+  const k = issues(r, "4:8").map((i) => `${i.kind}:${i.prop ?? ""}`).sort();
+  assert.deepEqual(k, ["figma_prop_unused:Removable", "template_error:", "unaccounted:Has Badge"]);
+  // Scheme は Warning の状態が全部落ちるので、比べる組が無い → 判定せず参考に残す
+  assert.deepEqual(notes(r, "4:8", "figma_prop_unjudged").map((n) => `${n.prop}:${n.reason}`), ["Scheme:no_pair"]);
 });
 
 await test("値が 1 つの property（INSTANCE_SWAP）は、出力に効いているか確かめず、参考の figma_prop_unjudged に残す", () => {
@@ -342,11 +354,40 @@ await test("許容リスト: コードに無い prop を許容していたら st
   assert.ok(issues(r, "1:1", "stale_allow").some((i) => i.side === "code" && i.prop === "removed"));
 });
 
-await test("許容リスト: 全部品向けの \"*\" は無い（テンプレートから引数が消えても隠さないよう、部品ごとに書く）", () => {
-  const dir = workCopy((d) => fs.writeFileSync(path.join(d, "allow.json"), JSON.stringify({ "*": { $code: { size: "全部品" } } })));
+await test("許容リスト: どの部品にも当たらないキー（打ち間違い、\"*\"）は、その行の stale_allow として出し、ラチェットの対象にする", async () => {
+  const dir = workCopy((d) => fs.writeFileSync(path.join(d, "allow.json"), JSON.stringify({ Badge: { $code: { testID: "id" } }, Badgee: { State: "打ち間違い" }, "*": { $code: { size: "全部品" } } })));
   const r = check(snapshot(), dir);
   assert.ok(issues(r, "1:2", "code_prop_unmapped").some((i) => i.prop === "size"), "\"*\" は効かない");
-  assert.equal(r.globalIssues, undefined);
+  assert.deepEqual(Object.keys(r.results).filter((k) => k.startsWith("allowlist:")).sort(), ["allowlist:*", "allowlist:Badgee"]);
+  const row = r.results["allowlist:Badgee"];
+  assert.equal(row.status, "drift");
+  assert.deepEqual(row.issues, [{ kind: "stale_allow", side: "key", prop: "Badgee", file: "allow.json" }]);
+  const clean = check(snapshot());
+  assert.deepEqual(regressions(clean, r).filter((x) => x.id.startsWith("allowlist:")).map((x) => x.id).sort(), ["allowlist:*", "allowlist:Badgee"]);
+  // Issue: 起票し、キーが直ったら（行が消えたら）閉じる
+  const { syncIssues } = await import("../lib/issues.mjs");
+  const config = { fileUrl: "https://figma", platforms: [{ id: "fixture", name: "Fixture", repo: "o/r", allowlist: "allow.json" }] };
+  const store = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    const { pathname } = new URL(url);
+    if (init.method === "GET") return new Response(JSON.stringify(store.filter((i) => i.state === "open")));
+    if (init.method === "POST" && pathname.endsWith("/issues")) store.push({ number: store.length + 1, state: "open", ...JSON.parse(init.body) });
+    if (init.method === "PATCH") Object.assign(store[Number(pathname.split("/").pop()) - 1], JSON.parse(init.body));
+    return new Response("{}", { status: 200 });
+  };
+  process.env.DS_SYNC_GITHUB_TOKEN = "test";
+  try {
+    const only = (rep) => ({ platforms: { fixture: { ...rep, results: Object.fromEntries(Object.entries(rep.results).filter(([k]) => k === "allowlist:Badgee")) } } });
+    await syncIssues({ config, report: only(r) });
+    assert.equal(store.length, 1);
+    assert.match(store[0].title, /許容リスト: Badgee/);
+    await syncIssues({ config, report: only(clean) });
+    assert.equal(store[0].state, "closed");
+  } finally {
+    globalThis.fetch = realFetch;
+    delete process.env.DS_SYNC_GITHUB_TOKEN;
+  }
 });
 
 // ── ラチェット（PR で増えたか）────────────────────────────────────────────────────────────
