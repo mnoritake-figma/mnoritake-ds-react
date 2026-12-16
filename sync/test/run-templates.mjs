@@ -355,15 +355,15 @@ await test("許容リスト: コードに無い prop を許容していたら st
 });
 
 await test("許容リスト: どの部品にも当たらないキー（打ち間違い、\"*\"）は、その行の stale_allow として出し、ラチェットの対象にする", async () => {
-  const dir = workCopy((d) => fs.writeFileSync(path.join(d, "allow.json"), JSON.stringify({ Badge: { $code: { testID: "id" } }, Badgee: { State: "打ち間違い" }, "*": { $code: { size: "全部品" } } })));
+  const dir = workCopy((d) => fs.writeFileSync(path.join(d, "allow.json"), JSON.stringify({ Badge: { $code: { testID: "id" } }, "Badg e": { State: "打ち間違い（空白を含む）" }, "*": { $code: { size: "全部品" } } })));
   const r = check(snapshot(), dir);
   assert.ok(issues(r, "1:2", "code_prop_unmapped").some((i) => i.prop === "size"), "\"*\" は効かない");
-  assert.deepEqual(Object.keys(r.results).filter((k) => k.startsWith("allowlist:")).sort(), ["allowlist:*", "allowlist:Badgee"]);
-  const row = r.results["allowlist:Badgee"];
+  assert.deepEqual(Object.keys(r.results).filter((k) => k.startsWith("allowlist:")).sort(), ["allowlist:*", "allowlist:Badg e"]);
+  const row = r.results["allowlist:Badg e"];
   assert.equal(row.status, "drift");
-  assert.deepEqual(row.issues, [{ kind: "stale_allow", side: "key", prop: "Badgee", file: "allow.json" }]);
+  assert.deepEqual(row.issues, [{ kind: "stale_allow", side: "key", prop: "Badg e", file: "allow.json" }]);
   const clean = check(snapshot());
-  assert.deepEqual(regressions(clean, r).filter((x) => x.id.startsWith("allowlist:")).map((x) => x.id).sort(), ["allowlist:*", "allowlist:Badgee"]);
+  assert.deepEqual(regressions(clean, r).filter((x) => x.id.startsWith("allowlist:")).map((x) => x.id).sort(), ["allowlist:*", "allowlist:Badg e"]);
   // Issue: 起票し、キーが直ったら（行が消えたら）閉じる
   const { syncIssues } = await import("../lib/issues.mjs");
   const config = { fileUrl: "https://figma", platforms: [{ id: "fixture", name: "Fixture", repo: "o/r", allowlist: "allow.json" }] };
@@ -378,10 +378,13 @@ await test("許容リスト: どの部品にも当たらないキー（打ち間
   };
   process.env.DS_SYNC_GITHUB_TOKEN = "test";
   try {
-    const only = (rep) => ({ platforms: { fixture: { ...rep, results: Object.fromEntries(Object.entries(rep.results).filter(([k]) => k === "allowlist:Badgee")) } } });
+    const only = (rep) => ({ platforms: { fixture: { ...rep, results: Object.fromEntries(Object.entries(rep.results).filter(([k]) => k === "allowlist:Badg e")) } } });
     await syncIssues({ config, report: only(r) });
     assert.equal(store.length, 1);
-    assert.match(store[0].title, /許容リスト: Badgee/);
+    assert.match(store[0].title, /許容リスト: Badg e/);
+    // 空白を含む ID でも既存の Issue を見つけ、照合のたびに起票し直さない
+    await syncIssues({ config, report: only(r) });
+    assert.equal(store.length, 1, "2回目は起票しない");
     await syncIssues({ config, report: only(clean) });
     assert.equal(store[0].state, "closed");
   } finally {

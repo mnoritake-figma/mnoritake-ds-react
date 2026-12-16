@@ -78,7 +78,7 @@ export async function syncIssues({ config, report, only }) {
       open.push(...batch);
       if (batch.length < 100) break;
     }
-    const byMarker = new Map(open.map((i) => [/<!-- ds-sync:([^ ]+) -->/.exec(i.body ?? "")?.[1], i]));
+    const byMarker = new Map(open.map((i) => [/<!-- ds-sync:(.+?) -->/.exec(i.body ?? "")?.[1], i]));
     let opened = 0, edited = 0, closed = 0;
     for (const [id, result] of Object.entries(r.results)) {
       const existing = byMarker.get(`${platform.id}:${id}`);
