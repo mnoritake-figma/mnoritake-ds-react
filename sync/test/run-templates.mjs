@@ -75,13 +75,15 @@ await test("形 1: rp(getEnum(…)) の直書きでも、Size を使っている
   assert.deepEqual(issues(base, "1:1", "code_value_missing"), [{ kind: "code_value_missing", prop: "size", values: ["large"], component: "Badge" }]);
 });
 
-await test("形 2: 三項演算子で作った変数（Has Label ? getString(\"Label\") : undefined）。Label を使っていて、Has Label=false か Label=\"\" で必須の label が消える", () => {
+await test("形 2: 三項演算子で作った変数（Has Label ? getString(\"Label\") : undefined）。Label を使っていて、Has Label=false で必須の label が消える（Label が空の状態は必須の確認から外す）", () => {
   assert.deepEqual(issues(base, "1:2", "unaccounted"), []);
+  assert.deepEqual(issues(base, "1:2", "figma_prop_unused"), []);
   const [i] = issues(base, "1:2", "code_required_missing");
   assert.equal(i.prop, "label");
-  assert.deepEqual(i.when, { any: { "Has Label": ["false"], Label: ['""'] } });
-  assert.equal(i.states, 3);
-  assert.equal(i.of, 4);
+  assert.deepEqual(i.when, { any: { "Has Label": ["false"] } });
+  assert.equal(i.states, 1);
+  assert.equal(i.of, 2, "Label が空の 2 状態は数えない");
+  assert.equal(base.results["1:2"].run.states, 4, "空の状態も実行はしている");
 });
 
 await test("形 3: getBoolean の対応表に false キーが無い → false のとき undefined で、必須の icon が消える", () => {
@@ -117,6 +119,71 @@ await test("形 6: {...} の展開。オブジェクトリテラルの中身は 
   const read = readOutput('<Badge {...{ size: "large", label }} {...rest} />', "jsx");
   assert.deepEqual(read.args.map((a) => [a.prop, a.value.kind]), [["size", "literal"], ["label", "expression"]]);
   assert.equal(read.spread, true);
+});
+
+// ── 読んだだけで出力に使っていない Figma の property（figma_prop_unused）────────────────────────
+const writeTemplate = (d, name, node, body) =>
+  fs.writeFileSync(path.join(d, "templates", `${name}.template.ts`), `// url=https://www.figma.com/design/FIXTURE?node-id=${node.replace(":", "-")}\n// component=Badge\nimport figma from "figma"\nconst instance = figma.selectedInstance\n${body}\n`);
+
+await test("figma_prop_unused: 読んだが出力に効かない property（Removable を読んで onRemove を出さない）。ほかと組み合わさったときだけ効くものは誤検知しない", () => {
+  const dir = workCopy((d) => {
+    writeTemplate(d, "Unused", "4:1", 'const removable = instance.getBoolean("Removable", { true: "x", false: undefined })\nconst label = instance.getBoolean("Has Label") ? instance.getString("Label") : undefined\nexport default { example: figma.code`<Badge label="${label}" />` }');
+  });
+  const r = check(snapshot({ "4:1": component("Unused", { Removable: B, "Has Label": B, Label: T }) }), dir);
+  assert.deepEqual(issues(r, "4:1", "figma_prop_unused").map((i) => i.prop), ["Removable"]);
+  assert.deepEqual(issues(r, "4:1", "unaccounted"), [], "読んではいるので unaccounted ではない");
+});
+
+await test("figma_prop_unused: 許容リストにある property は出さない", () => {
+  const dir = workCopy((d) => {
+    writeTemplate(d, "Unused", "4:1", 'instance.getEnum("State", { Default: false, Hover: false })\nexport default { example: figma.code`<Badge label="x" />` }');
+    fs.writeFileSync(path.join(d, "allow.json"), JSON.stringify({ Unused: { State: "Hover は実行時の状態" } }));
+  });
+  const r = check(snapshot({ "4:1": component("Unused", { State: V("Default", "Hover") }) }), dir);
+  assert.deepEqual(issues(r, "4:1", "figma_prop_unused"), []);
+  assert.deepEqual(r.results["4:1"].allowed, [{ prop: "State", reason: "Hover は実行時の状態" }]);
+});
+
+await test("figma_prop_unused: ペアワイズで回す部品でも比べる組を作る。3 つがそろったときだけ効くものは誤検知せず、効かないものは出す", () => {
+  const bools = Object.fromEntries(Array.from({ length: 9 }, (_, i) => [`B${i}`, B]));
+  const dir = workCopy((d) => {
+    writeTemplate(
+      d,
+      "Many",
+      "4:2",
+      'const b = Array.from({ length: 9 }, (_, i) => instance.getBoolean(`B${i}`))\nexport default { example: figma.code`<Badge label="x" ${b[0] && b[1] && b[8] ? "icon=\\"y\\"" : ""} ${b[2] ? "tone=\\"info\\"" : ""} ${b[3] ? "testID=\\"a\\"" : ""} ${b[4] ? "size=\\"small\\"" : ""} ${b[5] ? "dismissLabel=\\"d\\"" : ""} ${b[6] ? "aria=\\"1\\"" : ""} />` }',
+    );
+  });
+  const r = check(snapshot({ "4:2": component("Many", bools) }), dir);
+  assert.equal(r.results["4:2"].run.mode, "pairwise");
+  assert.deepEqual(issues(r, "4:2", "figma_prop_unused").map((i) => i.prop), ["B7"], "B7 だけは読んでも使っていない（B8 は B0・B1 とそろうと効く）");
+});
+
+// ── getSlot と、実行に失敗した状態の読み取り記録 ──────────────────────────────────────────────
+await test("getSlot: slot の property が無ければ undefined（ErrorHandle ではない）。Swift の slot ヘルパーの形でも例外にならず missing_prop だけ出る", () => {
+  const dir = workCopy((d) => {
+    writeTemplate(
+      d,
+      "Slot",
+      "4:3",
+      'function slot(name) {\n const result = instance.getSlot(name)\n if (!result) return figma.code`EmptyView()`\n if (result.connectedInstances?.length) return result.connectedInstances.map((n) => n.executeTemplate().example)\n if (result.some((s) => s.type === "ERROR" || s.type === "SLOT")) return figma.code`EmptyView()`\n return result\n}\nexport default { example: figma.code`<Badge label="x">${slot("Content")}</Badge>` }',
+    );
+  });
+  let r = check(snapshot({ "4:3": component("Slot", {}) }), dir);
+  assert.deepEqual(issues(r, "4:3", "template_error"), []);
+  assert.deepEqual(issues(r, "4:3", "missing_prop").map((i) => i.prop), ["Content"]);
+  // slot がある: 中身ありと空の 2 状態で回り、出力が変わるので使っている
+  r = check(snapshot({ "4:3": component("Slot", { Content: { type: "SLOT" } }) }), dir);
+  assert.equal(r.results["4:3"].run.states, 2);
+  assert.deepEqual(issues(r, "4:3").filter((i) => ["missing_prop", "unaccounted", "figma_prop_unused", "template_error"].includes(i.kind)), []);
+});
+
+await test("実行に失敗した状態でも、それまでの読み取りは使う（全状態が失敗しても missing_prop・unaccounted が出る）", () => {
+  const dir = workCopy((d) => writeTemplate(d, "AllFail", "4:4", 'instance.getEnum("Size", { Small: "s" })\ninstance.getString("Gone")\nthrow new Error("always")\nexport default { example: figma.code`<Badge />` }'));
+  const r = check(snapshot({ "4:4": component("All Fail", { Size: V("Small", "Large"), Color: V("Red", "Blue") }) }), dir);
+  assert.equal(r.results["4:4"].run.failed, r.results["4:4"].run.states);
+  const k = issues(r, "4:4").map((i) => `${i.kind}:${i.prop ?? ""}`).sort();
+  assert.deepEqual(k, ["missing_prop:Gone", "option_added:Size", "template_error:", "unaccounted:Color"]);
 });
 
 // ── 漏れ（コード → テンプレート）──────────────────────────────────────────────────────────
@@ -203,7 +270,7 @@ await test("状態: 上限以下は全組み合わせ、超えたら全ペアを
   const pw = enumerateStates(dims);
   assert.equal(pw.mode, "pairwise");
   assert.equal(pw.total, 4096);
-  assert.ok(pw.states.length < 60, `${pw.states.length} 状態`);
+  assert.ok(pw.states.length < 4096 / 4, `${pw.states.length} 状態`);
   for (let i = 0; i < dims.length; i++)
     for (let j = i + 1; j < dims.length; j++)
       for (const a of dims[i].values) for (const b of dims[j].values) assert.ok(pw.states.some((s) => s[`P${i}`] === a && s[`P${j}`] === b), `P${i}=${a} P${j}=${b}`);
@@ -254,6 +321,21 @@ await test("許容リスト: コードに無い prop を許容していたら st
   assert.ok(issues(r, "1:1", "stale_allow").some((i) => i.side === "code" && i.prop === "removed"));
 });
 
+await test("許容リスト: 全部品向けの \"*\"（$code の名前を指定した引数だけ、理由つき）。どの部品にも無ければ stale_allow、渡していれば allow_unneeded", () => {
+  const g = parseAllowlist({ "*": { State: "x", $code: { textContent: "生成コードの共通引数", "*": "全部", children: { category: "code-only" } } } });
+  assert.deepEqual(g["*"].problems.sort(), ['"*" に書けるのは $code だけ（State）', '"*" の $code.children に理由が無い', '"*" の $code は引数の名前を指定する（*）'].sort());
+  const dir = workCopy((d) => fs.writeFileSync(path.join(d, "allow.json"), JSON.stringify({ "*": { $code: { size: { category: "code-only", reason: "共通" }, gone: "どこにも無い" } } })));
+  const r = check(snapshot(), dir);
+  // Ternary Var は size を渡さない → 許容（scope: "*"）。Inline Enum は渡している → allow_unneeded
+  assert.ok(r.results["1:2"].allowed.some((a) => a.prop === "size" && a.scope === "*"), JSON.stringify(r.results["1:2"].allowed));
+  assert.ok(!issues(r, "1:2", "code_prop_unmapped").some((i) => i.prop === "size"));
+  assert.ok(notes(r, "1:1", "allow_unneeded").some((n) => n.prop === "size" && n.scope === "*"));
+  assert.deepEqual(r.globalIssues, [{ kind: "stale_allow", side: "code", scope: "*", prop: "gone" }]);
+  assert.ok(!Object.values(r.results).some((x) => (x.issues ?? []).some((i) => i.kind === "stale_allow")), "部品ごとには stale_allow を出さない");
+  // ラチェット: 全部品向けの不一致が増えたら新しい
+  assert.equal(regressions({ results: {} }, { results: {}, globalIssues: r.globalIssues }).length, 1);
+});
+
 // ── ラチェット（PR で増えたか）────────────────────────────────────────────────────────────
 await test("ラチェット: 必須の prop が別の名前で増えたら、同じ種類が main にあっても新しい不一致", () => {
   const was = { results: { x: { status: "drift", issues: [{ kind: "code_required_missing", prop: "label", when: { any: { Label: ['""'] } } }] } } };
@@ -298,6 +380,14 @@ await test("pr-check: 基準（report と snapshot）は --baseline-ref のコ�
   const res = run(["--baseline-repo", hub, "--baseline-ref", "main"]);
   assert.equal(res.status, 1, res.stdout + res.stderr);
   assert.match(res.stdout, /main より増えた不一致\n- Inline Enum \(1:1\)\n  - `Size` の値 Medium/);
+  // React の PR の形: 照合コードはベースのコミットから別のディレクトリに取り出したもの（git の外）で動かし、
+  // 基準は PR の checkout（--baseline-repo）から読む。照合コードの場所に依存しないこと
+  const extracted = fs.mkdtempSync(path.join(os.tmpdir(), "ds-base-sync-"));
+  fs.cpSync(sync, path.join(extracted, "sync"), { recursive: true, filter: (f) => !f.includes(`${path.sep}node_modules`) && !f.includes(`${path.sep}state${path.sep}`) });
+  fs.symlinkSync(path.join(sync, "node_modules"), path.join(extracted, "sync", "node_modules"));
+  const fromBase = spawnSync(process.execPath, [path.join(extracted, "sync", "ds-sync.mjs"), "pr-check", "--platform", "react-native", "--dir", repo, "--baseline-repo", hub, "--baseline-ref", "main"], { encoding: "utf8", env: { ...process.env, GITHUB_STEP_SUMMARY: "" } });
+  assert.equal(fromBase.status, 1, fromBase.stdout + fromBase.stderr);
+  assert.match(fromBase.stdout, /main より増えた不一致\n- Inline Enum/);
   // GitHub Actions の中: 別リポジトリ（RN / Swift）の PR から呼ばれたら、照合役の origin/main を基準にする。
   // 浅い checkout で origin/main がまだ無ければ、読み取りだけで 1 回取ってくる
   const clone = fs.mkdtempSync(path.join(os.tmpdir(), "ds-hubclone-"));

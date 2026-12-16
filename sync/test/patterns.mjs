@@ -235,6 +235,16 @@ await pattern("許容リスト", "コードにしか無い prop を許容リス�
   const a = (r.results[TAG]?.allowed ?? []).find((x) => x.side === "code");
   return { ok: unchanged(r, TAG) && a?.prop === "testID" && a?.category === "code-only", detail: JSON.stringify(a ?? kinds(r, TAG)) };
 });
+await pattern("コード", "テンプレートが Removable を読むのに onRemove を出さなくなった（関数型なので code_prop_unmapped では拾えない）", "要対応: figma_prop_unused", () => {
+  const dir = workCopy(({ replace }) => replace("code-connect/Tag.figma.ts", '      ${rp("onRemove", onRemove)}\n', ""));
+  const r = run(base, dir);
+  const i = freshIssues(r, TAG).find((x) => x.kind === "figma_prop_unused");
+  return { ok: i?.prop === "Removable" && !kinds(r, TAG).includes("code_prop_unmapped"), detail: kinds(r, TAG).join(",") || "検出なし" };
+});
+await pattern("Figma", "Text を空にした状態（デザイナーの入力）では、必須の children が欠けても要対応にしない", "一致のまま（code_required_missing は出ない）", () => {
+  const r = run(base, baselineDir);
+  return { ok: !(r.results[TAG]?.issues ?? []).some((i) => i.kind === "code_required_missing"), detail: kinds(r, TAG).join(",") || "なし" };
+});
 await pattern("コード", "コンポーネントのファイルを消した・移した", "要対応: source_missing", () => {
   const dir = workCopy(({ file }) => fs.renameSync(file("src/components/Tag.tsx"), file("src/components/Chip.tsx")));
   const k = kinds(run(base, dir), TAG);

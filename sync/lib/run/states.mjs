@@ -104,11 +104,16 @@ export function enumerateStates(dims, limit = STATE_LIMIT) {
   const total = product(dims);
   if (total <= limit) return { states: allCombinations(dims), mode: "all", total };
   const seen = new Set();
-  const states = [...pairwise(dims), ...oneFactorAtATime(dims, on), ...oneFactorAtATime(dims, off)].filter((s) => {
+  const unique = (s) => {
     const k = JSON.stringify(dims.map((d) => s[d.key]));
     return !seen.has(k) && seen.add(k);
-  });
-  return { states, mode: "pairwise", total };
+  };
+  const cover = [...pairwise(dims), ...oneFactorAtATime(dims, on), ...oneFactorAtATime(dims, off)].filter(unique);
+  // Neighbours: every state of the covering set with one property of the selected component set
+  // to each of its other values, so "does this property change the output?" can compare states
+  // that differ in that property only (nested-layer dimensions are not varied this way).
+  const neighbours = cover.flatMap((s) => dims.filter((d) => !d.nested).flatMap((d) => d.values.filter((v) => !Object.is(v, s[d.key])).map((v) => ({ ...s, [d.key]: v })))).filter(unique);
+  return { states: [...cover, ...neighbours], mode: "pairwise", total };
 }
 
 /** "Size=Small, Has Icon=false" for people. Representative values are left out. */

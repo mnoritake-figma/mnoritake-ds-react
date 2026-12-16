@@ -99,6 +99,13 @@ function runOne(compiled, { fig, defs, state, language }) {
     return run;
   }
   run.errorSections = example.sections.filter((s) => s.type === "ERROR").map((s) => s.message);
+  // What the template produced, for "does this Figma property change the output?": the code, which
+  // nested instance / slot each placeholder stands for, the imports and the metadata.
+  run.signature = JSON.stringify({
+    sections: example.sections.map((s) => (s.type === "CODE" ? s.code : s.type === "INSTANCE" ? { instance: s.symbolId } : s.type === "SLOT" ? { slot: s.propertyName } : { error: s.message })),
+    imports: run.exported.imports,
+    metadata: run.exported.metadata,
+  });
   run.text = renderSections(example.sections, language);
   run.call = readOutput(run.text, language);
   return run;

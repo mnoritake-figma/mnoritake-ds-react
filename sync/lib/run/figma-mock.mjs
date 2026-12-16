@@ -104,8 +104,9 @@ export function makeFigma({ name, defs, state, nested = {}, language, helpers, b
   }
 
   function slotResult(path, propName, value) {
-    // 推定: the slot itself renders as a SLOT section; connectedInstances holds the connected
-    // instances placed in it (none for an empty slot).
+    // Template API: an array holding the slot section (rendered as a clickable label), with
+    // connectedInstances = the connected instances placed directly in it. 推定: an empty slot is the
+    // same array with no connectedInstances (the docs do not say).
     const result = [{ type: "SLOT", guid: `slot-${++guid}`, propertyName: propName }];
     const inside = value === "<SLOT:empty>" ? [] : [instance(`${path}/slot:${propName}`, propName)];
     Object.defineProperty(result, "connectedInstances", { value: inside, enumerable: false });
@@ -171,7 +172,8 @@ export function makeFigma({ name, defs, state, nested = {}, language, helpers, b
       getSlot(prop) {
         const v = value("getSlot", prop);
         read("getSlot", prop, { value: v.ok ? v.value : undefined, error: v.error?.code });
-        if (!v.ok) return v.error;
+        // Template API: "undefined if the slot property is not found or has no valid reference"
+        if (!v.ok) return undefined;
         return slotResult(path, prop, selected ? v.value : "<SLOT:content>");
       },
       getPropertyValue(prop) {

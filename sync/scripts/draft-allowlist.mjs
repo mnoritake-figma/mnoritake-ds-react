@@ -6,7 +6,9 @@
 //
 // Each entry is in the allowlist's own format ("$code": { prop: { category, reason } }) under
 // the Figma component name, plus "$review" when the guess needs a person's eye. Required props
-// that are missing in some state are listed apart: an allowlist cannot excuse them.
+// that are missing in some state are listed apart: an allowlist cannot excuse them. Arguments that
+// every component has (SwiftUI's generated textContent / children) go into one "*" entry. The
+// entries a person must decide on are also written as a table: allowlist-review.md.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -42,8 +44,8 @@ const bare = (s) => normalize(s).replace(/^(is|has|show)(?=[a-z])/, "");
 // Reasons for props that recur across components. category: code-only | pending-figma.
 const KNOWN = {
   // SwiftUI: arguments the code generator adds to every component
-  "swift:textContent": { category: "code-only", reason: "コード生成が全部品の init に付ける共通の引数（文字列の差し込み用）。Figma の component property には対応しない" },
-  "swift:children": { category: "code-only", reason: "コード生成が全部品の init に付ける共通の引数（子ビューの差し込み用）。この部品のテンプレートは子を別の引数で渡すか、子を持たない" },
+  "swift:textContent": { everywhere: true, category: "code-only", reason: "コード生成が全部品の init に付ける共通の引数（文字列の差し込み用）。Figma の component property には対応しない" },
+  "swift:children": { everywhere: true, category: "code-only", reason: "コード生成が全部品の init に付ける共通の引数（子ビューの差し込み用）。子を別の引数（slot など）で渡す部品や、子を持たない部品では使わない" },
   // React
   href: { category: "code-only", reason: "リンクとして使うときの URL。Figma の部品にはリンク先の property が無い" },
   type: { category: "code-only", reason: "フォーム送信の種類（button / submit）。見た目に関係しない" },
@@ -76,6 +78,7 @@ function draftFor(platform, fig, prop, t) {
   const review = [];
   if (!known) review.push("理由を書く。Figma に対応させるなら pending-figma");
   if (known?.review) review.push(known.review);
+  if (entry.category === "pending-figma") review.push("Figma でこの property を足す予定があるか確かめる（予定が無ければ code-only）");
   // Figma already has a property of that name: probably a template omission, not a code-only prop
   if (similar) review.push(`Figma に同じ名前の ${similar} がある。テンプレートで渡すべきかもしれない（許容しない方がよい）`);
   return review.length ? { ...entry, $review: review.join(" / ") } : entry;
@@ -96,15 +99,24 @@ for (const p of config.platforms) {
   for (const [id, x] of Object.entries(r.results)) {
     const fig = snapshot.components[id];
     for (const i of x.issues ?? []) {
-      if (i.kind === "code_prop_unmapped") {
+      const known = KNOWN[`${p.id}:${i.prop}`];
+      if (i.kind === "code_prop_unmapped" && known?.everywhere) {
+        // An argument every component has (generated code): one entry for all components.
+        (((entries["*"] ??= { $code: {} }).$code)[i.prop] ??= { category: known.category, reason: known.reason, $components: 0 }).$components++;
+      } else if (i.kind === "code_prop_unmapped") {
         ((entries[fig.name] ??= { $code: {} }).$code)[i.prop] = draftFor(p.id, fig, i.prop, manifest.templates[id]);
+      } else if (i.kind === "figma_prop_unused") {
+        (entries[fig.name] ??= {})[i.prop] = {
+          reason: `（要記入）テンプレートは ${i.prop} を読むが、コード例には出していない`,
+          $review: "対応する prop を出すべきか（テンプレートを直す）、出さないのが正しいか（許容する）を決める",
+        };
       } else if (i.kind === "code_required_missing") {
         (notAllowlistable[p.id] ??= []).push({ component: fig.name, code: i.component, prop: i.prop, when: i.when, states: `${i.states}/${i.of}` });
       }
     }
   }
   const sorted = Object.fromEntries(Object.entries(entries).sort(([a], [b]) => a.localeCompare(b)));
-  draft[p.id] = { file: p.allowlist, count: Object.values(sorted).reduce((n, e) => n + Object.keys(e.$code).length, 0), entries: sorted };
+  draft[p.id] = { file: p.allowlist, count: Object.values(sorted).reduce((n, e) => n + Object.keys(e.$code ?? {}).length + Object.keys(e).filter((k) => !k.startsWith("$")).length, 0), entries: sorted };
 }
 draft.$notAllowlistable = {
   $comment: "許容リストでは消せないもの（必須の prop が、ある Figma の状態で渡らない）。テンプレートかコードを直すか、その状態が起きないことを確かめる。",
@@ -112,4 +124,47 @@ draft.$notAllowlistable = {
 };
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, JSON.stringify(draft, null, 2) + "\n");
+
+// The entries a person has to decide on, as one table to show (allowlist-review.md).
+const CATEGORY = { "code-only": "コードのみ", "pending-figma": "Figma の対応待ち" };
+const cell = (v) => String(v ?? "").replaceAll("|", "\\|").replaceAll("\n", " ");
+const review = [];
+for (const p of config.platforms) {
+  for (const [component, e] of Object.entries(draft[p.id]?.entries ?? {})) {
+    for (const [prop, x] of Object.entries(e)) {
+      if (prop.startsWith("$") || !x.$review) continue;
+      review.push([p.name, component, `${prop}（Figma の property）`, "（Figma 側の許容）", x.reason, x.$review]);
+    }
+    for (const [prop, x] of Object.entries(e.$code ?? {})) {
+      if (!x.$review) continue;
+      review.push([p.name, component, prop, CATEGORY[x.category] ?? x.category, x.reason, x.$review]);
+    }
+  }
+}
+const required = Object.entries(notAllowlistable).flatMap(([pid, list]) =>
+  list.map((x) => [config.platforms.find((p) => p.id === pid).name, x.component, x.prop, Object.entries(x.when.any ?? x.when.some ?? {}).map(([k, v]) => `${k}=${v.join("|")}`).join(" / ") || "どの状態でも", x.states]),
+);
+const md = [
+  "# 許容リストの案のうち、人の判断が要るもの",
+  "",
+  `\`sync/proposals/allowlist-draft.json\` のうち、区分や理由を機械で決めきれなかった項目です（\`node sync/scripts/draft-allowlist.mjs\` が作る。Figma のスナップショット: ${snapshot.fetchedAt}）。決まったら、案の \`$review\` を消して各リポジトリの許容リストに写します。`,
+  "",
+  "区分: コードのみ（code-only）＝コードにしか無く、Figma に出す予定もない／Figma の対応待ち（pending-figma）＝Figma に property ができたらテンプレートで渡す。",
+  "",
+  `## 許容リストの項目（${review.length} 件）`,
+  "",
+  "| プラットフォーム | 部品（Figma） | prop | 区分の案 | 理由の下書き | 人の判断が要る理由 |",
+  "|---|---|---|---|---|---|",
+  ...review.map((r) => `| ${r.map(cell).join(" | ")} |`),
+  "",
+  `## 許容リストでは消せないもの（${required.length} 件）`,
+  "",
+  "必須の prop が、ある Figma の状態で渡らない（code_required_missing）。テンプレートかコードを直します。",
+  "",
+  "| プラットフォーム | 部品（Figma） | prop | 欠ける状態 | 状態の数 |",
+  "|---|---|---|---|---|",
+  ...required.map((r) => `| ${r.map(cell).join(" | ")} |`),
+  "",
+].join("\n");
+fs.writeFileSync(path.join(path.dirname(out), "allowlist-review.md"), md);
 console.log(`${path.relative(process.cwd(), out)}: ${config.platforms.map((p) => `${p.id} ${draft[p.id]?.count ?? "-"} 件`).join(" / ")}`);
