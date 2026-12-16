@@ -16,11 +16,16 @@ const label = hasLabel ? instance.getString("Label") : undefined;
 const error = instance.getBoolean("Has Error") ? instance.getString("Error") : undefined;
 const description = instance.getBoolean("Has Description") ? instance.getString("Description") : undefined;
 const open = instance.getBoolean("Open");
+// SelectField needs its items as children in every state. With a selected value, the item is that
+// value; with a placeholder (nothing selected) or an empty value, a sample item stands for the list.
+const item = selectedKey
+  ? figma.code`<SelectItem id="${selectedKey}">${value}</SelectItem>`
+  : figma.code`<SelectItem id="option">Option</SelectItem>`;
 export default {
  id:"SelectField",imports:['import { SelectField, SelectItem } from "primitives";'],
  example:figma.code`<SelectField
  ${rp("label",label)} ${hasLabel ? "" : rp("aria-label",instance.getString("Label"))}
  ${rp("isDisabled",isDisabled)} ${rp("isInvalid",isInvalid)} ${rp("errorMessage",error)}
  ${rp("description",description)} ${rp("defaultSelectedKey",selectedKey)} ${rp("placeholder",placeholder)} ${rp("defaultOpen",open)}
- >${selectedKey ? figma.code`<SelectItem id="${selectedKey}">${value}</SelectItem>` : ""}</SelectField>`,metadata:{nestable:true}
+ >${item}</SelectField>`,metadata:{nestable:true}
 };
