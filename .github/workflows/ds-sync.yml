@@ -73,11 +73,13 @@ jobs:
         if: steps.gate.outputs.go == 'true'
         with:
           repository: mnoritake-figma/mnoritake-ds-swift
+          ref: main # 本番の照合。対になるブランチは使わない（テストの ds-sync-test.yml だけが使う）
           path: .platforms/swift
       - uses: actions/checkout@v4
         if: steps.gate.outputs.go == 'true'
         with:
           repository: mnoritake-figma/mnoritake-ds-reactNative
+          ref: main # 本番の照合。対になるブランチは使わない（テストの ds-sync-test.yml だけが使う）
           path: .platforms/react-native
 
       # コード側の型（props と値）を読むために、React と RN の依存を入れる。

@@ -48,19 +48,28 @@ function errorText(e) {
 }
 
 /**
- * Run in every state. fig: the snapshot entry ({ name, props }); defs = fig.props.
- * Returns { dims, mode, total, runs: [{ state, error?, reads, nestedReads, warnings, exported, text, call }] }.
+ * Run in every state. fig: the snapshot entry ({ name, props, layers?, variants? }); defs = fig.props.
+ * context: { components (the snapshot's, for nested instances), connected (component ids with a
+ * template on this platform, for findConnectedInstances) }.
+ * Returns { dims, mode, total, runs: [{ state, error?, reads, nestedReads, lookups, warnings, exported, text, call }] }.
  */
-export function executeTemplate({ template, file, fig, language, limit = STATE_LIMIT }) {
-  const compiled = compileTemplate(template, file);
+export function executeTemplate({ template, file, fig, language, limit = STATE_LIMIT, context = {} }) {
   const defs = fig?.props ?? {};
+  let compiled;
+  try {
+    compiled = compileTemplate(template, file);
+  } catch (e) {
+    // JavaScript that does not compile (the CLI's TypeScript transpile accepts more than V8 does):
+    // this component cannot be checked (template_error); the other components still are.
+    return { dims: [], mode: "all", total: 0, compileError: true, runs: [{ state: {}, error: `テンプレートを JavaScript として読めない（${errorText(e)}）`, reads: [], nestedReads: [], lookups: [], warnings: [] }] };
+  }
   const base = figmaDimensions(defs);
   let nestedDims = [];
   let result;
   for (let round = 0; round < MAX_ROUNDS; round++) {
     const dims = [...base, ...nestedDims];
     const { states, mode, total } = enumerateStates(dims, limit);
-    const runs = states.map((state) => runOne(compiled, { fig, defs, state, language }));
+    const runs = states.map((state) => runOne(compiled, { fig, defs, state, language, context }));
     result = { dims, mode, total, runs };
     // Nested layers whose properties the template read: give them their own dimensions too.
     const known = new Set(dims.map((d) => d.key));
@@ -68,7 +77,7 @@ export function executeTemplate({ template, file, fig, language, limit = STATE_L
     for (const r of runs)
       for (const n of r.nestedReads) {
         const key = n.method === "findText" ? `${n.path}::textContent` : `${n.path}::${n.prop}`;
-        if (known.has(key) || found.has(key)) continue;
+        if (known.has(key) || found.has(key) || n.error) continue;
         if (n.method === "getEnum" && n.keys?.length > 1) found.set(key, { key, nested: true, prop: `${n.path}::${n.prop}`, values: n.keys });
         else if (n.method === "getBoolean") found.set(key, { key, nested: true, prop: `${n.path}::${n.prop}`, values: [true, false] });
       }
@@ -78,12 +87,12 @@ export function executeTemplate({ template, file, fig, language, limit = STATE_L
   return result;
 }
 
-function runOne(compiled, { fig, defs, state, language }) {
+function runOne(compiled, { fig, defs, state, language, context }) {
   const selectedState = {};
   const nested = {};
   for (const [k, v] of Object.entries(state)) (k.includes("::") ? nested : selectedState)[k] = v;
-  const mock = makeFigma({ name: fig?.name ?? "?", defs, state: selectedState, nested, language, helpers: { react: compiled.react } });
-  const run = { state, reads: mock.reads, nestedReads: mock.nestedReads, warnings: mock.warnings };
+  const mock = makeFigma({ name: fig?.name ?? "?", defs, state: selectedState, nested, language, helpers: { react: compiled.react }, fig, components: context.components, connected: context.connected });
+  const run = { state, reads: mock.reads, nestedReads: mock.nestedReads, lookups: mock.lookups, warnings: mock.warnings };
   let exported;
   try {
     exported = compiled.run(mock.figma);

@@ -1,0 +1,1894 @@
+{
+ "$comment": "GET /v1/files/:key/nodes?ids=… の応答の形（developers.figma.com の File endpoints）。レイヤーの名前・種類・インスタンスの部品は実ファイル（Figma MCP で読み取り、2026-12-16）のもの。位置・塗りなどは省いた",
+ "name": "mnoritake DS",
+ "lastModified": "2026-12-16T00:00:00Z",
+ "nodes": {
+  "5:14752": {
+   "document": {
+    "id": "5:14752",
+    "name": "Pricing Card",
+    "type": "COMPONENT_SET",
+    "children": [
+     {
+      "id": "5:14753",
+      "name": "Device=Desktop, Variant=Stroke",
+      "type": "COMPONENT",
+      "children": [
+       {
+        "id": "5:14754",
+        "name": "Top",
+        "type": "FRAME",
+        "children": [
+         {
+          "id": "5:14755",
+          "name": "Text Heading",
+          "type": "INSTANCE",
+          "componentId": "7:894",
+          "componentProperties": {},
+          "children": [
+           {
+            "id": "I5:14755;1:1",
+            "name": "Text Heading",
+            "type": "TEXT",
+            "characters": "Text Heading"
+           }
+          ]
+         },
+         {
+          "id": "5:14756",
+          "name": "Text Price",
+          "type": "INSTANCE",
+          "componentId": "7:870",
+          "componentProperties": {},
+          "children": [
+           {
+            "id": "I5:14756;7:871",
+            "name": "Price",
+            "type": "FRAME",
+            "children": [
+             {
+              "id": "I5:14756;7:872",
+              "name": "$",
+              "type": "TEXT",
+              "characters": "$"
+             },
+             {
+              "id": "I5:14756;7:873",
+              "name": "50",
+              "type": "TEXT",
+              "characters": "50"
+             }
+            ]
+           },
+           {
+            "id": "I5:14756;7:874",
+            "name": "/ mo",
+            "type": "TEXT",
+            "characters": "/ mo"
+           }
+          ]
+         },
+         {
+          "id": "5:14757",
+          "name": "Text List",
+          "type": "INSTANCE",
+          "componentId": "7:833",
+          "componentProperties": {},
+          "children": [
+           {
+            "id": "I5:14757;2162:8058",
+            "name": "Title",
+            "type": "FRAME",
+            "children": [
+             {
+              "id": "I5:14757;2162:8059",
+              "name": "Text Strong",
+              "type": "INSTANCE",
+              "componentId": "7:884",
+              "componentProperties": {}
+             }
+            ]
+           },
+           {
+            "id": "I5:14757;6062:8684",
+            "name": "Slot",
+            "type": "SLOT",
+            "children": [
+             {
+              "id": "I5:14757;6062:8684;15:1942",
+              "name": "Text List Item",
+              "type": "INSTANCE",
+              "componentId": "7:902",
+              "componentProperties": {},
+              "children": [
+               {
+                "id": "I5:14757;6062:8684;15:1942;1:1",
+                "name": "List item",
+                "type": "TEXT",
+                "characters": "List item"
+               }
+              ]
+             },
+             {
+              "id": "I5:14757;6062:8684;15:1943",
+              "name": "Text List Item",
+              "type": "INSTANCE",
+              "componentId": "7:902",
+              "componentProperties": {},
+              "children": [
+               {
+                "id": "I5:14757;6062:8684;15:1943;1:1",
+                "name": "List item",
+                "type": "TEXT",
+                "characters": "List item"
+               }
+              ]
+             },
+             {
+              "id": "I5:14757;6062:8684;15:1944",
+              "name": "Text List Item",
+              "type": "INSTANCE",
+              "componentId": "7:902",
+              "componentProperties": {},
+              "children": [
+               {
+                "id": "I5:14757;6062:8684;15:1944;1:1",
+                "name": "List item",
+                "type": "TEXT",
+                "characters": "List item"
+               }
+              ]
+             },
+             {
+              "id": "I5:14757;6062:8684;15:1945",
+              "name": "Text List Item",
+              "type": "INSTANCE",
+              "componentId": "7:902",
+              "componentProperties": {},
+              "children": [
+               {
+                "id": "I5:14757;6062:8684;15:1945;1:1",
+                "name": "List item",
+                "type": "TEXT",
+                "characters": "List item"
+               }
+              ]
+             },
+             {
+              "id": "I5:14757;6062:8684;15:1946",
+              "name": "Text List Item",
+              "type": "INSTANCE",
+              "componentId": "7:902",
+              "componentProperties": {},
+              "children": [
+               {
+                "id": "I5:14757;6062:8684;15:1946;1:1",
+                "name": "List item",
+                "type": "TEXT",
+                "characters": "List item"
+               }
+              ]
+             },
+             {
+              "id": "I5:14757;6062:8684;15:1947",
+              "name": "Text List Item",
+              "type": "INSTANCE",
+              "componentId": "7:902",
+              "componentProperties": {},
+              "children": [
+               {
+                "id": "I5:14757;6062:8684;15:1947;1:1",
+                "name": "List item",
+                "type": "TEXT",
+                "characters": "List item"
+               }
+              ]
+             },
+             {
+              "id": "I5:14757;6062:8684;15:1948",
+              "name": "Text List Item",
+              "type": "INSTANCE",
+              "componentId": "7:902",
+              "componentProperties": {},
+              "children": [
+               {
+                "id": "I5:14757;6062:8684;15:1948;1:1",
+                "name": "List item",
+                "type": "TEXT",
+                "characters": "List item"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "5:14758",
+        "name": "Button",
+        "type": "INSTANCE",
+        "componentId": "3:130",
+        "componentProperties": {},
+        "children": [
+         {
+          "id": "I5:14758;1:1",
+          "name": "Star",
+          "type": "INSTANCE",
+          "componentId": "5:1537",
+          "componentProperties": {}
+         },
+         {
+          "id": "I5:14758;1:2",
+          "name": "Button",
+          "type": "TEXT",
+          "characters": "Button"
+         },
+         {
+          "id": "I5:14758;1:3",
+          "name": "X",
+          "type": "INSTANCE",
+          "componentId": "5:1641",
+          "componentProperties": {}
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "5:14760",
+      "name": "Device=Desktop, Variant=Brand",
+      "type": "COMPONENT",
+      "children": [
+       {
+        "id": "5:14761",
+        "name": "Top",
+        "type": "FRAME",
+        "children": [
+         {
+          "id": "5:14762",
+          "name": "Text Heading",
+          "type": "INSTANCE",
+          "componentId": "7:894",
+          "componentProperties": {},
+          "children": [
+           {
+            "id": "I5:14762;1:1",
+            "name": "Text Heading",
+            "type": "TEXT",
+            "characters": "Text Heading"
+           }
+          ]
+         },
+         {
+          "id": "5:14763",
+          "name": "Text Price",
+          "type": "INSTANCE",
+          "componentId": "7:870",
+          "componentProperties": {},
+          "children": [
+           {
+            "id": "I5:14763;7:871",
+            "name": "Price",
+            "type": "FRAME",
+            "children": [
+             {
+              "id": "I5:14763;7:872",
+              "name": "$",
+              "type": "TEXT",
+              "characters": "$"
+             },
+             {
+              "id": "I5:14763;7:873",
+              "name": "50",
+              "type": "TEXT",
+              "characters": "50"
+             }
+            ]
+           },
+           {
+            "id": "I5:14763;7:874",
+            "name": "/ mo",
+            "type": "TEXT",
+            "characters": "/ mo"
+           }
+          ]
+         },
+         {
+          "id": "5:14764",
+          "name": "Text List",
+          "type": "INSTANCE",
+          "componentId": "7:833",
+          "componentProperties": {},
+          "children": [
+           {
+            "id": "I5:14764;2162:8058",
+            "name": "Title",
+            "type": "FRAME",
+            "children": [
+             {
+              "id": "I5:14764;2162:8059",
+              "name": "Text Strong",
+              "type": "INSTANCE",
+              "componentId": "7:884",
+              "componentProperties": {}
+             }
+            ]
+           },
+           {
+            "id": "I5:14764;6062:8684",
+            "name": "Slot",
+            "type": "SLOT",
+            "children": [
+             {
+              "id": "I5:14764;6062:8684;15:1942",
+              "name": "Text List Item",
+              "type": "INSTANCE",
+              "componentId": "7:902",
+              "componentProperties": {},
+              "children": [
+               {
+                "id": "I5:14764;6062:8684;15:1942;1:1",
+                "name": "List item",
+                "type": "TEXT",
+                "characters": "List item"
+               }
+              ]
+             },
+             {
+              "id": "I5:14764;6062:8684;15:1943",
+              "name": "Text List Item",
+              "type": "INSTANCE",
+              "componentId": "7:902",
+              "componentProperties": {},
+              "children": [
+               {
+                "id": "I5:14764;6062:8684;15:1943;1:1",
+                "name": "List item",
+                "type": "TEXT",
+                "characters": "List item"
+               }
+              ]
+             },
+             {
+              "id": "I5:14764;6062:8684;15:1944",
+              "name": "Text List Item",
+              "type": "INSTANCE",
+              "componentId": "7:902",
+              "componentProperties": {},
+              "children": [
+               {
+                "id": "I5:14764;6062:8684;15:1944;1:1",
+                "name": "List item",
+                "type": "TEXT",
+                "characters": "List item"
+               }
+              ]
+             },
+             {
+              "id": "I5:14764;6062:8684;15:1945",
+              "name": "Text List Item",
+              "type": "INSTANCE",
+              "componentId": "7:902",
+              "componentProperties": {},
+              "children": [
+               {
+                "id": "I5:14764;6062:8684;15:1945;1:1",
+                "name": "List item",
+                "type": "TEXT",
+                "characters": "List item"
+               }
+              ]
+             },
+             {
+              "id": "I5:14764;6062:8684;15:1946",
+              "name": "Text List Item",
+              "type": "INSTANCE",
+              "componentId": "7:902",
+              "componentProperties": {},
+              "children": [
+               {
+                "id": "I5:14764;6062:8684;15:1946;1:1",
+                "name": "List item",
+                "type": "TEXT",
+                "characters": "List item"
+               }
+              ]
+             },
+             {
+              "id": "I5:14764;6062:8684;15:1947",
+              "name": "Text List Item",
+              "type": "INSTANCE",
+              "componentId": "7:902",
+              "componentProperties": {},
+              "children": [
+               {
+                "id": "I5:14764;6062:8684;15:1947;1:1",
+                "name": "List item",
+                "type": "TEXT",
+                "characters": "List item"
+               }
+              ]
+             },
+             {
+              "id": "I5:14764;6062:8684;15:1948",
+              "name": "Text List Item",
+              "type": "INSTANCE",
+              "componentId": "7:902",
+              "componentProperties": {},
+              "children": [
+               {
+                "id": "I5:14764;6062:8684;15:1948;1:1",
+                "name": "List item",
+                "type": "TEXT",
+                "characters": "List item"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "5:14765",
+        "name": "Button",
+        "type": "INSTANCE",
+        "componentId": "3:142",
+        "componentProperties": {},
+        "children": [
+         {
+          "id": "I5:14765;1:1",
+          "name": "Star",
+          "type": "INSTANCE",
+          "componentId": "5:1537",
+          "componentProperties": {}
+         },
+         {
+          "id": "I5:14765;1:2",
+          "name": "Button",
+          "type": "TEXT",
+          "characters": "Button"
+         },
+         {
+          "id": "I5:14765;1:3",
+          "name": "X",
+          "type": "INSTANCE",
+          "componentId": "5:1641",
+          "componentProperties": {}
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "5:14767",
+      "name": "Device=Mobile, Variant=Stroke",
+      "type": "COMPONENT",
+      "children": [
+       {
+        "id": "5:14768",
+        "name": "Top",
+        "type": "FRAME",
+        "children": [
+         {
+          "id": "5:14773",
+          "name": "Title",
+          "type": "FRAME",
+          "children": [
+           {
+            "id": "5:14769",
+            "name": "Text Heading",
+            "type": "INSTANCE",
+            "componentId": "7:894",
+            "componentProperties": {},
+            "children": [
+             {
+              "id": "I5:14769;1:1",
+              "name": "Text Heading",
+              "type": "TEXT",
+              "characters": "Text Heading"
+             }
+            ]
+           },
+           {
+            "id": "5:14770",
+            "name": "Text Price",
+            "type": "INSTANCE",
+            "componentId": "7:875",
+            "componentProperties": {},
+            "children": [
+             {
+              "id": "I5:14770;7:871",
+              "name": "Price",
+              "type": "FRAME",
+              "children": [
+               {
+                "id": "I5:14770;7:872",
+                "name": "$",
+                "type": "TEXT",
+                "characters": "$"
+               },
+               {
+                "id": "I5:14770;7:873",
+                "name": "50",
+                "type": "TEXT",
+                "characters": "50"
+               }
+              ]
+             },
+             {
+              "id": "I5:14770;7:874",
+              "name": "/ mo",
+              "type": "TEXT",
+              "characters": "/ mo"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "5:14771",
+          "name": "Text List",
+          "type": "INSTANCE",
+          "componentId": "7:844",
+          "componentProperties": {},
+          "children": [
+           {
+            "id": "I5:14771;2162:8058",
+            "name": "Title",
+            "type": "FRAME",
+            "children": [
+             {
+              "id": "I5:14771;2162:8059",
+              "name": "Text Strong",
+              "type": "INSTANCE",
+              "componentId": "7:884",
+              "componentProperties": {}
+             }
+            ]
+           },
+           {
+            "id": "I5:14771;6062:8684",
+            "name": "Slot",
+            "type": "SLOT",
+            "children": [
+             {
+              "id": "I5:14771;6062:8684;15:1942",
+              "name": "Text List Item",
+              "type": "INSTANCE",
+              "componentId": "7:902",
+              "componentProperties": {},
+              "children": [
+               {
+                "id": "I5:14771;6062:8684;15:1942;1:1",
+                "name": "List item",
+                "type": "TEXT",
+                "characters": "List item"
+               }
+              ]
+             },
+             {
+              "id": "I5:14771;6062:8684;15:1943",
+              "name": "Text List Item",
+              "type": "INSTANCE",
+              "componentId": "7:902",
+              "componentProperties": {},
+              "children": [
+               {
+                "id": "I5:14771;6062:8684;15:1943;1:1",
+                "name": "List item",
+                "type": "TEXT",
+                "characters": "List item"
+               }
+              ]
+             },
+             {
+              "id": "I5:14771;6062:8684;15:1944",
+              "name": "Text List Item",
+              "type": "INSTANCE",
+              "componentId": "7:902",
+              "componentProperties": {},
+              "children": [
+               {
+                "id": "I5:14771;6062:8684;15:1944;1:1",
+                "name": "List item",
+                "type": "TEXT",
+                "characters": "List item"
+               }
+              ]
+             },
+             {
+              "id": "I5:14771;6062:8684;15:1945",
+              "name": "Text List Item",
+              "type": "INSTANCE",
+              "componentId": "7:902",
+              "componentProperties": {},
+              "children": [
+               {
+                "id": "I5:14771;6062:8684;15:1945;1:1",
+                "name": "List item",
+                "type": "TEXT",
+                "characters": "List item"
+               }
+              ]
+             },
+             {
+              "id": "I5:14771;6062:8684;15:1946",
+              "name": "Text List Item",
+              "type": "INSTANCE",
+              "componentId": "7:902",
+              "componentProperties": {},
+              "children": [
+               {
+                "id": "I5:14771;6062:8684;15:1946;1:1",
+                "name": "List item",
+                "type": "TEXT",
+                "characters": "List item"
+               }
+              ]
+             },
+             {
+              "id": "I5:14771;6062:8684;15:1947",
+              "name": "Text List Item",
+              "type": "INSTANCE",
+              "componentId": "7:902",
+              "componentProperties": {},
+              "children": [
+               {
+                "id": "I5:14771;6062:8684;15:1947;1:1",
+                "name": "List item",
+                "type": "TEXT",
+                "characters": "List item"
+               }
+              ]
+             },
+             {
+              "id": "I5:14771;6062:8684;15:1948",
+              "name": "Text List Item",
+              "type": "INSTANCE",
+              "componentId": "7:902",
+              "componentProperties": {},
+              "children": [
+               {
+                "id": "I5:14771;6062:8684;15:1948;1:1",
+                "name": "List item",
+                "type": "TEXT",
+                "characters": "List item"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "5:14772",
+        "name": "Button",
+        "type": "INSTANCE",
+        "componentId": "3:130",
+        "componentProperties": {},
+        "children": [
+         {
+          "id": "I5:14772;1:1",
+          "name": "Star",
+          "type": "INSTANCE",
+          "componentId": "5:1537",
+          "componentProperties": {}
+         },
+         {
+          "id": "I5:14772;1:2",
+          "name": "Button",
+          "type": "TEXT",
+          "characters": "Button"
+         },
+         {
+          "id": "I5:14772;1:3",
+          "name": "X",
+          "type": "INSTANCE",
+          "componentId": "5:1641",
+          "componentProperties": {}
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "5:14774",
+      "name": "Device=Mobile, Variant=Brand",
+      "type": "COMPONENT",
+      "children": [
+       {
+        "id": "5:14775",
+        "name": "Top",
+        "type": "FRAME",
+        "children": [
+         {
+          "id": "5:14780",
+          "name": "Title",
+          "type": "FRAME",
+          "children": [
+           {
+            "id": "5:14776",
+            "name": "Text Heading",
+            "type": "INSTANCE",
+            "componentId": "7:894",
+            "componentProperties": {},
+            "children": [
+             {
+              "id": "I5:14776;1:1",
+              "name": "Text Heading",
+              "type": "TEXT",
+              "characters": "Text Heading"
+             }
+            ]
+           },
+           {
+            "id": "5:14777",
+            "name": "Text Price",
+            "type": "INSTANCE",
+            "componentId": "7:875",
+            "componentProperties": {},
+            "children": [
+             {
+              "id": "I5:14777;7:871",
+              "name": "Price",
+              "type": "FRAME",
+              "children": [
+               {
+                "id": "I5:14777;7:872",
+                "name": "$",
+                "type": "TEXT",
+                "characters": "$"
+               },
+               {
+                "id": "I5:14777;7:873",
+                "name": "50",
+                "type": "TEXT",
+                "characters": "50"
+               }
+              ]
+             },
+             {
+              "id": "I5:14777;7:874",
+              "name": "/ mo",
+              "type": "TEXT",
+              "characters": "/ mo"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "5:14778",
+          "name": "Text List",
+          "type": "INSTANCE",
+          "componentId": "7:844",
+          "componentProperties": {},
+          "children": [
+           {
+            "id": "I5:14778;2162:8058",
+            "name": "Title",
+            "type": "FRAME",
+            "children": [
+             {
+              "id": "I5:14778;2162:8059",
+              "name": "Text Strong",
+              "type": "INSTANCE",
+              "componentId": "7:884",
+              "componentProperties": {}
+             }
+            ]
+           },
+           {
+            "id": "I5:14778;6062:8684",
+            "name": "Slot",
+            "type": "SLOT",
+            "children": [
+             {
+              "id": "I5:14778;6062:8684;15:1942",
+              "name": "Text List Item",
+              "type": "INSTANCE",
+              "componentId": "7:902",
+              "componentProperties": {},
+              "children": [
+               {
+                "id": "I5:14778;6062:8684;15:1942;1:1",
+                "name": "List item",
+                "type": "TEXT",
+                "characters": "List item"
+               }
+              ]
+             },
+             {
+              "id": "I5:14778;6062:8684;15:1943",
+              "name": "Text List Item",
+              "type": "INSTANCE",
+              "componentId": "7:902",
+              "componentProperties": {},
+              "children": [
+               {
+                "id": "I5:14778;6062:8684;15:1943;1:1",
+                "name": "List item",
+                "type": "TEXT",
+                "characters": "List item"
+               }
+              ]
+             },
+             {
+              "id": "I5:14778;6062:8684;15:1944",
+              "name": "Text List Item",
+              "type": "INSTANCE",
+              "componentId": "7:902",
+              "componentProperties": {},
+              "children": [
+               {
+                "id": "I5:14778;6062:8684;15:1944;1:1",
+                "name": "List item",
+                "type": "TEXT",
+                "characters": "List item"
+               }
+              ]
+             },
+             {
+              "id": "I5:14778;6062:8684;15:1945",
+              "name": "Text List Item",
+              "type": "INSTANCE",
+              "componentId": "7:902",
+              "componentProperties": {},
+              "children": [
+               {
+                "id": "I5:14778;6062:8684;15:1945;1:1",
+                "name": "List item",
+                "type": "TEXT",
+                "characters": "List item"
+               }
+              ]
+             },
+             {
+              "id": "I5:14778;6062:8684;15:1946",
+              "name": "Text List Item",
+              "type": "INSTANCE",
+              "componentId": "7:902",
+              "componentProperties": {},
+              "children": [
+               {
+                "id": "I5:14778;6062:8684;15:1946;1:1",
+                "name": "List item",
+                "type": "TEXT",
+                "characters": "List item"
+               }
+              ]
+             },
+             {
+              "id": "I5:14778;6062:8684;15:1947",
+              "name": "Text List Item",
+              "type": "INSTANCE",
+              "componentId": "7:902",
+              "componentProperties": {},
+              "children": [
+               {
+                "id": "I5:14778;6062:8684;15:1947;1:1",
+                "name": "List item",
+                "type": "TEXT",
+                "characters": "List item"
+               }
+              ]
+             },
+             {
+              "id": "I5:14778;6062:8684;15:1948",
+              "name": "Text List Item",
+              "type": "INSTANCE",
+              "componentId": "7:902",
+              "componentProperties": {},
+              "children": [
+               {
+                "id": "I5:14778;6062:8684;15:1948;1:1",
+                "name": "List item",
+                "type": "TEXT",
+                "characters": "List item"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "5:14779",
+        "name": "Button",
+        "type": "INSTANCE",
+        "componentId": "3:142",
+        "componentProperties": {},
+        "children": [
+         {
+          "id": "I5:14779;1:1",
+          "name": "Star",
+          "type": "INSTANCE",
+          "componentId": "5:1537",
+          "componentProperties": {}
+         },
+         {
+          "id": "I5:14779;1:2",
+          "name": "Button",
+          "type": "TEXT",
+          "characters": "Button"
+         },
+         {
+          "id": "I5:14779;1:3",
+          "name": "X",
+          "type": "INSTANCE",
+          "componentId": "5:1641",
+          "componentProperties": {}
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "componentPropertyDefinitions": {
+     "Device": {
+      "type": "VARIANT",
+      "defaultValue": "Desktop",
+      "variantOptions": [
+       "Desktop",
+       "Mobile"
+      ]
+     },
+     "Variant": {
+      "type": "VARIANT",
+      "defaultValue": "Stroke",
+      "variantOptions": [
+       "Stroke",
+       "Brand"
+      ]
+     }
+    }
+   },
+   "components": {
+    "7:894": {
+     "key": "ca0caf2ef1c0ccaf65c34c610839d4718d39f575",
+     "name": "Line Clamp=None",
+     "description": "",
+     "remote": false,
+     "componentSetId": "279:119",
+     "documentationLinks": []
+    },
+    "7:870": {
+     "key": "770a52a2d6b9cda62c776b3c1ec6387f452f07bd",
+     "name": "Size=Large",
+     "description": "",
+     "remote": false,
+     "componentSetId": "7:869",
+     "documentationLinks": []
+    },
+    "7:833": {
+     "key": "158c530739c74487fb312c3cdfae6c862c3d81bd",
+     "name": "Density=Default",
+     "description": "",
+     "remote": false,
+     "componentSetId": "7:832",
+     "documentationLinks": []
+    },
+    "7:884": {
+     "key": "k-text-strong",
+     "name": "Text Strong",
+     "description": "",
+     "remote": false,
+     "documentationLinks": []
+    },
+    "7:902": {
+     "key": "k-text-list-item",
+     "name": "Text List Item",
+     "description": "",
+     "remote": false,
+     "documentationLinks": []
+    },
+    "3:130": {
+     "key": "d92900463be4c836d275ef7f13a599f44748ea64",
+     "name": "Variant=Primary, State=Default, Size=Medium",
+     "description": "",
+     "remote": false,
+     "componentSetId": "3:129",
+     "documentationLinks": []
+    },
+    "5:1537": {
+     "key": "k-star",
+     "name": "Star",
+     "description": "",
+     "remote": false,
+     "documentationLinks": []
+    },
+    "5:1641": {
+     "key": "k-x",
+     "name": "X",
+     "description": "",
+     "remote": false,
+     "documentationLinks": []
+    },
+    "3:142": {
+     "key": "b47c5740173ef5835795928931e249e523181449",
+     "name": "Variant=Neutral, State=Default, Size=Medium",
+     "description": "",
+     "remote": false,
+     "componentSetId": "3:129",
+     "documentationLinks": []
+    },
+    "7:875": {
+     "key": "924c49937591be71179c8b46161c65bf86c4cf32",
+     "name": "Size=Small",
+     "description": "",
+     "remote": false,
+     "componentSetId": "7:869",
+     "documentationLinks": []
+    },
+    "7:844": {
+     "key": "e56057c96ef1fef5e5bd041e2cd9b988c8e047da",
+     "name": "Density=Tight",
+     "description": "",
+     "remote": false,
+     "componentSetId": "7:832",
+     "documentationLinks": []
+    }
+   },
+   "componentSets": {
+    "279:119": {
+     "key": "eb1a74317ebd8bcd2341fdcacf93e1a7e791ed66",
+     "name": "Text Heading",
+     "description": "",
+     "remote": false,
+     "documentationLinks": []
+    },
+    "7:869": {
+     "key": "9eca43e2880b0cfab0f6ca80953a4fdee4b0d1c4",
+     "name": "Text Price",
+     "description": "",
+     "remote": false,
+     "documentationLinks": []
+    },
+    "7:832": {
+     "key": "73de5a42bc2d8bcc6db4dbc4f88eb3df647f7556",
+     "name": "Text List",
+     "description": "",
+     "remote": false,
+     "documentationLinks": []
+    },
+    "3:129": {
+     "key": "ed878790cd19f49b1fe13c3daf4fe5db48ca31bf",
+     "name": "Button",
+     "description": "",
+     "remote": false,
+     "documentationLinks": []
+    }
+   },
+   "schemaVersion": 0,
+   "styles": {}
+  },
+  "7:869": {
+   "document": {
+    "id": "7:869",
+    "name": "Text Price",
+    "type": "COMPONENT_SET",
+    "componentPropertyDefinitions": {
+     "Price#3:0": {
+      "type": "TEXT",
+      "defaultValue": "50"
+     },
+     "Label#3:1": {
+      "type": "TEXT",
+      "defaultValue": "/ mo"
+     },
+     "Currency#3:2": {
+      "type": "TEXT",
+      "defaultValue": "$"
+     },
+     "Has Label#3:3": {
+      "type": "BOOLEAN",
+      "defaultValue": true
+     },
+     "Size": {
+      "type": "VARIANT",
+      "defaultValue": "Large",
+      "variantOptions": [
+       "Large",
+       "Small"
+      ]
+     }
+    },
+    "children": [
+     {
+      "id": "7:870",
+      "name": "Size=Large",
+      "type": "COMPONENT",
+      "children": [
+       {
+        "id": "7:871",
+        "name": "Price",
+        "type": "FRAME",
+        "children": [
+         {
+          "id": "7:872",
+          "name": "$",
+          "type": "TEXT",
+          "characters": "$"
+         },
+         {
+          "id": "7:873",
+          "name": "50",
+          "type": "TEXT",
+          "characters": "50"
+         }
+        ]
+       },
+       {
+        "id": "7:874",
+        "name": "/ mo",
+        "type": "TEXT",
+        "characters": "/ mo"
+       }
+      ]
+     },
+     {
+      "id": "7:875",
+      "name": "Size=Small",
+      "type": "COMPONENT",
+      "children": [
+       {
+        "id": "7:876",
+        "name": "Price",
+        "type": "FRAME",
+        "children": [
+         {
+          "id": "7:877",
+          "name": "$",
+          "type": "TEXT",
+          "characters": "$"
+         },
+         {
+          "id": "7:878",
+          "name": "50",
+          "type": "TEXT",
+          "characters": "50"
+         }
+        ]
+       },
+       {
+        "id": "7:879",
+        "name": "/ mo",
+        "type": "TEXT",
+        "characters": "/ mo"
+       }
+      ]
+     }
+    ]
+   },
+   "components": {},
+   "componentSets": {},
+   "schemaVersion": 0,
+   "styles": {}
+  },
+  "7:832": {
+   "document": {
+    "id": "7:832",
+    "name": "Text List",
+    "type": "COMPONENT_SET",
+    "componentPropertyDefinitions": {
+     "Has Title#1:0": {
+      "type": "BOOLEAN",
+      "defaultValue": false
+     },
+     "Slot#1:1": {
+      "type": "SLOT",
+      "defaultValue": null
+     },
+     "Density": {
+      "type": "VARIANT",
+      "defaultValue": "Default",
+      "variantOptions": [
+       "Default",
+       "Tight"
+      ]
+     }
+    },
+    "children": [
+     {
+      "id": "7:833",
+      "name": "Density=Default",
+      "type": "COMPONENT",
+      "children": [
+       {
+        "id": "7:834",
+        "name": "Title",
+        "type": "FRAME",
+        "children": [
+         {
+          "id": "7:835",
+          "name": "Text Strong",
+          "type": "INSTANCE",
+          "componentId": "7:884",
+          "componentProperties": {}
+         }
+        ]
+       },
+       {
+        "id": "7:836",
+        "name": "Slot",
+        "type": "SLOT",
+        "children": [
+         {
+          "id": "7:837",
+          "name": "Text List Item",
+          "type": "INSTANCE",
+          "componentId": "7:902",
+          "componentProperties": {}
+         },
+         {
+          "id": "7:838",
+          "name": "Text List Item",
+          "type": "INSTANCE",
+          "componentId": "7:902",
+          "componentProperties": {}
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "7:844",
+      "name": "Density=Tight",
+      "type": "COMPONENT",
+      "children": [
+       {
+        "id": "7:845",
+        "name": "Title",
+        "type": "FRAME",
+        "children": [
+         {
+          "id": "7:846",
+          "name": "Text Strong",
+          "type": "INSTANCE",
+          "componentId": "7:884",
+          "componentProperties": {}
+         }
+        ]
+       },
+       {
+        "id": "7:847",
+        "name": "Slot",
+        "type": "SLOT",
+        "children": [
+         {
+          "id": "7:848",
+          "name": "Text List Item",
+          "type": "INSTANCE",
+          "componentId": "7:902",
+          "componentProperties": {}
+         },
+         {
+          "id": "7:849",
+          "name": "Text List Item",
+          "type": "INSTANCE",
+          "componentId": "7:902",
+          "componentProperties": {}
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "components": {
+    "7:884": {
+     "key": "k-text-strong",
+     "name": "Text Strong",
+     "description": "",
+     "remote": false,
+     "documentationLinks": []
+    },
+    "7:902": {
+     "key": "k-text-list-item",
+     "name": "Text List Item",
+     "description": "",
+     "remote": false,
+     "documentationLinks": []
+    }
+   },
+   "componentSets": {},
+   "schemaVersion": 0,
+   "styles": {}
+  },
+  "7:894": {
+   "document": {
+    "id": "7:894",
+    "name": "Line Clamp=None",
+    "type": "COMPONENT",
+    "componentPropertyDefinitions": {
+     "Text#2:0": {
+      "type": "TEXT",
+      "defaultValue": "Text Heading"
+     }
+    },
+    "children": [
+     {
+      "id": "7:895",
+      "name": "Text Heading",
+      "type": "TEXT",
+      "characters": "Text Heading"
+     }
+    ]
+   },
+   "components": {},
+   "componentSets": {},
+   "schemaVersion": 0,
+   "styles": {}
+  },
+  "3:129": {
+   "document": {
+    "id": "3:129",
+    "name": "Button",
+    "type": "COMPONENT_SET",
+    "componentPropertyDefinitions": {
+     "Label#0:1": {
+      "type": "TEXT",
+      "defaultValue": "Button"
+     },
+     "Icon End#0:2": {
+      "type": "INSTANCE_SWAP",
+      "defaultValue": "5:1641"
+     },
+     "Has Icon End#0:3": {
+      "type": "BOOLEAN",
+      "defaultValue": false
+     },
+     "Has Icon Start#0:4": {
+      "type": "BOOLEAN",
+      "defaultValue": false
+     },
+     "Icon Start#0:5": {
+      "type": "INSTANCE_SWAP",
+      "defaultValue": "5:1537"
+     },
+     "Variant": {
+      "type": "VARIANT",
+      "defaultValue": "Primary",
+      "variantOptions": [
+       "Primary",
+       "Neutral",
+       "Subtle"
+      ]
+     },
+     "State": {
+      "type": "VARIANT",
+      "defaultValue": "Default",
+      "variantOptions": [
+       "Default",
+       "Hover",
+       "Disabled"
+      ]
+     },
+     "Size": {
+      "type": "VARIANT",
+      "defaultValue": "Medium",
+      "variantOptions": [
+       "Medium",
+       "Small"
+      ]
+     }
+    },
+    "children": [
+     {
+      "id": "3:130",
+      "name": "Variant=Primary, State=Default, Size=Medium",
+      "type": "COMPONENT",
+      "children": [
+       {
+        "id": "3:131",
+        "name": "Star",
+        "type": "INSTANCE",
+        "componentId": "5:1537",
+        "componentProperties": {}
+       },
+       {
+        "id": "3:132",
+        "name": "Button",
+        "type": "TEXT",
+        "characters": "Button"
+       },
+       {
+        "id": "3:133",
+        "name": "X",
+        "type": "INSTANCE",
+        "componentId": "5:1641",
+        "componentProperties": {}
+       }
+      ]
+     },
+     {
+      "id": "3:134",
+      "name": "Variant=Primary, State=Hover, Size=Medium",
+      "type": "COMPONENT",
+      "children": [
+       {
+        "id": "3:135",
+        "name": "Star",
+        "type": "INSTANCE",
+        "componentId": "5:1537",
+        "componentProperties": {}
+       },
+       {
+        "id": "3:136",
+        "name": "Button",
+        "type": "TEXT",
+        "characters": "Button"
+       },
+       {
+        "id": "3:137",
+        "name": "X",
+        "type": "INSTANCE",
+        "componentId": "5:1641",
+        "componentProperties": {}
+       }
+      ]
+     },
+     {
+      "id": "3:138",
+      "name": "Variant=Primary, State=Disabled, Size=Medium",
+      "type": "COMPONENT",
+      "children": [
+       {
+        "id": "3:139",
+        "name": "Star",
+        "type": "INSTANCE",
+        "componentId": "5:1537",
+        "componentProperties": {}
+       },
+       {
+        "id": "3:140",
+        "name": "Button",
+        "type": "TEXT",
+        "characters": "Button"
+       },
+       {
+        "id": "3:141",
+        "name": "X",
+        "type": "INSTANCE",
+        "componentId": "5:1641",
+        "componentProperties": {}
+       }
+      ]
+     },
+     {
+      "id": "3:142",
+      "name": "Variant=Neutral, State=Default, Size=Medium",
+      "type": "COMPONENT",
+      "children": [
+       {
+        "id": "3:143",
+        "name": "Star",
+        "type": "INSTANCE",
+        "componentId": "5:1537",
+        "componentProperties": {}
+       },
+       {
+        "id": "3:144",
+        "name": "Button",
+        "type": "TEXT",
+        "characters": "Button"
+       },
+       {
+        "id": "3:145",
+        "name": "X",
+        "type": "INSTANCE",
+        "componentId": "5:1641",
+        "componentProperties": {}
+       }
+      ]
+     },
+     {
+      "id": "3:146",
+      "name": "Variant=Neutral, State=Hover, Size=Medium",
+      "type": "COMPONENT",
+      "children": [
+       {
+        "id": "3:147",
+        "name": "Star",
+        "type": "INSTANCE",
+        "componentId": "5:1537",
+        "componentProperties": {}
+       },
+       {
+        "id": "3:148",
+        "name": "Button",
+        "type": "TEXT",
+        "characters": "Button"
+       },
+       {
+        "id": "3:149",
+        "name": "X",
+        "type": "INSTANCE",
+        "componentId": "5:1641",
+        "componentProperties": {}
+       }
+      ]
+     },
+     {
+      "id": "3:150",
+      "name": "Variant=Neutral, State=Disabled, Size=Medium",
+      "type": "COMPONENT",
+      "children": [
+       {
+        "id": "3:151",
+        "name": "Star",
+        "type": "INSTANCE",
+        "componentId": "5:1537",
+        "componentProperties": {}
+       },
+       {
+        "id": "3:152",
+        "name": "Button",
+        "type": "TEXT",
+        "characters": "Button"
+       },
+       {
+        "id": "3:153",
+        "name": "X",
+        "type": "INSTANCE",
+        "componentId": "5:1641",
+        "componentProperties": {}
+       }
+      ]
+     },
+     {
+      "id": "3:154",
+      "name": "Variant=Subtle, State=Default, Size=Medium",
+      "type": "COMPONENT",
+      "children": [
+       {
+        "id": "3:155",
+        "name": "Star",
+        "type": "INSTANCE",
+        "componentId": "5:1537",
+        "componentProperties": {}
+       },
+       {
+        "id": "3:156",
+        "name": "Button",
+        "type": "TEXT",
+        "characters": "Button"
+       },
+       {
+        "id": "3:157",
+        "name": "X",
+        "type": "INSTANCE",
+        "componentId": "5:1641",
+        "componentProperties": {}
+       }
+      ]
+     },
+     {
+      "id": "3:158",
+      "name": "Variant=Subtle, State=Hover, Size=Medium",
+      "type": "COMPONENT",
+      "children": [
+       {
+        "id": "3:159",
+        "name": "Star",
+        "type": "INSTANCE",
+        "componentId": "5:1537",
+        "componentProperties": {}
+       },
+       {
+        "id": "3:160",
+        "name": "Button",
+        "type": "TEXT",
+        "characters": "Button"
+       },
+       {
+        "id": "3:161",
+        "name": "X",
+        "type": "INSTANCE",
+        "componentId": "5:1641",
+        "componentProperties": {}
+       }
+      ]
+     },
+     {
+      "id": "3:162",
+      "name": "Variant=Subtle, State=Disabled, Size=Medium",
+      "type": "COMPONENT",
+      "children": [
+       {
+        "id": "3:163",
+        "name": "Star",
+        "type": "INSTANCE",
+        "componentId": "5:1537",
+        "componentProperties": {}
+       },
+       {
+        "id": "3:164",
+        "name": "Button",
+        "type": "TEXT",
+        "characters": "Button"
+       },
+       {
+        "id": "3:165",
+        "name": "X",
+        "type": "INSTANCE",
+        "componentId": "5:1641",
+        "componentProperties": {}
+       }
+      ]
+     },
+     {
+      "id": "3:166",
+      "name": "Variant=Primary, State=Default, Size=Small",
+      "type": "COMPONENT",
+      "children": [
+       {
+        "id": "3:167",
+        "name": "Star",
+        "type": "INSTANCE",
+        "componentId": "5:1537",
+        "componentProperties": {}
+       },
+       {
+        "id": "3:168",
+        "name": "Button",
+        "type": "TEXT",
+        "characters": "Button"
+       },
+       {
+        "id": "3:169",
+        "name": "X",
+        "type": "INSTANCE",
+        "componentId": "5:1641",
+        "componentProperties": {}
+       }
+      ]
+     },
+     {
+      "id": "3:170",
+      "name": "Variant=Primary, State=Hover, Size=Small",
+      "type": "COMPONENT",
+      "children": [
+       {
+        "id": "3:171",
+        "name": "Star",
+        "type": "INSTANCE",
+        "componentId": "5:1537",
+        "componentProperties": {}
+       },
+       {
+        "id": "3:172",
+        "name": "Button",
+        "type": "TEXT",
+        "characters": "Button"
+       },
+       {
+        "id": "3:173",
+        "name": "X",
+        "type": "INSTANCE",
+        "componentId": "5:1641",
+        "componentProperties": {}
+       }
+      ]
+     },
+     {
+      "id": "3:174",
+      "name": "Variant=Primary, State=Disabled, Size=Small",
+      "type": "COMPONENT",
+      "children": [
+       {
+        "id": "3:175",
+        "name": "Star",
+        "type": "INSTANCE",
+        "componentId": "5:1537",
+        "componentProperties": {}
+       },
+       {
+        "id": "3:176",
+        "name": "Button",
+        "type": "TEXT",
+        "characters": "Button"
+       },
+       {
+        "id": "3:177",
+        "name": "X",
+        "type": "INSTANCE",
+        "componentId": "5:1641",
+        "componentProperties": {}
+       }
+      ]
+     },
+     {
+      "id": "3:178",
+      "name": "Variant=Neutral, State=Default, Size=Small",
+      "type": "COMPONENT",
+      "children": [
+       {
+        "id": "3:179",
+        "name": "Star",
+        "type": "INSTANCE",
+        "componentId": "5:1537",
+        "componentProperties": {}
+       },
+       {
+        "id": "3:180",
+        "name": "Button",
+        "type": "TEXT",
+        "characters": "Button"
+       },
+       {
+        "id": "3:181",
+        "name": "X",
+        "type": "INSTANCE",
+        "componentId": "5:1641",
+        "componentProperties": {}
+       }
+      ]
+     },
+     {
+      "id": "3:182",
+      "name": "Variant=Neutral, State=Hover, Size=Small",
+      "type": "COMPONENT",
+      "children": [
+       {
+        "id": "3:183",
+        "name": "Star",
+        "type": "INSTANCE",
+        "componentId": "5:1537",
+        "componentProperties": {}
+       },
+       {
+        "id": "3:184",
+        "name": "Button",
+        "type": "TEXT",
+        "characters": "Button"
+       },
+       {
+        "id": "3:185",
+        "name": "X",
+        "type": "INSTANCE",
+        "componentId": "5:1641",
+        "componentProperties": {}
+       }
+      ]
+     },
+     {
+      "id": "3:186",
+      "name": "Variant=Neutral, State=Disabled, Size=Small",
+      "type": "COMPONENT",
+      "children": [
+       {
+        "id": "3:187",
+        "name": "Star",
+        "type": "INSTANCE",
+        "componentId": "5:1537",
+        "componentProperties": {}
+       },
+       {
+        "id": "3:188",
+        "name": "Button",
+        "type": "TEXT",
+        "characters": "Button"
+       },
+       {
+        "id": "3:189",
+        "name": "X",
+        "type": "INSTANCE",
+        "componentId": "5:1641",
+        "componentProperties": {}
+       }
+      ]
+     },
+     {
+      "id": "3:190",
+      "name": "Variant=Subtle, State=Default, Size=Small",
+      "type": "COMPONENT",
+      "children": [
+       {
+        "id": "3:191",
+        "name": "Star",
+        "type": "INSTANCE",
+        "componentId": "5:1537",
+        "componentProperties": {}
+       },
+       {
+        "id": "3:192",
+        "name": "Button",
+        "type": "TEXT",
+        "characters": "Button"
+       },
+       {
+        "id": "3:193",
+        "name": "X",
+        "type": "INSTANCE",
+        "componentId": "5:1641",
+        "componentProperties": {}
+       }
+      ]
+     },
+     {
+      "id": "3:194",
+      "name": "Variant=Subtle, State=Hover, Size=Small",
+      "type": "COMPONENT",
+      "children": [
+       {
+        "id": "3:195",
+        "name": "Star",
+        "type": "INSTANCE",
+        "componentId": "5:1537",
+        "componentProperties": {}
+       },
+       {
+        "id": "3:196",
+        "name": "Button",
+        "type": "TEXT",
+        "characters": "Button"
+       },
+       {
+        "id": "3:197",
+        "name": "X",
+        "type": "INSTANCE",
+        "componentId": "5:1641",
+        "componentProperties": {}
+       }
+      ]
+     },
+     {
+      "id": "3:198",
+      "name": "Variant=Subtle, State=Disabled, Size=Small",
+      "type": "COMPONENT",
+      "children": [
+       {
+        "id": "3:199",
+        "name": "Star",
+        "type": "INSTANCE",
+        "componentId": "5:1537",
+        "componentProperties": {}
+       },
+       {
+        "id": "3:200",
+        "name": "Button",
+        "type": "TEXT",
+        "characters": "Button"
+       },
+       {
+        "id": "3:201",
+        "name": "X",
+        "type": "INSTANCE",
+        "componentId": "5:1641",
+        "componentProperties": {}
+       }
+      ]
+     }
+    ]
+   },
+   "components": {
+    "5:1537": {
+     "key": "k-star",
+     "name": "Star",
+     "description": "",
+     "remote": false,
+     "documentationLinks": []
+    },
+    "5:1641": {
+     "key": "k-x",
+     "name": "X",
+     "description": "",
+     "remote": false,
+     "documentationLinks": []
+    }
+   },
+   "componentSets": {},
+   "schemaVersion": 0,
+   "styles": {}
+  }
+ }
+}

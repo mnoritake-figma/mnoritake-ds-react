@@ -1,6 +1,6 @@
 // Write the report to a Notion database: one row per Figma component, one status column per
 // platform. CI owns the machine columns only; 担当 and メモ are left for people to edit.
-import { ALLOW_CATEGORIES, describeIssue, STATUS } from "./check.mjs";
+import { ALLOW_CATEGORIES, describeIssue, describeIssues, STATUS } from "./check.mjs";
 import { hash } from "./figma.mjs";
 
 const API = "https://api.notion.com/v1";
@@ -41,7 +41,7 @@ export function rowFor({ id, config, report, snapshot }) {
     if (!r) continue;
     name = r.name ?? name;
     props[p.name] = STATUS[r.status];
-    for (const i of [...(r.issues ?? []), ...(r.notes ?? [])]) details.push(`${p.name}: ${describeIssue(i).replaceAll("`", "")}`);
+    for (const line of [...describeIssues(r.issues ?? []), ...(r.notes ?? []).map(describeIssue)]) details.push(`${p.name}: ${line.replaceAll("`", "")}`);
     for (const a of r.allowed ?? [])
       allowed.push(a.side === "code" ? `${p.name}: コードの ${a.prop}（${ALLOW_CATEGORIES[a.category] ?? a.category}: ${a.reason}）` : `${p.name}: ${a.prop}（${a.reason}）`);
   }

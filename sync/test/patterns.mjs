@@ -6,8 +6,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { checkPlatform, regressions } from "../lib/check.mjs";
-import { diffSnapshots, makeComponent } from "../lib/figma.mjs";
+import { checkPlatform, describeIssue, regressions } from "../lib/check.mjs";
+import { carryRenames, diffSnapshots, layersOf, makeComponent } from "../lib/figma.mjs";
 import { buildManifest } from "../lib/templates.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -138,11 +138,17 @@ await pattern("Figma", "部品を作り直した（ノード ID が変わった�
   const r = run(s, baselineDir);
   return { ok: r.results[TAG]?.status === "orphan" && r.results["99:2"]?.status === "unmapped", detail: `${r.results[TAG]?.status} / ${r.results["99:2"]?.status}` };
 });
-await pattern("Figma", "部品名だけ変わった", "照合は一致のまま（変更としては記録）", () => {
+await pattern("Figma", "部品名だけ変わった（ノード ID は同じ）", "要対応: component_renamed（許容リストの古い名前のキー Tag はコードの部品名でもあるので、そのまま効く）", () => {
   const s = clone(base);
   s.components[TAG] = { ...makeComponent({ name: "Chip", properties: Object.fromEntries(Object.entries(base.components[TAG].props).map(([n, p]) => [n, { name: n, type: p.type, variantOptions: p.options }])) }), published: true };
+  carryRenames(base, s);
   const r = run(s, baselineDir);
-  return { ok: unchanged(r, TAG) && diffSnapshots(base, s).changed.includes(TAG), detail: `${r.results[TAG]?.status} ${kinds(r, TAG).join(",")}` };
+  const fresh = freshIssues(r, TAG);
+  const ok =
+    diffSnapshots(base, s).renamed.includes(TAG) &&
+    fresh.some((i) => i.kind === "component_renamed" && i.from === "Tag" && i.to === "Chip") &&
+    !fresh.some((i) => i.kind === "unaccounted" || i.kind === "stale_allow");
+  return { ok, detail: fresh.map((i) => `${i.kind}:${i.prop ?? i.from ?? ""}`).join(",") || "検出なし" };
 });
 await pattern("Figma", "値の並び順だけ変わった", "変化なし", () => {
   const s = clone(base);
@@ -361,6 +367,86 @@ await pattern("コード", "SwiftUI: テンプレートから children: の引�
   return { ok: fresh.some((i) => i.kind === "code_prop_unmapped" && i.prop === "children"), detail: fresh.map((i) => `${i.kind}:${i.prop}`).join(",") || "検出なし" };
 });
 
+// ---------- 入れ子の部品・子レイヤー（snapshot の形式 2 のレイヤーの記録）----------
+// Pricing Card まわりのレイヤーは、REST の応答の形の fixture（実ファイルの構造）から layersOf で作る
+const restNodes = JSON.parse(fs.readFileSync(path.join(here, "fixtures", "rest-nodes.json"), "utf8")).nodes;
+function withLayers(snap) {
+  const known = new Set(Object.keys(snap.components));
+  for (const [id, e] of Object.entries(restNodes)) if (snap.components[id]) snap.components[id].layers = layersOf(e.document, e, known);
+  return snap;
+}
+const PRICING = "5:14752";
+const reactRun = (snap) => checkPlatform({ snapshot: snap, manifest: buildManifest({ repoDir: reactDir, platform: config.platforms.find((p) => p.id === "react"), snapshot: snap }) });
+let layeredBase;
+const reactLayeredBaseline = () => (layeredBase ??= reactRun(withLayers(clone(base))));
+await pattern("Figma", "入れ子の部品の property 名が変わった（Text Price の Currency。Pricing Card のテンプレートが findInstance で読む）", "要対応: Pricing Card に missing_prop（layer: Text Price）", () => {
+  const s = withLayers(clone(base));
+  edit(s, "7:869", (p) => {
+    p["Currency Symbol"] = p.Currency;
+    delete p.Currency;
+  });
+  withLayers(s);
+  const r = reactRun(s);
+  const fresh = regressions(reactLayeredBaseline(), r).find((x) => x.id === PRICING)?.issues ?? [];
+  return { ok: fresh.some((i) => i.kind === "missing_prop" && i.prop === "Currency" && i.layer === "Text Price"), detail: fresh.map((i) => `${i.kind}:${i.prop}@${i.layer ?? "-"}`).join(",") || "検出なし" };
+});
+await pattern("Figma", "子レイヤーの名前が変わった（Pricing Card の Text Price → Price）", "要対応: missing_layer", () => {
+  const s = withLayers(clone(base));
+  s.components[PRICING].layers = s.components[PRICING].layers.map((l) => (l.name === "Text Price" ? { ...l, name: "Price" } : l));
+  const r = reactRun(s);
+  const fresh = regressions(reactLayeredBaseline(), r).find((x) => x.id === PRICING)?.issues ?? [];
+  return { ok: fresh.some((i) => i.kind === "missing_layer" && i.layer === "Text Price"), detail: fresh.map((i) => `${i.kind}:${i.layer}`).join(",") || "検出なし" };
+});
+await pattern("Figma", "入れ子の部品の Variant に値が増えた（Button の Variant に Danger。Pricing Card が対応表で読む）", "要対応: Pricing Card に option_added（layer: Button）", () => {
+  const s = withLayers(clone(base));
+  edit(s, BUTTON, (p) => p.Variant.options.push("Danger"));
+  withLayers(s);
+  const r = reactRun(s);
+  const fresh = regressions(reactLayeredBaseline(), r).find((x) => x.id === PRICING)?.issues ?? [];
+  return { ok: fresh.some((i) => i.kind === "option_added" && i.layer === "Button"), detail: fresh.map((i) => `${i.kind}:${i.prop}@${i.layer ?? "-"}`).join(",") || "検出なし" };
+});
+await pattern("Figma", "レイヤーを記録した snapshot に切り替えた（main の React）", "増えた不一致なし（初回の切り替えでずれを作らない）", () => {
+  const fresh = regressions(reactBaseline(), reactLayeredBaseline());
+  return { ok: fresh.length === 0, detail: fresh.map((x) => `${x.name}: ${x.issues.map((i) => i.kind).join(",")}`).join(" / ") || "増えた不一致なし" };
+});
+
+// ---------- テンプレートそのもの（実行・出力・imports）----------
+await pattern("コード", "テンプレートが JavaScript として読めない（照合そのものを止めない）", "要対応: その部品だけ template_error", () => {
+  const dir = workCopy(({ replace }) => replace("code-connect/Tag.figma.ts", "export default {", "const broken = (\nexport default {"));
+  const r = run(base, dir);
+  const others = regressions(baseline, r).filter((x) => x.id !== TAG);
+  return { ok: kinds(r, TAG).includes("template_error") && !others.length, detail: `${kinds(r, TAG).join(",")} / ほか ${others.length} 件` };
+});
+await pattern("コード", "出力の一番外側の要素名を打ち間違えた（<Tagg>）", "要対応: code_root_mismatch", () => {
+  const dir = workCopy(({ replace }) => {
+    replace("code-connect/Tag.figma.ts", "figma.code`<Tag", "figma.code`<Tagg");
+    replace("code-connect/Tag.figma.ts", "</Tag>`", "</Tagg>`");
+  });
+  const k = kinds(run(base, dir), TAG);
+  return { ok: k.includes("code_root_mismatch"), detail: k.join(",") || "検出なし" };
+});
+await pattern("コード", "imports の名前を打ち間違えた（import { Tags }）", "要対応: import_missing", () => {
+  const dir = workCopy(({ replace }) => replace("code-connect/Tag.figma.ts", "import { Tag } from", "import { Tags } from"));
+  const r = run(base, dir);
+  const i = freshIssues(r, TAG).find((x) => x.kind === "import_missing");
+  return { ok: i?.prop === "Tags", detail: kinds(r, TAG).join(",") || "検出なし" };
+});
+await pattern("コード", "imports のモジュール名を打ち間違えた（from \"mnoritake-ds-react-nativ\"）", "要対応: import_missing", () => {
+  const dir = workCopy(({ replace }) => replace("code-connect/Tag.figma.ts", 'from "mnoritake-ds-react-native"', 'from "mnoritake-ds-react-nativ"'));
+  const r = run(base, dir);
+  const i = freshIssues(r, TAG).find((x) => x.kind === "import_missing");
+  return { ok: !!i && !i.prop, detail: kinds(r, TAG).join(",") || "検出なし" };
+});
+await pattern("コード", "コンポーネントから prop を消した（テンプレートは渡したまま。似た名前の prop も無い）", "要対応: code_prop_missing（「コードから消えた」）", () => {
+  const dir = workCopy(({ replace }) => {
+    replace("src/components/Tag.tsx", "  scheme?: TagScheme;\n", "");
+    replace("src/components/Tag.tsx", 'scheme = "brand"', 'scheme: _scheme = "brand"');
+  });
+  const r = run(base, dir);
+  const i = freshIssues(r, TAG).find((x) => x.kind === "code_prop_missing");
+  return { ok: !!i && /コードから消えた/.test(describeIssue(i)), detail: i ? describeIssue(i) : kinds(r, TAG).join(",") || "検出なし" };
+});
+
 // ---------- 許容リスト ----------
 await pattern("許容リスト", "許容したプロパティが Figma から消えた（古い許容）", "要対応: stale_allow", () => {
   const s = clone(base);
@@ -392,12 +478,12 @@ for (const r of rows) {
 }
 console.log(`
 [検出しないもの（既知の限界。README の「限界」）]
-- Figma の子レイヤー名の変更（テンプレートの findInstance / findText が名前で探す層）: スナップショットに子の名前を持っていない
-- 子レイヤーの有無で変わる出力（findLayers / findConnectedInstances は「見つからない」として実行する）
+- selector（関数）で探す findConnectedInstances / findLayers の取りこぼし（何を探しているかが関数の中にあり、名前が分からない）
+- slot を持つ部品・slot の既定の中身にしか無いレイヤーの有無（中身はデザイナーが入れるので、無くてもずれにしない）
+- SelectorOptions の path（親レイヤーの名前）: レイヤーは名前だけで探す
 - プロパティの既定値の変更: 見た目の調整で反応しないよう、わざと比べていない
 - インスタンス入れ替えの候補（preferred values）の変更: 比べていない
-- 出したコード例の型（tsc / swift build はかけない。比べるのは名前と値だけ）
-- テンプレートが部品名と別の要素を出している 5 本（FormBox→Form、Panel→Section）: props の型とは比べない
+- 出したコード例の型（tsc / swift build はかけない。比べるのは名前と値と imports）
 - 公開した後の未公開の編集: ファイルの今の状態を読むので、照合に入る`);
 
 const holes = rows.filter((r) => !r.ok);

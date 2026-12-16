@@ -1,6 +1,6 @@
 // Open, update and close one GitHub issue per drifted component per platform repository.
 // The marker in the body makes this idempotent: the same mismatch never opens a second issue.
-import { describeIssue } from "./check.mjs";
+import { describeIssues } from "./check.mjs";
 
 const LABEL = "ds-sync";
 
@@ -29,7 +29,7 @@ function body({ config, platform, id, result }) {
       `許容リスト \`${platform.allowlist ?? "ds-sync.allow.json"}\` のキー **${result.allowlistKey}** が、どの部品にも当たりません。`,
       "",
       "### 不一致",
-      ...result.issues.map((i) => `- ${describeIssue(i)}`),
+      ...describeIssues(result.issues).map((line) => `- ${line}`),
       "",
       "### 直し方",
       "- 部品名（Figma の名前・テンプレートの component 名・ノード ID のどれか）に直すか、要らなければ消す",
@@ -47,7 +47,7 @@ function body({ config, platform, id, result }) {
     `- テンプレート: \`${result.template ?? "(なし)"}\``,
     "",
     "### 不一致",
-    ...result.issues.map((i) => `- ${describeIssue(i)}`),
+    ...describeIssues(result.issues).map((line) => `- ${line}`),
     "",
     "### 直し方",
     "- テンプレートを Figma に合わせる（値の対応を足す・名前を直す）",

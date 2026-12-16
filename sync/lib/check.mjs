@@ -18,10 +18,13 @@ const NOT_PASSED = new Set(["key", "ref"]);
 /**
  * Issue kinds, each a concrete mismatch a person can act on (README の表と同じ):
  *   Figma ↔ template: missing_prop, type_mismatch, option_added, option_removed, unaccounted,
- *                     figma_prop_unused（読んだが出力に効かない）, stale_allow
+ *                     figma_prop_unused（読んだが出力に効かない）, stale_allow,
+ *                     missing_layer（名前で探すレイヤーが無い）, component_renamed（部品の改名）
+ *                     （入れ子のインスタンスで読んだ property は、その部品の定義で確かめ、layer を付ける）
  *   template itself:  template_error（実行できない）, template_output_unreadable（出したコード例が読めない）, duplicate_template
  *   template ↔ code:  code_prop_missing, code_value_missing, code_required_missing, code_prop_unmapped,
- *                     code_export_missing, source_missing
+ *                     code_export_missing, source_missing, code_root_mismatch（出力の先頭の要素が部品と違う）,
+ *                     import_missing（imports の名前・モジュールが無い）
  *   allowlist:        stale_allow（side: figma / code）, allow_pending_resolved, allow_invalid
  */
 export function checkPlatform({ snapshot, manifest }) {
@@ -34,11 +37,16 @@ export function checkPlatform({ snapshot, manifest }) {
     }
     // Allowlist entries may be keyed by the Figma name, the template's component name or the node
     // id, so renaming the component in Figma does not silently drop them.
-    const keys = [fig.name, t.component, id].filter((k, i, a) => k && manifest.allow[k] && a.indexOf(k) === i);
-    const allow = { figma: {}, code: {}, problems: [] };
+    // A key that is an old name of the component (renamed in Figma, same node id) still applies, so
+    // the rename does not turn every allowed property into unaccounted; the key itself is reported.
+    const oldNames = fig.renamedFrom ?? [];
+    const keys = [fig.name, t.component, id, ...oldNames].filter((k, i, a) => k && manifest.allow[k] && a.indexOf(k) === i);
+    const allow = { figma: {}, code: {}, roots: {}, renamed: new Set(), problems: [] };
     for (const k of keys) {
       Object.assign(allow.figma, manifest.allow[k].figma);
       Object.assign(allow.code, manifest.allow[k].code);
+      Object.assign(allow.roots, manifest.allow[k].roots ?? {});
+      for (const n of manifest.allow[k].renamed ?? []) allow.renamed.add(n);
       allow.problems.push(...manifest.allow[k].problems);
     }
     const issues = [];
@@ -46,6 +54,9 @@ export function checkPlatform({ snapshot, manifest }) {
     const allowed = [];
     if (manifest.duplicates.includes(id)) issues.push({ kind: "duplicate_template" });
     for (const p of allow.problems) issues.push({ kind: "allow_invalid", message: p });
+    // Renamed in Figma (node id kept): reported until this platform's allowlist acknowledges it.
+    for (const from of oldNames) if (!allow.renamed.has(from)) issues.push({ kind: "component_renamed", from, to: fig.name });
+    for (const k of keys) if (oldNames.includes(k) && k !== t.component) issues.push({ kind: "stale_allow", side: "key", prop: k, renamedTo: fig.name, file: manifest.allowlistFile });
 
     const run = t.run;
     const ok = run.runs.filter((r) => !r.error);
@@ -56,9 +67,13 @@ export function checkPlatform({ snapshot, manifest }) {
     // (a failed state may have stopped before reading the rest; template_error makes it drift).
     const allFailed = ok.length === 0;
     checkFigma({ fig, run, allow, issues, notes, allowed, allFailed });
+    checkNested({ run, components: snapshot.components, issues });
+    checkLayers(run, issues);
     checkUnused({ run, allow, issues, notes, allowed, allFailed });
     if (ok.length) {
       checkOutput(run, issues);
+      checkRoot({ t, run, ok, allow, issues });
+      checkImports({ t, issues, notes });
       checkCode({ t, fig, run, ok, allow, issues, notes, allowed });
     }
     // How the template was run (and what the mock had to assume) stays in the report, not in notes.
@@ -84,7 +99,7 @@ export function checkPlatform({ snapshot, manifest }) {
   const matched = new Set();
   for (const [id, t] of Object.entries(manifest.templates)) {
     const fig = snapshot.components[id];
-    for (const k of [fig?.name, t.component, id]) if (k) matched.add(k);
+    for (const k of [fig?.name, t.component, id, ...(fig?.renamedFrom ?? [])]) if (k) matched.add(k);
   }
   for (const key of Object.keys(manifest.allow)) {
     if (matched.has(key)) continue;
@@ -195,6 +210,96 @@ function checkFigma({ fig, run, allow, issues, notes, allowed, allFailed }) {
   }
 }
 
+/** "Text Price" / "Card / Button" from a mock path ("/find:Text Price", "/find:Card/child:Button#1"). */
+export function layerLabel(path) {
+  return String(path ?? "")
+    .split("/")
+    .filter(Boolean)
+    .map((p) => p.replace(/^[a-z]+:/, "").replace(/#\d+$/, ""))
+    .join(" / ");
+}
+
+/**
+ * Properties the template reads on a nested instance it found by layer name (findInstance(…),
+ * children, findConnectedInstances): checked against that component's own definitions in the
+ * snapshot, as for the selected instance. Each issue names the layer it was read through.
+ */
+function checkNested({ run, components, issues }) {
+  const TYPE = { getString: "TEXT", getBoolean: "BOOLEAN", getEnum: "VARIANT", getInstanceSwap: "INSTANCE_SWAP", getSlot: "SLOT" };
+  const seen = new Map();
+  for (const n of run.runs.flatMap((r) => r.nestedReads ?? [])) {
+    if (!n.known || !n.component || n.method === "findText") continue;
+    const layer = layerLabel(n.path);
+    const k = `${layer}\0${n.prop}`;
+    const e = seen.get(k) ?? { layer, prop: n.prop, component: n.component, componentName: n.componentName, errors: new Set(), methods: new Set(), keys: new Set() };
+    seen.set(k, e);
+    if (n.error) e.errors.add(n.error);
+    if (n.error === "PROPERTY_TYPE_MISMATCH") e.methods.add(n.method);
+    if (n.method === "getEnum" && !n.error) (n.keys ?? []).forEach((x) => e.keys.add(x));
+  }
+  for (const e of seen.values()) {
+    const def = components?.[e.component]?.props?.[e.prop];
+    const where = { layer: e.layer, component: e.componentName ?? e.component };
+    if (e.errors.has("PROPERTY_NOT_FOUND")) issues.push({ kind: "missing_prop", prop: e.prop, ...where });
+    else if (e.errors.has("PROPERTY_TYPE_MISMATCH")) issues.push({ kind: "type_mismatch", prop: e.prop, ...where, figma: def?.type, template: [...e.methods].map((m) => TYPE[m] ?? m).join("/") });
+    else if (def?.type === "VARIANT" && e.keys.size) {
+      const added = def.options.filter((o) => !e.keys.has(o));
+      const removed = [...e.keys].filter((k) => !def.options.includes(k));
+      if (added.length) issues.push({ kind: "option_added", prop: e.prop, ...where, values: added });
+      if (removed.length) issues.push({ kind: "option_removed", prop: e.prop, ...where, values: removed });
+    }
+  }
+}
+
+/**
+ * Layers the template looks up by name (findInstance, findText, figma.properties.children) that
+ * are in none of the states where the lookup could be judged (the variant exists and the snapshot
+ * recorded its layers). A layer that is there in some variants only is fine: the template saw
+ * both cases. Lookups by a selector function (findConnectedInstances, findLayers) name nothing
+ * and are not judged here.
+ */
+function checkLayers(run, issues) {
+  const byKey = new Map();
+  for (const r of run.runs)
+    for (const l of r.lookups ?? []) {
+      if (!l.judged) continue;
+      const k = `${l.path}\0${l.method}\0${l.layer}`;
+      const e = byKey.get(k) ?? { path: l.path, method: l.method, layer: l.layer, found: false };
+      if (l.found) e.found = true;
+      byKey.set(k, e);
+    }
+  for (const e of byKey.values()) {
+    if (e.found) continue;
+    const parent = layerLabel(e.path);
+    issues.push({ kind: "missing_layer", layer: e.layer, method: e.method, ...(parent ? { in: parent } : {}) });
+  }
+}
+
+/**
+ * The outermost element of the example must be the component the template is for, unless the
+ * allowlist says which other elements it may write ("$roots": FormBox → Form, Panel → Section).
+ * Otherwise a typo (<Tagg>) or a template that writes another component is drift, per element.
+ */
+function checkRoot({ t, run, ok, allow, issues }) {
+  if (!t.component) return;
+  const byRoot = new Map();
+  for (const r of ok) {
+    const root = r.call?.root;
+    if (!root || root === t.component || allow.roots[root]) continue;
+    if (!byRoot.has(root)) byRoot.set(root, []);
+    byRoot.get(root).push(r);
+  }
+  for (const [root, rs] of byRoot) issues.push({ kind: "code_root_mismatch", component: t.component, root, when: when(run, rs, ok), states: rs.length, of: ok.length, sample: describeState(rs[0].state, run.dims) });
+  const roots = new Set(ok.map((r) => r.call?.root));
+  for (const root of Object.keys(allow.roots)) if (!roots.has(root)) issues.push({ kind: "stale_allow", side: "root", prop: root, component: t.component });
+}
+
+/** The template's imports, checked against the code (lib/code/imports.mjs): a name or module that is not there. */
+function checkImports({ t, issues, notes }) {
+  for (const p of t.importCheck?.problems ?? []) issues.push({ kind: "import_missing", module: p.module, ...(p.name ? { prop: p.name } : {}), statement: p.statement });
+  if (t.importCheck?.unresolved?.length) notes.push({ kind: "import_unresolved", modules: t.importCheck.unresolved });
+}
+
 /**
  * A Figma property the template reads but whose value never shows in the output: for each
  * property, compare the states that differ in that property only (every other property, nested
@@ -245,6 +350,24 @@ function checkUnused({ run, allow, issues, notes, allowed, allFailed }) {
 }
 
 const normalize = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+function distance(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++)
+    for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+
+/** Two prop names that could be one renamed into the other (labelText ↔ label, isOpen ↔ open, colour ↔ color). */
+export function similarName(a, b) {
+  const x = normalize(a);
+  const y = normalize(b);
+  if (!x || !y || x === y) return x === y;
+  if (bare(a) === bare(b)) return true;
+  if (Math.min(x.length, y.length) >= 3 && (x.includes(y) || y.includes(x))) return true;
+  return distance(x, y) <= Math.max(1, Math.floor(Math.max(x.length, y.length) / 4));
+}
 const bare = (s) => normalize(s).replace(/^(is|has|show)(?=[a-z])/, "");
 
 /** A "pending-figma" allowlist entry whose Figma property now exists: the template should map it. */
@@ -304,7 +427,14 @@ function checkCode({ t, fig, run, ok, allow, issues, notes, allowed }) {
       }
     }
   }
-  for (const p of propMissing) issues.push({ kind: "code_prop_missing", prop: p, component: t.component });
+  // Renamed, or removed? A prop the code declares that the template does not write and whose name
+  // is close (scheme → tone is not; label → labelText is) is a candidate for the new name.
+  const writtenAnywhere = new Set(calls.flatMap((r) => r.call.args.map((a) => a.prop)));
+  const declaredOwn = Object.entries(code.info ?? {}).filter(([, v]) => v.own).map(([k]) => k);
+  for (const p of propMissing) {
+    const candidates = declaredOwn.filter((c) => !writtenAnywhere.has(c) && similarName(p, c)).sort();
+    issues.push({ kind: "code_prop_missing", prop: p, component: t.component, ...(candidates.length ? { candidates } : {}) });
+  }
   for (const [p, vs] of valueMissing) issues.push({ kind: "code_value_missing", prop: p, values: [...vs].map(String), component: t.component });
   // "Code is ahead of Figma" only means something when the Figma property and the prop are the
   // same thing (Placement → placement) and the template writes a literal in every state.
@@ -408,6 +538,8 @@ function checkUnmapped({ t, calls, code, allow, issues, notes, allowed }) {
   }
 }
 
+const nestedPrefix = (i) => (i.layer ? `入れ子のレイヤー「${i.layer}」（部品 ${i.component}）の ` : "");
+
 const whenText = (w) => {
   if (w?.any) return Object.entries(w.any).map(([k, vs]) => vs.map((v) => `${k}=${v}`).join(" または ")).join(" または ") + " のとき";
   if (w?.some) return Object.entries(w.some).map(([k, vs]) => `${k}=${vs.join("|")}`).join(", ") + " の組み合わせのどこか";
@@ -434,13 +566,15 @@ export function describeIssue(i) {
     case "allow_invalid":
       return `許容リストの書き方が違う：${i.message}`;
     case "missing_prop":
-      return `\`${i.prop}\` がテンプレートにあるが Figma に無い（名前変更か削除）`;
+      return i.layer
+        ? `入れ子のレイヤー「${i.layer}」（部品 ${i.component}）の \`${i.prop}\` をテンプレートが読んでいるが、その部品に無い（名前変更か削除）`
+        : `\`${i.prop}\` がテンプレートにあるが Figma に無い（名前変更か削除）`;
     case "type_mismatch":
-      return `\`${i.prop}\` の種類が違う（Figma: ${i.figma} / テンプレート: ${i.template}）`;
+      return `${nestedPrefix(i)}\`${i.prop}\` の種類が違う（Figma: ${i.figma} / テンプレート: ${i.template}）`;
     case "option_added":
-      return `\`${i.prop}\` の値 ${i.values.join(", ")} が Figma にあるのにテンプレートに無い`;
+      return `${nestedPrefix(i)}\`${i.prop}\` の値 ${i.values.join(", ")} が Figma にあるのにテンプレートに無い`;
     case "option_removed":
-      return `\`${i.prop}\` の値 ${i.values.join(", ")} がテンプレートにあるのに Figma に無い`;
+      return `${nestedPrefix(i)}\`${i.prop}\` の値 ${i.values.join(", ")} がテンプレートにあるのに Figma に無い`;
     case "unaccounted":
       return `\`${i.prop}\` がテンプレートで使われておらず、許容リストにも無い`;
     case "orphan":
@@ -448,6 +582,9 @@ export function describeIssue(i) {
     case "duplicate_template":
       return "同じノードを指すテンプレートが複数ある（どれが公開されるか定まらない）";
     case "stale_allow":
+      if (i.side === "key" && i.renamedTo)
+        return `許容リスト${i.file ? `（${i.file}）` : ""}のキー「${i.prop}」は、Figma で「${i.renamedTo}」に改名された部品の古い名前（キーを「${i.renamedTo}」に直す。今は古い名前でも効かせている）`;
+      if (i.side === "root") return `許容リストの "$roots" の \`${i.prop}\` を、${i.component} のテンプレートはもう出していない（許容リストが古い）`;
       if (i.side === "key")
         return `許容リスト${i.file ? `（${i.file}）` : ""}の「${i.prop}」は、どの部品（Figma の名前・テンプレートの component 名・ノード ID）にも当たらない（打ち間違いか、部品かテンプレートが消えた。"*" のような全部品向けの書き方は無い）`;
       return i.side === "code"
@@ -458,7 +595,21 @@ export function describeIssue(i) {
     case "code_export_missing":
       return `コードに \`${i.component}\` が見つからない（名前を変えたか消した）`;
     case "code_prop_missing":
-      return `テンプレートが渡す \`${i.prop}\` を、コードの ${i.component} が受け取らない（コード側で名前が変わった）`;
+      return i.candidates?.length
+        ? `テンプレートが渡す \`${i.prop}\` を、コードの ${i.component} が受け取らない（名前が変わった可能性: コードの ${i.candidates.map((c) => `\`${c}\``).join(" / ")} をテンプレートが渡していない）`
+        : `テンプレートが渡す \`${i.prop}\` を、コードの ${i.component} が受け取らない（コードから消えた。似た名前の prop も無い）`;
+    case "missing_layer":
+      return `テンプレートが ${i.method === "children" ? "figma.properties.children" : i.method} で探す${i.method === "findText" ? "テキスト" : "インスタンス"}のレイヤー「${i.layer.length > 60 ? `${i.layer.slice(0, 60)}…` : i.layer}」が、${i.in ? `入れ子の「${i.in}」の中に` : "Figma の部品に"}どの状態でも無い（レイヤーの名前変更か削除）`;
+    case "component_renamed":
+      return `Figma で部品の名前が「${i.from}」から「${i.to}」に変わった（ノード ID は同じ）。テンプレート・コードの名前を合わせるか判断し、許容リストの「${i.to}」に "$renamed": "${i.from}" を書いて確認済みにする`;
+    case "code_root_mismatch":
+      return `コード例の先頭の要素が \`${i.root}\` で、テンプレートの部品 ${i.component} と違う：${whenText(i.when)}（${i.states}/${i.of} 状態）。打ち間違いでなく別の要素を出すなら、許容リストの "$roots" に理由と一緒に書く`;
+    case "import_missing":
+      return i.prop
+        ? `テンプレートの imports（${i.statement}）の \`${i.prop}\` を、${i.module} が書き出していない`
+        : `テンプレートの imports（${i.statement}）の ${i.module} が見つからない`;
+    case "import_unresolved":
+      return `参考: imports の ${i.modules.join(", ")} は、依存が入っていないので確かめていない`;
     case "code_value_missing":
       return `テンプレートが \`${i.prop}\` に渡す ${i.values.join(", ")} を、コードの ${i.component} が受け付けない`;
     case "template_removed":
@@ -491,6 +642,20 @@ export function describeIssue(i) {
 }
 
 /**
+ * Lines for people (summary, Notion, Issues). A required prop the template never writes is
+ * reported twice on purpose (code_required_missing: the example does not compile in those states;
+ * code_prop_unmapped: the code has a prop the template does not map). Both stay in the report and
+ * in the ratchet; for people they are one line.
+ */
+export function describeIssues(list) {
+  const required = new Set(list.filter((i) => i.kind === "code_required_missing").map((i) => `${i.component}\0${i.prop}`));
+  const unmapped = new Set(list.filter((i) => i.kind === "code_prop_unmapped").map((i) => `${i.component}\0${i.prop}`));
+  return list
+    .filter((i) => !(i.kind === "code_prop_unmapped" && required.has(`${i.component}\0${i.prop}`)))
+    .map((i) => (i.kind === "code_required_missing" && unmapped.has(`${i.component}\0${i.prop}`) ? `${describeIssue(i)}。どの状態でも渡していない（code_prop_unmapped も同じ prop）` : describeIssue(i)));
+}
+
+/**
  * What tells two issues apart for the ratchet: the kind and everything that names the mismatch
  * (prop, values, side, the Figma property, the states it happens in, the message). Two different
  * required props, or the same prop missing in more states, are different issues.
@@ -500,7 +665,10 @@ export function issueKey(i) {
   const w = i.when ? `${i.when.any ? "any" : i.when.some ? "some" : "every"}(${flat(i.when.any ?? i.when.some)})` : "";
   const props = Array.isArray(i.props) ? [...i.props].sort().join("|") : "";
   const values = (i.values ?? []).map(String).sort().join("|");
-  return [i.kind, i.side ?? "", i.prop ?? "", props, values, i.figmaProp ?? "", i.message ?? "", i.template ?? "", w].join(":");
+  // Fields added later (layer, root, module, from) are appended only when present, so the key of an
+  // issue that does not have them is the same as before (baselines written by an older checker).
+  const extra = ["layer", "in", "method", "root", "module", "from"].filter((k) => i[k] !== undefined).map((k) => `${k}=${i[k]}`);
+  return [i.kind, i.side ?? "", i.prop ?? "", props, values, i.figmaProp ?? "", i.message ?? "", i.template ?? "", w, ...extra].join(":");
 }
 
 /** Ratchet for pull requests: which drifted components are new or worse than the baseline. */

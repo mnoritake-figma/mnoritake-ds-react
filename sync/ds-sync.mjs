@@ -5,8 +5,8 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { checkPlatform, describeIssue, regressions, STATUS } from "./lib/check.mjs";
-import { diffSnapshots, fetchPublished, fetchSnapshot, publishIndex, snapshotFromCaptures } from "./lib/figma.mjs";
+import { checkPlatform, describeIssue, describeIssues, regressions, STATUS } from "./lib/check.mjs";
+import { carryRenames, diffSnapshots, fetchPublished, fetchSnapshot, publishIndex, SNAPSHOT_FORMAT, snapshotFromCaptures } from "./lib/figma.mjs";
 import { checkParsed } from "./lib/parse-check.mjs";
 import { buildManifest, collectTemplates } from "./lib/templates.mjs";
 
@@ -63,18 +63,25 @@ async function snapshotCommand() {
     summary("::notice::FIGMA_TOKEN が無いので、保存済みのスナップショットをそのまま使います。");
     return;
   }
+  carryRenames(previous, next);
   const diff = diffSnapshots(previous, next);
-  const changed = diff.added.length + diff.removed.length + diff.changed.length;
+  const changed = diff.added.length + diff.removed.length + diff.changed.length + diff.structure.length;
+  // The first snapshot with nested layers (format 2) is written even when nothing else changed;
+  // it is not reported as a change of every component (diffSnapshots compares layers only when
+  // both sides have them).
+  const upgraded = next.source === "rest" && (previous?.format ?? 1) !== SNAPSHOT_FORMAT;
   const name = (id) => next.components[id]?.name ?? previous?.components?.[id]?.name ?? id;
   const lines = [
     `### Figma スナップショット（${next.source}）`,
-    `部品 ${Object.keys(next.components).length} 件（うちライブラリ未公開 ${Object.values(next.components).filter((c) => c.published === false).length} 件）。前回からの変化: 追加 ${diff.added.length} / 削除 ${diff.removed.length} / 変更 ${diff.changed.length}`,
+    `部品 ${Object.keys(next.components).length} 件（うちライブラリ未公開 ${Object.values(next.components).filter((c) => c.published === false).length} 件）。前回からの変化: 追加 ${diff.added.length} / 削除 ${diff.removed.length} / 変更 ${diff.changed.length}（うち改名 ${diff.renamed.length}） / 入れ子のレイヤーの変更 ${diff.structure.length}`,
+    ...(upgraded ? [`- 形式 ${previous?.format ?? 1} → ${SNAPSHOT_FORMAT}: 入れ子のレイヤーを記録し始めた（今回はレイヤーの変化を数えない）`] : []),
     ...diff.added.map((id) => `- 追加: ${name(id)} (${id})`),
     ...diff.removed.map((id) => `- 削除: ${name(id)} (${id})`),
-    ...diff.changed.map((id) => `- 変更: ${name(id)} (${id})`),
+    ...diff.changed.map((id) => `- 変更: ${name(id)} (${id})${diff.renamed.includes(id) ? `（名前: ${previous.components[id].name} → ${name(id)}）` : ""}`),
+    ...diff.structure.map((id) => `- 入れ子のレイヤーの変更: ${name(id)} (${id})`),
   ];
   summary(lines.join("\n"));
-  if (changed || !previous) writeJson(snapshotPath, next);
+  if (changed || upgraded || !previous) writeJson(snapshotPath, next);
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `changed=${changed > 0 || !previous}\n`);
 }
 
@@ -112,7 +119,8 @@ async function pollCommand() {
 }
 
 function checkAll() {
-  const snapshot = readJson(snapshotPath);
+  // --snapshot <file>: check against another snapshot (e.g. a copy in /tmp), with --dry-run
+  const snapshot = readJson(opt("snapshot") ? path.resolve(opt("snapshot")) : snapshotPath);
   if (!snapshot) throw new Error("スナップショットがありません。先に snapshot を実行してください。");
   const dirs = repoDirs();
   const platforms = {};
@@ -145,7 +153,7 @@ function printReport(report, title) {
     if (!drift.length) continue;
     lines.push("", `**${config.platforms.find((p) => p.id === id).name}**`);
     for (const [nid, x] of drift) {
-      lines.push(`- ${x.name} (${nid})`, ...x.issues.map((i) => `  - ${describeIssue(i)}`));
+      lines.push(`- ${x.name} (${nid})`, ...describeIssues(x.issues).map((line) => `  - ${line}`));
     }
   }
   summary(lines.join("\n"));
@@ -223,7 +231,7 @@ function prCheckCommand() {
   printReport({ platforms: { [id]: current } }, `${p.name}: この PR の時点の照合結果`);
   if (fresh.length) {
     summary(
-      ["", "#### main より増えた不一致", ...fresh.flatMap((f) => [`- ${f.name} (${f.id})`, ...f.issues.map((i) => `  - ${describeIssue(i)}`)])].join("\n"),
+      ["", "#### main より増えた不一致", ...fresh.flatMap((f) => [`- ${f.name} (${f.id})`, ...describeIssues(f.issues).map((line) => `  - ${line}`)])].join("\n"),
     );
     process.exitCode = 1;
   } else summary("\nmain より増えた不一致はありません。");
