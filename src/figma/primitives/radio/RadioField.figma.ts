@@ -13,6 +13,10 @@ const description = instance.getBoolean("Has Description", {
   true: instance.getString("Description"),
   false: undefined,
 });
+const errorMessage = instance.getBoolean("Has Error", {
+  true: instance.getString("Error"),
+  false: undefined,
+});
 const isDisabled = instance.getEnum("State", {"Default": false, "Disabled": true});
 
 export default {
@@ -22,6 +26,7 @@ export default {
       value="${label}"
       ${rp("label", label)}
       ${rp("description", description)}
+      ${rp("errorMessage", errorMessage)}
       ${rp("isDisabled", isDisabled)}
     />`,
   metadata: { nestable: true, props:{selected,value:label} },

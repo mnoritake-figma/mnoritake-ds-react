@@ -9,6 +9,7 @@ const hasLabel = instance.getBoolean("Has Label");
 
 const rp = figma.helpers.react.renderProp;
 
+// TextareaField takes isDisabled; the bare Textarea (no label) is the textarea element, which takes disabled.
 const isDisabled = instance.getEnum("State", {"Default": false, "Error": false, "Disabled": true});
 const value = instance.getEnum("Value Type", {"Default": instance.getString("Value"), "Placeholder": undefined});
 const placeholder = instance.getEnum("Value Type", {"Default": undefined, "Placeholder": instance.getString("Value")});
@@ -23,6 +24,12 @@ const description = hasLabel
     })
   : undefined;
 
+// Resizable defaults to true in code (isResizable = true), so only the non-resizable state is written out.
+const isResizable = instance.getBoolean("Resizable", {
+  true: undefined,
+  false: figma.helpers.react.identifier("false"),
+});
+
 const imports = hasLabel
   ? ['import { TextareaField } from "primitives";']
   : ['import { Textarea } from "primitives";'];
@@ -31,12 +38,13 @@ export default {
   id: "TextareaField",
   imports,
   example: figma.code`<${hasLabel ? "TextareaField" : "Textarea"}
-      ${rp("isDisabled", isDisabled)}
+      ${rp(hasLabel ? "isDisabled" : "disabled", isDisabled)}
       ${rp("errorMessage", errorMessage)}
       ${rp("label", label)}
       ${rp("description", description)}
       ${rp("defaultValue", value)}
       ${rp("placeholder", placeholder)}
+      ${rp("isResizable", isResizable)}
     />`,
   metadata: { nestable: true },
 };

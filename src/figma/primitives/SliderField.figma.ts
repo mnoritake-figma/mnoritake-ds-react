@@ -13,6 +13,10 @@ const description = instance.getBoolean("Has Description", {
   true: instance.getString("Description"),
   false: undefined,
 });
+// Accessible names of the two thumbs (aria-label / form name); shown in Figma as an annotation row.
+const thumbLabels = instance.getBoolean("Has Thumb Labels")
+  ? figma.helpers.react.array([instance.getString("Thumb Start Label"), instance.getString("Thumb End Label")])
+  : undefined;
 
 export default {
   id: "SliderField",
@@ -21,6 +25,7 @@ export default {
       ${rp("isDisabled", isDisabled)}
       ${rp("label", label)}
       ${rp("description", description)}
+      ${rp("thumbLabels", thumbLabels)}
       showOutput
     />`,
   metadata: { nestable: true },
