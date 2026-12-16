@@ -12,6 +12,8 @@ const fields = figma.properties.children(["Select Field"])
 const button = figma.properties.children(["Button"])
 const accordion = figma.properties.children(["Accordion"])
 const padding = figma.selectedInstance.getEnum("Platform", {"Desktop": "1600", "Mobile": "600"})
+// Section background. Subtle is the code default, so it is not written out.
+const variant = figma.selectedInstance.getEnum("Variant", {"Subtle": undefined, "Neutral": "neutral", "Stroke": "stroke"})
 const gap = figma.selectedInstance.getEnum("Platform", {"Desktop": "1200", "Mobile": "600"})
 
 
@@ -31,7 +33,7 @@ export default {
     'import { placeholder } from "images";',
     'import { Image } from "primitives";',
   ],
-  example: figma.code`<Section padding="${padding}">
+  example: figma.code`<Section padding="${padding}"${figma.helpers.react.renderProp("variant", variant)}>
       <Flex container type="half" wrap gap="${gap}">
         <Image
           src={placeholder}

@@ -5,6 +5,20 @@
 import figma from "figma";
 
 const children = figma.properties.children(["Radio Field"]);
+const instance = figma.selectedInstance;
+const rp = figma.helpers.react.renderProp;
+const label = instance.getBoolean("Has Label", {
+  true: instance.getString("Label"),
+  false: undefined,
+});
+const description = instance.getBoolean("Has Description", {
+  true: instance.getString("Description"),
+  false: undefined,
+});
+const errorMessage = instance.getBoolean("Has Error", {
+  true: instance.getString("Error"),
+  false: undefined,
+});
 
 const selectedValues=figma.selectedInstance.findLayers(n=>n.type === "INSTANCE" && n.name === "Radio Field").flatMap(n=>{
  if(n.type !== "INSTANCE") return [];
@@ -15,6 +29,6 @@ const selectedValues=figma.selectedInstance.findLayers(n=>n.type === "INSTANCE" 
 export default {
   id: "RadioGroup",
   imports: ['import { RadioGroup } from "primitives";'],
-  example: figma.code`<RadioGroup ${figma.helpers.react.renderProp("defaultValue", selectedValues[0])}>${children}</RadioGroup>`,
+  example: figma.code`<RadioGroup${rp("defaultValue", selectedValues[0])}${rp("label", label)}${rp("description", description)}${rp("errorMessage", errorMessage)}>${children}</RadioGroup>`,
   metadata: { nestable: true },
 };

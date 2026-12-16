@@ -12,6 +12,10 @@ const description = instance.getBoolean("Has Description", {
   true: instance.getString("Description"),
   false: undefined,
 });
+const errorMessage = instance.getBoolean("Has Error", {
+  true: instance.getString("Error"),
+  false: undefined,
+});
 const defaultSelected = instance.getEnum("Value Type", {"Unchecked": false, "Checked": true});
 const isDisabled = instance.getEnum("State", {"Disabled": true, "Default": false});
 
@@ -21,6 +25,7 @@ export default {
   example: figma.code`<SwitchField
       ${rp("label", label)}
       ${rp("description", description)}
+      ${rp("errorMessage", errorMessage)}
       ${rp("defaultSelected", defaultSelected)}
       ${rp("isDisabled", isDisabled)}
     />`,

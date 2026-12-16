@@ -6,6 +6,8 @@ import figma from "figma"
 
 const gap = figma.selectedInstance.getEnum("Platform", {"Desktop": "1200", "Mobile": "600"})
 const padding = figma.selectedInstance.getEnum("Platform", {"Desktop": "1200", "Mobile": "600"})
+// Section background. Subtle is the code default, so it is not written out.
+const variant = figma.selectedInstance.getEnum("Variant", {"Subtle": undefined, "Neutral": "neutral", "Stroke": "stroke"})
 const top = figma.properties.children(["Text Content Heading"])
 const cards = renderSlot(figma.selectedInstance.getSlot("Cards")) ?? figma.properties.children(["Card"])
 
@@ -22,7 +24,7 @@ function renderSlot(slot: ReturnType<typeof figma.selectedInstance.getSlot>) {
 export default {
   id: "CardGridContentList",
   imports: ['import { Flex, FlexItem, Section } from "layout";'],
-  example: figma.code`<Section padding="${padding}">
+  example: figma.code`<Section padding="${padding}"${figma.helpers.react.renderProp("variant", variant)}>
       <Flex container gap="1200" direction="column" alignSecondary="stretch">
         ${top}
         <FlexItem>

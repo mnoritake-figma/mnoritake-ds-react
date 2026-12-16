@@ -13,6 +13,9 @@ const body = figma.selectedInstance.getString("Body")
 const direction = figma.selectedInstance.getEnum("Direction", {"Horizontal": "horizontal", "Vertical": "vertical"})
 const actions = figma.selectedInstance.getBoolean("Button") ? figma.properties.children(["Button Group"]) : undefined
 const variant = figma.selectedInstance.getEnum("Variant", {"Stroke": "stroke", "Default": "default"})
+// In Figma the Stroke cards have the 600 (24px) inner padding and the Default cards have none,
+// so the padding follows the variant (code: padding="600" / no padding).
+const padding = figma.selectedInstance.getEnum("Variant", {"Stroke": "600", "Default": undefined})
 
 
 function renderInstance(node: ReturnType<typeof figma.selectedInstance.getInstanceSwap>) {
@@ -32,7 +35,7 @@ export default {
   )}${figma.helpers.react.renderProp(
     "direction",
     direction,
-  )}${figma.helpers.react.renderProp("variant", variant)}>
+  )}${figma.helpers.react.renderProp("variant", variant)}${figma.helpers.react.renderProp("padding", padding)}>
       <TextHeading>${figma.helpers.react.renderChildren(heading)}</TextHeading>
       <Text>${figma.helpers.react.renderChildren(body)}</Text>
       ${figma.helpers.react.renderChildren(actions)}
