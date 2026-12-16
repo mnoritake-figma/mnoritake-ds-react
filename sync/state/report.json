@@ -1,6 +1,6 @@
 {
   "snapshotSource": "rest",
-  "snapshotFetchedAt": "2026-12-16T09:54:29.208Z",
+  "snapshotFetchedAt": "2026-12-16T10:10:13.697Z",
   "platforms": {
     "react": {
       "platform": "react",
@@ -8,7 +8,7 @@
       "counts": {
         "in_sync": 97,
         "drift": 0,
-        "unmapped": 41,
+        "unmapped": 32,
         "orphan": 0
       },
       "iconConnections": 1722,
@@ -798,11 +798,6 @@
           },
           "fingerprint": null
         },
-        "7:116": {
-          "name": "Line Clamp=None",
-          "status": "unmapped",
-          "issues": []
-        },
         "7:119": {
           "name": "Menu Separator",
           "status": "in_sync",
@@ -1298,11 +1293,6 @@
           },
           "fingerprint": null
         },
-        "7:880": {
-          "name": "Line Clamp=None, Line Height=Body",
-          "status": "unmapped",
-          "issues": []
-        },
         "7:882": {
           "name": "Text Code",
           "status": "in_sync",
@@ -1317,11 +1307,6 @@
             "failed": 0
           },
           "fingerprint": null
-        },
-        "7:884": {
-          "name": "Line Clamp=None",
-          "status": "unmapped",
-          "issues": []
         },
         "7:886": {
           "name": "Text Link",
@@ -1352,36 +1337,6 @@
             "failed": 0
           },
           "fingerprint": null
-        },
-        "7:890": {
-          "name": "Line Clamp=None, Line Height=Body",
-          "status": "unmapped",
-          "issues": []
-        },
-        "7:892": {
-          "name": "Line Clamp=None",
-          "status": "unmapped",
-          "issues": []
-        },
-        "7:894": {
-          "name": "Line Clamp=None",
-          "status": "unmapped",
-          "issues": []
-        },
-        "7:896": {
-          "name": "Line Clamp=None",
-          "status": "unmapped",
-          "issues": []
-        },
-        "7:898": {
-          "name": "Line Clamp=None",
-          "status": "unmapped",
-          "issues": []
-        },
-        "7:900": {
-          "name": "Line Clamp=None",
-          "status": "unmapped",
-          "issues": []
         },
         "7:902": {
           "name": "Text List Item",
@@ -2614,7 +2569,6 @@
         "279:93": {
           "name": "Text Subheading",
           "status": "in_sync",
-          "unpublished": true,
           "template": "src/figma/primitives/text/TextSubheading.figma.ts",
           "component": "TextSubheading",
           "issues": [],
@@ -2630,7 +2584,6 @@
         "279:119": {
           "name": "Text Heading",
           "status": "in_sync",
-          "unpublished": true,
           "template": "src/figma/primitives/text/TextHeading.figma.ts",
           "component": "TextHeading",
           "issues": [],
@@ -2646,7 +2599,6 @@
         "279:3549": {
           "name": "Text Small",
           "status": "in_sync",
-          "unpublished": true,
           "template": "src/figma/primitives/text/TextSmall.figma.ts",
           "component": "TextSmall",
           "issues": [],
@@ -2662,7 +2614,6 @@
         "279:4887": {
           "name": "Text",
           "status": "in_sync",
-          "unpublished": true,
           "template": "src/figma/primitives/text/Text.figma.ts",
           "component": "Text",
           "issues": [],
@@ -2678,7 +2629,6 @@
         "279:4986": {
           "name": "Text Strong",
           "status": "in_sync",
-          "unpublished": true,
           "template": "src/figma/primitives/text/TextStrong.figma.ts",
           "component": "TextStrong",
           "issues": [],
@@ -2694,7 +2644,6 @@
         "279:4993": {
           "name": "Text Subtitle",
           "status": "in_sync",
-          "unpublished": true,
           "template": "src/figma/primitives/text/TextSubtitle.figma.ts",
           "component": "TextSubtitle",
           "issues": [],
@@ -2710,7 +2659,6 @@
         "279:5000": {
           "name": "Text Title Page",
           "status": "in_sync",
-          "unpublished": true,
           "template": "src/figma/primitives/text/TextTitlePage.figma.ts",
           "component": "TextTitlePage",
           "issues": [],
@@ -2726,7 +2674,6 @@
         "279:5007": {
           "name": "Text Title Hero",
           "status": "in_sync",
-          "unpublished": true,
           "template": "src/figma/primitives/text/TextTitleHero.figma.ts",
           "component": "TextTitleHero",
           "issues": [],
@@ -2742,7 +2689,6 @@
         "279:8810": {
           "name": "Menu Heading",
           "status": "in_sync",
-          "unpublished": true,
           "template": "src/figma/primitives/menu/MenuHeading.figma.ts",
           "component": "MenuHeading",
           "issues": [],
@@ -2763,7 +2709,7 @@
       "counts": {
         "in_sync": 129,
         "drift": 0,
-        "unmapped": 9,
+        "unmapped": 0,
         "orphan": 0
       },
       "iconConnections": 1722,
@@ -4526,11 +4472,6 @@
           },
           "fingerprint": null
         },
-        "7:116": {
-          "name": "Line Clamp=None",
-          "status": "unmapped",
-          "issues": []
-        },
         "7:119": {
           "name": "Menu Separator",
           "status": "in_sync",
@@ -5313,11 +5254,6 @@
           },
           "fingerprint": null
         },
-        "7:880": {
-          "name": "Line Clamp=None, Line Height=Body",
-          "status": "unmapped",
-          "issues": []
-        },
         "7:882": {
           "name": "Text Code",
           "status": "in_sync",
@@ -5353,11 +5289,6 @@
             "failed": 0
           },
           "fingerprint": null
-        },
-        "7:884": {
-          "name": "Line Clamp=None",
-          "status": "unmapped",
-          "issues": []
         },
         "7:886": {
           "name": "Text Link",
@@ -5430,36 +5361,6 @@
             "failed": 0
           },
           "fingerprint": null
-        },
-        "7:890": {
-          "name": "Line Clamp=None, Line Height=Body",
-          "status": "unmapped",
-          "issues": []
-        },
-        "7:892": {
-          "name": "Line Clamp=None",
-          "status": "unmapped",
-          "issues": []
-        },
-        "7:894": {
-          "name": "Line Clamp=None",
-          "status": "unmapped",
-          "issues": []
-        },
-        "7:896": {
-          "name": "Line Clamp=None",
-          "status": "unmapped",
-          "issues": []
-        },
-        "7:898": {
-          "name": "Line Clamp=None",
-          "status": "unmapped",
-          "issues": []
-        },
-        "7:900": {
-          "name": "Line Clamp=None",
-          "status": "unmapped",
-          "issues": []
         },
         "7:902": {
           "name": "Text List Item",
@@ -6836,7 +6737,6 @@
         "279:93": {
           "name": "Text Subheading",
           "status": "in_sync",
-          "unpublished": true,
           "template": "code-connect/components/PulseTextSubheading.figma.ts",
           "component": "PulseTextSubheading",
           "issues": [],
@@ -6877,7 +6777,6 @@
         "279:119": {
           "name": "Text Heading",
           "status": "in_sync",
-          "unpublished": true,
           "template": "code-connect/components/PulseTextHeading.figma.ts",
           "component": "PulseTextHeading",
           "issues": [],
@@ -6918,7 +6817,6 @@
         "279:3549": {
           "name": "Text Small",
           "status": "in_sync",
-          "unpublished": true,
           "template": "code-connect/components/PulseTextSmall.figma.ts",
           "component": "PulseTextSmall",
           "issues": [],
@@ -6963,7 +6861,6 @@
         "279:4887": {
           "name": "Text",
           "status": "in_sync",
-          "unpublished": true,
           "template": "code-connect/components/PulseText.figma.ts",
           "component": "PulseText",
           "issues": [],
@@ -7008,7 +6905,6 @@
         "279:4986": {
           "name": "Text Strong",
           "status": "in_sync",
-          "unpublished": true,
           "template": "code-connect/components/PulseTextStrong.figma.ts",
           "component": "PulseTextStrong",
           "issues": [],
@@ -7049,7 +6945,6 @@
         "279:4993": {
           "name": "Text Subtitle",
           "status": "in_sync",
-          "unpublished": true,
           "template": "code-connect/components/PulseTextSubtitle.figma.ts",
           "component": "PulseTextSubtitle",
           "issues": [],
@@ -7090,7 +6985,6 @@
         "279:5000": {
           "name": "Text Title Page",
           "status": "in_sync",
-          "unpublished": true,
           "template": "code-connect/components/PulseTextTitlePage.figma.ts",
           "component": "PulseTextTitlePage",
           "issues": [],
@@ -7131,7 +7025,6 @@
         "279:5007": {
           "name": "Text Title Hero",
           "status": "in_sync",
-          "unpublished": true,
           "template": "code-connect/components/PulseTextTitleHero.figma.ts",
           "component": "PulseTextTitleHero",
           "issues": [],
@@ -7172,7 +7065,6 @@
         "279:8810": {
           "name": "Menu Heading",
           "status": "in_sync",
-          "unpublished": true,
           "template": "code-connect/components/PulseMenuHeading.figma.ts",
           "component": "PulseMenuHeading",
           "issues": [],
@@ -7212,7 +7104,7 @@
       "counts": {
         "in_sync": 5,
         "drift": 0,
-        "unmapped": 133,
+        "unmapped": 124,
         "orphan": 0
       },
       "iconConnections": 0,
@@ -7571,11 +7463,6 @@
           "status": "unmapped",
           "issues": []
         },
-        "7:116": {
-          "name": "Line Clamp=None",
-          "status": "unmapped",
-          "issues": []
-        },
         "7:119": {
           "name": "Menu Separator",
           "status": "unmapped",
@@ -7709,18 +7596,8 @@
           "status": "unmapped",
           "issues": []
         },
-        "7:880": {
-          "name": "Line Clamp=None, Line Height=Body",
-          "status": "unmapped",
-          "issues": []
-        },
         "7:882": {
           "name": "Text Code",
-          "status": "unmapped",
-          "issues": []
-        },
-        "7:884": {
-          "name": "Line Clamp=None",
           "status": "unmapped",
           "issues": []
         },
@@ -7731,36 +7608,6 @@
         },
         "7:888": {
           "name": "Text Emphasis",
-          "status": "unmapped",
-          "issues": []
-        },
-        "7:890": {
-          "name": "Line Clamp=None, Line Height=Body",
-          "status": "unmapped",
-          "issues": []
-        },
-        "7:892": {
-          "name": "Line Clamp=None",
-          "status": "unmapped",
-          "issues": []
-        },
-        "7:894": {
-          "name": "Line Clamp=None",
-          "status": "unmapped",
-          "issues": []
-        },
-        "7:896": {
-          "name": "Line Clamp=None",
-          "status": "unmapped",
-          "issues": []
-        },
-        "7:898": {
-          "name": "Line Clamp=None",
-          "status": "unmapped",
-          "issues": []
-        },
-        "7:900": {
-          "name": "Line Clamp=None",
           "status": "unmapped",
           "issues": []
         },
@@ -7976,59 +7823,50 @@
         "279:93": {
           "name": "Text Subheading",
           "status": "unmapped",
-          "issues": [],
-          "unpublished": true
+          "issues": []
         },
         "279:119": {
           "name": "Text Heading",
           "status": "unmapped",
-          "issues": [],
-          "unpublished": true
+          "issues": []
         },
         "279:3549": {
           "name": "Text Small",
           "status": "unmapped",
-          "issues": [],
-          "unpublished": true
+          "issues": []
         },
         "279:4887": {
           "name": "Text",
           "status": "unmapped",
-          "issues": [],
-          "unpublished": true
+          "issues": []
         },
         "279:4986": {
           "name": "Text Strong",
           "status": "unmapped",
-          "issues": [],
-          "unpublished": true
+          "issues": []
         },
         "279:4993": {
           "name": "Text Subtitle",
           "status": "unmapped",
-          "issues": [],
-          "unpublished": true
+          "issues": []
         },
         "279:5000": {
           "name": "Text Title Page",
           "status": "unmapped",
-          "issues": [],
-          "unpublished": true
+          "issues": []
         },
         "279:5007": {
           "name": "Text Title Hero",
           "status": "unmapped",
-          "issues": [],
-          "unpublished": true
+          "issues": []
         },
         "279:8810": {
           "name": "Menu Heading",
           "status": "unmapped",
-          "issues": [],
-          "unpublished": true
+          "issues": []
         }
       }
     }
   },
-  "checkedAt": "2026-12-16T09:54:35.040Z"
+  "checkedAt": "2026-12-16T10:10:22.710Z"
 }

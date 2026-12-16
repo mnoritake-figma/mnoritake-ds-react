@@ -2,7 +2,7 @@
   "fileKey": "KvZojcUkOfHSSBIixVHjbg",
   "source": "rest",
   "format": 2,
-  "fetchedAt": "2026-12-16T09:54:29.208Z",
+  "fetchedAt": "2026-12-16T10:10:13.697Z",
   "components": {
     "3:129": {
       "name": "Button",
@@ -2748,25 +2748,6 @@
       ],
       "layersHash": "91525af85c95f5f5"
     },
-    "7:116": {
-      "name": "Line Clamp=None",
-      "key": "305fb55bf727230627bf862053e33ad41a8160c7",
-      "props": {},
-      "hash": "18da68f04ee1ee47",
-      "published": true,
-      "layers": [
-        {
-          "type": "INSTANCE",
-          "name": "Text Strong",
-          "component": "279:4986",
-          "componentName": "Text Strong"
-        }
-      ],
-      "layersHash": "b452c37155388b18",
-      "renamedFrom": [
-        "Menu Heading"
-      ]
-    },
     "7:119": {
       "name": "Menu Separator",
       "key": "24a2b9e124012a7c83d28b97ef136fcbe7a737f7",
@@ -3733,23 +3714,6 @@
       ],
       "layersHash": "bf5c7c2b27a0aa0b"
     },
-    "7:880": {
-      "name": "Line Clamp=None, Line Height=Body",
-      "key": "317a1670f6b794960f652740395f8d2b809866a3",
-      "props": {},
-      "hash": "17a4bb2f2696d1b1",
-      "published": true,
-      "layers": [
-        {
-          "type": "TEXT",
-          "name": "Text Small"
-        }
-      ],
-      "layersHash": "930acf8dc673bd79",
-      "renamedFrom": [
-        "Text Small"
-      ]
-    },
     "7:882": {
       "name": "Text Code",
       "key": "6ff32e5fe8dab1bc1c6cec8f92531bcc21024c4d",
@@ -3767,23 +3731,6 @@
         }
       ],
       "layersHash": "5e97062fc13a8196"
-    },
-    "7:884": {
-      "name": "Line Clamp=None",
-      "key": "ca7bec826fa02c8d56a4bb9a9b04f1683c14fbcc",
-      "props": {},
-      "hash": "18da68f04ee1ee47",
-      "published": true,
-      "layers": [
-        {
-          "type": "TEXT",
-          "name": "Text Strong"
-        }
-      ],
-      "layersHash": "9a4ddb3e24008f78",
-      "renamedFrom": [
-        "Text Strong"
-      ]
     },
     "7:886": {
       "name": "Text Link",
@@ -3820,108 +3767,6 @@
         }
       ],
       "layersHash": "70850b06c8d06fa2"
-    },
-    "7:890": {
-      "name": "Line Clamp=None, Line Height=Body",
-      "key": "0f687104a8cf30a09e1031691309c0f11ca3c64e",
-      "props": {},
-      "hash": "17a4bb2f2696d1b1",
-      "published": true,
-      "layers": [
-        {
-          "type": "TEXT",
-          "name": "Text"
-        }
-      ],
-      "layersHash": "1b8121a919763da0",
-      "renamedFrom": [
-        "Text"
-      ]
-    },
-    "7:892": {
-      "name": "Line Clamp=None",
-      "key": "2e6408b5baddf03a43e7335c1ea0f610c833dd2d",
-      "props": {},
-      "hash": "18da68f04ee1ee47",
-      "published": true,
-      "layers": [
-        {
-          "type": "TEXT",
-          "name": "Text Subheading"
-        }
-      ],
-      "layersHash": "c5d5254746962a45",
-      "renamedFrom": [
-        "Text Subheading"
-      ]
-    },
-    "7:894": {
-      "name": "Line Clamp=None",
-      "key": "ca0caf2ef1c0ccaf65c34c610839d4718d39f575",
-      "props": {},
-      "hash": "18da68f04ee1ee47",
-      "published": true,
-      "layers": [
-        {
-          "type": "TEXT",
-          "name": "Text Heading"
-        }
-      ],
-      "layersHash": "fe71416abd715f0c",
-      "renamedFrom": [
-        "Text Heading"
-      ]
-    },
-    "7:896": {
-      "name": "Line Clamp=None",
-      "key": "f3cd5e7f20dc3ef8618ccc966e21cbd83d164e12",
-      "props": {},
-      "hash": "18da68f04ee1ee47",
-      "published": true,
-      "layers": [
-        {
-          "type": "TEXT",
-          "name": "Text Subtitle"
-        }
-      ],
-      "layersHash": "7bcf30ae7ef0d979",
-      "renamedFrom": [
-        "Text Subtitle"
-      ]
-    },
-    "7:898": {
-      "name": "Line Clamp=None",
-      "key": "093b3b7f82bd9d5838fb836040e19c542d28e404",
-      "props": {},
-      "hash": "18da68f04ee1ee47",
-      "published": true,
-      "layers": [
-        {
-          "type": "TEXT",
-          "name": "Text Title Page"
-        }
-      ],
-      "layersHash": "780514b532292986",
-      "renamedFrom": [
-        "Text Title Page"
-      ]
-    },
-    "7:900": {
-      "name": "Line Clamp=None",
-      "key": "079dbb36b382599ab19b84f4d567b75c93260688",
-      "props": {},
-      "hash": "18da68f04ee1ee47",
-      "published": true,
-      "layers": [
-        {
-          "type": "TEXT",
-          "name": "Text Title Hero"
-        }
-      ],
-      "layersHash": "c87fbe369a3d0ad2",
-      "renamedFrom": [
-        "Text Title Hero"
-      ]
     },
     "7:902": {
       "name": "Text List Item",
@@ -5864,6 +5709,7 @@
     },
     "279:93": {
       "name": "Text Subheading",
+      "key": "3e7f608cb7a89d19d63ed0581570566f0ee8906d",
       "props": {
         "Text": {
           "type": "TEXT"
@@ -5879,7 +5725,7 @@
         }
       },
       "hash": "3e3aa8ca45011bc2",
-      "published": false,
+      "published": true,
       "variants": [
         "Line Clamp=1",
         "Line Clamp=2",
@@ -5896,6 +5742,7 @@
     },
     "279:119": {
       "name": "Text Heading",
+      "key": "eb1a74317ebd8bcd2341fdcacf93e1a7e791ed66",
       "props": {
         "Text": {
           "type": "TEXT"
@@ -5911,7 +5758,7 @@
         }
       },
       "hash": "ab7a90a8141a9d86",
-      "published": false,
+      "published": true,
       "variants": [
         "Line Clamp=1",
         "Line Clamp=2",
@@ -5928,6 +5775,7 @@
     },
     "279:3549": {
       "name": "Text Small",
+      "key": "8b16576d3c838fca36556de03579d84bbaee1a50",
       "props": {
         "Text": {
           "type": "TEXT"
@@ -5950,7 +5798,7 @@
         }
       },
       "hash": "67915592d0506d58",
-      "published": false,
+      "published": true,
       "variants": [
         "Line Clamp=1, Line Height=Body",
         "Line Clamp=1, Line Height=Single",
@@ -5971,6 +5819,7 @@
     },
     "279:4887": {
       "name": "Text",
+      "key": "a3f475cb4cebeebb8b3c0e2892047e557fef80fb",
       "props": {
         "Text": {
           "type": "TEXT"
@@ -5993,7 +5842,7 @@
         }
       },
       "hash": "7798dfbd24699543",
-      "published": false,
+      "published": true,
       "variants": [
         "Line Clamp=1, Line Height=Body",
         "Line Clamp=1, Line Height=Single",
@@ -6014,6 +5863,7 @@
     },
     "279:4986": {
       "name": "Text Strong",
+      "key": "ead9fda25fb847b2241e0bb043d0fb19ea18ccca",
       "props": {
         "Text": {
           "type": "TEXT"
@@ -6029,7 +5879,7 @@
         }
       },
       "hash": "d43cfd24108f9915",
-      "published": false,
+      "published": true,
       "variants": [
         "Line Clamp=1",
         "Line Clamp=2",
@@ -6046,6 +5896,7 @@
     },
     "279:4993": {
       "name": "Text Subtitle",
+      "key": "dacc7f53ca4f52a6de58db8e6ecb3aa71965dc36",
       "props": {
         "Text": {
           "type": "TEXT"
@@ -6061,7 +5912,7 @@
         }
       },
       "hash": "5c3ea27d565ecf14",
-      "published": false,
+      "published": true,
       "variants": [
         "Line Clamp=1",
         "Line Clamp=2",
@@ -6078,6 +5929,7 @@
     },
     "279:5000": {
       "name": "Text Title Page",
+      "key": "d0550c27252512c1db045e71e2483386509831b4",
       "props": {
         "Text": {
           "type": "TEXT"
@@ -6093,7 +5945,7 @@
         }
       },
       "hash": "fde6af071f528fd8",
-      "published": false,
+      "published": true,
       "variants": [
         "Line Clamp=1",
         "Line Clamp=2",
@@ -6110,6 +5962,7 @@
     },
     "279:5007": {
       "name": "Text Title Hero",
+      "key": "91f3982682c6d536caeebe3e213c69aae99d33cb",
       "props": {
         "Text": {
           "type": "TEXT"
@@ -6125,7 +5978,7 @@
         }
       },
       "hash": "395f102e4edd463b",
-      "published": false,
+      "published": true,
       "variants": [
         "Line Clamp=1",
         "Line Clamp=2",
@@ -6142,6 +5995,7 @@
     },
     "279:8810": {
       "name": "Menu Heading",
+      "key": "28efb33b0f3538984e1148d702c20e22391fac02",
       "props": {
         "Line Clamp": {
           "type": "VARIANT",
@@ -6154,7 +6008,7 @@
         }
       },
       "hash": "fab7ae8934b9eeb2",
-      "published": false,
+      "published": true,
       "variants": [
         "Line Clamp=1",
         "Line Clamp=2",
