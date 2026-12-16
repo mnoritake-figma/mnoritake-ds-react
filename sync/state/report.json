@@ -1,13 +1,13 @@
 {
   "snapshotSource": "rest",
-  "snapshotFetchedAt": "2026-12-16T07:45:29.826Z",
+  "snapshotFetchedAt": "2026-12-16T09:49:44.651Z",
   "platforms": {
     "react": {
       "platform": "react",
       "label": "React",
       "counts": {
-        "in_sync": 97,
-        "drift": 0,
+        "in_sync": 83,
+        "drift": 14,
         "unmapped": 32,
         "orphan": 0
       },
@@ -339,7 +339,11 @@
             "mode": "all",
             "states": 32,
             "total": 32,
-            "failed": 0
+            "failed": 0,
+            "warnings": [
+              "Avatar: slot（Avatars）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した",
+              "Avatar: slot（Avatars2）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した"
+            ]
           },
           "fingerprint": null
         },
@@ -411,17 +415,39 @@
             "mode": "all",
             "states": 256,
             "total": 256,
-            "failed": 0
+            "failed": 0,
+            "warnings": [
+              "Button Group: slot（Body2）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した"
+            ]
           },
           "fingerprint": null
         },
         "5:14703": {
           "name": "Product Info Card",
-          "status": "in_sync",
+          "status": "drift",
           "unpublished": true,
           "template": "src/figma/compositions/card/ProductInfoCard.figma.ts",
           "component": "ProductInfoCard",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "missing_prop",
+              "prop": "Text",
+              "layer": "Text",
+              "component": "Line Clamp=None, Line Height=Body"
+            },
+            {
+              "kind": "missing_prop",
+              "prop": "Text",
+              "layer": "Text Strong",
+              "component": "Line Clamp=None"
+            },
+            {
+              "kind": "missing_prop",
+              "prop": "Text",
+              "layer": "Text Small",
+              "component": "Line Clamp=None, Line Height=Body"
+            }
+          ],
           "allowed": [
             {
               "prop": "Body",
@@ -432,16 +458,28 @@
             "mode": "all",
             "states": 4,
             "total": 4,
-            "failed": 0
+            "failed": 0,
+            "warnings": [
+              "Text: slot（Body）の既定の中身にしか無いレイヤーを、見つかるものとして実行した",
+              "Text Strong: slot（Body）の既定の中身にしか無いレイヤーを、見つかるものとして実行した",
+              "Text Small: slot（Body）の既定の中身にしか無いレイヤーを、見つかるものとして実行した"
+            ]
           },
-          "fingerprint": null
+          "fingerprint": "6a44924ab8fd074a"
         },
         "5:14712": {
           "name": "Testimonial Card",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/compositions/card/TestimonialCard.figma.ts",
           "component": "TestimonialCard",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "missing_prop",
+              "prop": "Text",
+              "layer": "Text Heading",
+              "component": "Line Clamp=None"
+            }
+          ],
           "allowed": [],
           "run": {
             "mode": "all",
@@ -449,14 +487,27 @@
             "total": 2,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "6f5280d6c3119f80"
         },
         "5:14721": {
           "name": "Stats Card",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/compositions/card/StatsCard.figma.ts",
           "component": "StatsCard",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "missing_prop",
+              "prop": "Text",
+              "layer": "Text",
+              "component": "Line Clamp=None, Line Height=Body"
+            },
+            {
+              "kind": "missing_prop",
+              "prop": "Text",
+              "layer": "Text Heading",
+              "component": "Line Clamp=None"
+            }
+          ],
           "allowed": [],
           "notes": [
             {
@@ -471,14 +522,27 @@
             "total": 1,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "c46b06692859f88c"
         },
         "5:14729": {
           "name": "Review Card",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/compositions/card/ReviewCard.figma.ts",
           "component": "ReviewCard",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "missing_prop",
+              "prop": "Text",
+              "layer": "Text Heading",
+              "component": "Line Clamp=None"
+            },
+            {
+              "kind": "missing_prop",
+              "prop": "Text",
+              "layer": "Text",
+              "component": "Line Clamp=None, Line Height=Body"
+            }
+          ],
           "allowed": [],
           "run": {
             "mode": "all",
@@ -486,14 +550,21 @@
             "total": 1,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "e31e9ab3b9396630"
         },
         "5:14752": {
           "name": "Pricing Card",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/compositions/card/PricingCard.figma.ts",
           "component": "PricingCard",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "missing_prop",
+              "prop": "Text",
+              "layer": "Text Heading",
+              "component": "Line Clamp=None"
+            }
+          ],
           "allowed": [
             {
               "prop": "Device",
@@ -521,7 +592,7 @@
             "total": 72,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "2b2fa077228d2750"
         },
         "5:14867": {
           "name": "Card (Slot)",
@@ -549,7 +620,11 @@
             "mode": "all",
             "states": 64,
             "total": 64,
-            "failed": 0
+            "failed": 0,
+            "warnings": [
+              "Button Group: slot（Slot）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した",
+              "Button Group: slot（Slot 2）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した"
+            ]
           },
           "fingerprint": null
         },
@@ -759,7 +834,11 @@
             "mode": "all",
             "states": 2,
             "total": 2,
-            "failed": 0
+            "failed": 0,
+            "warnings": [
+              "Menu Separator: slot（Slot）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した",
+              "Menu Item: slot（Slot）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した"
+            ]
           },
           "fingerprint": null
         },
@@ -779,11 +858,24 @@
           "fingerprint": null
         },
         "7:116": {
-          "name": "Menu Heading",
-          "status": "in_sync",
+          "name": "Line Clamp=None",
+          "status": "drift",
           "template": "src/figma/primitives/menu/MenuHeading.figma.ts",
           "component": "MenuHeading",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "component_renamed",
+              "from": "Menu Heading",
+              "to": "Line Clamp=None"
+            },
+            {
+              "kind": "stale_allow",
+              "side": "key",
+              "prop": "Menu Heading",
+              "renamedTo": "Line Clamp=None",
+              "file": "docs/code-connect/property-limitations.json"
+            }
+          ],
           "allowed": [
             {
               "prop": "lineClamp",
@@ -798,7 +890,7 @@
             "total": 1,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "983dbdc0a3403065"
         },
         "7:119": {
           "name": "Menu Separator",
@@ -899,7 +991,10 @@
             "mode": "all",
             "states": 128,
             "total": 128,
-            "failed": 0
+            "failed": 0,
+            "warnings": [
+              "Navigation Button: slot（Slot）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した"
+            ]
           },
           "fingerprint": null
         },
@@ -944,7 +1039,11 @@
             "mode": "pairwise",
             "states": 175,
             "total": 1024,
-            "failed": 0
+            "failed": 0,
+            "warnings": [
+              "Navigation Pill: slot（Slot）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した",
+              "Navigation Pill: slot（Slot 2）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した"
+            ]
           },
           "fingerprint": null
         },
@@ -994,7 +1093,10 @@
             "mode": "all",
             "states": 128,
             "total": 128,
-            "failed": 0
+            "failed": 0,
+            "warnings": [
+              "Button: slot（Title2）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した"
+            ]
           },
           "fingerprint": null
         },
@@ -1098,7 +1200,11 @@
             "mode": "all",
             "states": 2,
             "total": 2,
-            "failed": 0
+            "failed": 0,
+            "warnings": [
+              "Pagination Page: slot（Slot）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した",
+              "Pagination Gap: slot（Slot）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した"
+            ]
           },
           "fingerprint": null
         },
@@ -1135,7 +1241,7 @@
             "total": 2,
             "failed": 0,
             "warnings": [
-              "findLayers: 子レイヤーの中身は分からないので、見つからないものとして実行した"
+              "Tab: slot（Slot）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した"
             ]
           },
           "fingerprint": null
@@ -1173,7 +1279,7 @@
             "total": 2,
             "failed": 0,
             "warnings": [
-              "findLayers: 子レイヤーの中身は分からないので、見つからないものとして実行した"
+              "Tag Toggle: slot（Slot）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した"
             ]
           },
           "fingerprint": null
@@ -1241,7 +1347,10 @@
             "mode": "all",
             "states": 8,
             "total": 8,
-            "failed": 0
+            "failed": 0,
+            "warnings": [
+              "Text Link List Item: slot（Slot）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した"
+            ]
           },
           "fingerprint": null
         },
@@ -1256,7 +1365,10 @@
             "mode": "all",
             "states": 8,
             "total": 8,
-            "failed": 0
+            "failed": 0,
+            "warnings": [
+              "Text List Item: slot（Slot）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した"
+            ]
           },
           "fingerprint": null
         },
@@ -1276,11 +1388,28 @@
           "fingerprint": null
         },
         "7:880": {
-          "name": "Text Small",
-          "status": "in_sync",
+          "name": "Line Clamp=None, Line Height=Body",
+          "status": "drift",
           "template": "src/figma/primitives/text/TextSmall.figma.ts",
           "component": "TextSmall",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "component_renamed",
+              "from": "Text Small",
+              "to": "Line Clamp=None, Line Height=Body"
+            },
+            {
+              "kind": "stale_allow",
+              "side": "key",
+              "prop": "Text Small",
+              "renamedTo": "Line Clamp=None, Line Height=Body",
+              "file": "docs/code-connect/property-limitations.json"
+            },
+            {
+              "kind": "missing_prop",
+              "prop": "Text"
+            }
+          ],
           "allowed": [
             {
               "prop": "lineClamp",
@@ -1297,11 +1426,11 @@
           ],
           "run": {
             "mode": "all",
-            "states": 2,
-            "total": 2,
+            "states": 1,
+            "total": 1,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "f1655dbe16bdc0c5"
         },
         "7:882": {
           "name": "Text Code",
@@ -1319,11 +1448,28 @@
           "fingerprint": null
         },
         "7:884": {
-          "name": "Text Strong",
-          "status": "in_sync",
+          "name": "Line Clamp=None",
+          "status": "drift",
           "template": "src/figma/primitives/text/TextStrong.figma.ts",
           "component": "TextStrong",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "component_renamed",
+              "from": "Text Strong",
+              "to": "Line Clamp=None"
+            },
+            {
+              "kind": "stale_allow",
+              "side": "key",
+              "prop": "Text Strong",
+              "renamedTo": "Line Clamp=None",
+              "file": "docs/code-connect/property-limitations.json"
+            },
+            {
+              "kind": "missing_prop",
+              "prop": "Text"
+            }
+          ],
           "allowed": [
             {
               "prop": "lineClamp",
@@ -1334,11 +1480,11 @@
           ],
           "run": {
             "mode": "all",
-            "states": 2,
-            "total": 2,
+            "states": 1,
+            "total": 1,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "4333b811c3b261d6"
         },
         "7:886": {
           "name": "Text Link",
@@ -1371,11 +1517,21 @@
           "fingerprint": null
         },
         "7:890": {
-          "name": "Text",
-          "status": "in_sync",
+          "name": "Line Clamp=None, Line Height=Body",
+          "status": "drift",
           "template": "src/figma/primitives/text/Text.figma.ts",
           "component": "Text",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "component_renamed",
+              "from": "Text",
+              "to": "Line Clamp=None, Line Height=Body"
+            },
+            {
+              "kind": "missing_prop",
+              "prop": "Text"
+            }
+          ],
           "allowed": [
             {
               "prop": "lineClamp",
@@ -1392,18 +1548,35 @@
           ],
           "run": {
             "mode": "all",
-            "states": 2,
-            "total": 2,
+            "states": 1,
+            "total": 1,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "af5b481787f45ffe"
         },
         "7:892": {
-          "name": "Text Subheading",
-          "status": "in_sync",
+          "name": "Line Clamp=None",
+          "status": "drift",
           "template": "src/figma/primitives/text/TextSubheading.figma.ts",
           "component": "TextSubheading",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "component_renamed",
+              "from": "Text Subheading",
+              "to": "Line Clamp=None"
+            },
+            {
+              "kind": "stale_allow",
+              "side": "key",
+              "prop": "Text Subheading",
+              "renamedTo": "Line Clamp=None",
+              "file": "docs/code-connect/property-limitations.json"
+            },
+            {
+              "kind": "missing_prop",
+              "prop": "Text"
+            }
+          ],
           "allowed": [
             {
               "prop": "lineClamp",
@@ -1414,18 +1587,35 @@
           ],
           "run": {
             "mode": "all",
-            "states": 2,
-            "total": 2,
+            "states": 1,
+            "total": 1,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "2d762723cd4c75cd"
         },
         "7:894": {
-          "name": "Text Heading",
-          "status": "in_sync",
+          "name": "Line Clamp=None",
+          "status": "drift",
           "template": "src/figma/primitives/text/TextHeading.figma.ts",
           "component": "TextHeading",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "component_renamed",
+              "from": "Text Heading",
+              "to": "Line Clamp=None"
+            },
+            {
+              "kind": "stale_allow",
+              "side": "key",
+              "prop": "Text Heading",
+              "renamedTo": "Line Clamp=None",
+              "file": "docs/code-connect/property-limitations.json"
+            },
+            {
+              "kind": "missing_prop",
+              "prop": "Text"
+            }
+          ],
           "allowed": [
             {
               "prop": "lineClamp",
@@ -1436,18 +1626,35 @@
           ],
           "run": {
             "mode": "all",
-            "states": 2,
-            "total": 2,
+            "states": 1,
+            "total": 1,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "f4ca8627dd42f5dd"
         },
         "7:896": {
-          "name": "Text Subtitle",
-          "status": "in_sync",
+          "name": "Line Clamp=None",
+          "status": "drift",
           "template": "src/figma/primitives/text/TextSubtitle.figma.ts",
           "component": "TextSubtitle",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "component_renamed",
+              "from": "Text Subtitle",
+              "to": "Line Clamp=None"
+            },
+            {
+              "kind": "stale_allow",
+              "side": "key",
+              "prop": "Text Subtitle",
+              "renamedTo": "Line Clamp=None",
+              "file": "docs/code-connect/property-limitations.json"
+            },
+            {
+              "kind": "missing_prop",
+              "prop": "Text"
+            }
+          ],
           "allowed": [
             {
               "prop": "lineClamp",
@@ -1458,18 +1665,35 @@
           ],
           "run": {
             "mode": "all",
-            "states": 2,
-            "total": 2,
+            "states": 1,
+            "total": 1,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "62ba728170aba95f"
         },
         "7:898": {
-          "name": "Text Title Page",
-          "status": "in_sync",
+          "name": "Line Clamp=None",
+          "status": "drift",
           "template": "src/figma/primitives/text/TextTitlePage.figma.ts",
           "component": "TextTitlePage",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "component_renamed",
+              "from": "Text Title Page",
+              "to": "Line Clamp=None"
+            },
+            {
+              "kind": "stale_allow",
+              "side": "key",
+              "prop": "Text Title Page",
+              "renamedTo": "Line Clamp=None",
+              "file": "docs/code-connect/property-limitations.json"
+            },
+            {
+              "kind": "missing_prop",
+              "prop": "Text"
+            }
+          ],
           "allowed": [
             {
               "prop": "lineClamp",
@@ -1480,18 +1704,35 @@
           ],
           "run": {
             "mode": "all",
-            "states": 2,
-            "total": 2,
+            "states": 1,
+            "total": 1,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "052bb535eda2b739"
         },
         "7:900": {
-          "name": "Text Title Hero",
-          "status": "in_sync",
+          "name": "Line Clamp=None",
+          "status": "drift",
           "template": "src/figma/primitives/text/TextTitleHero.figma.ts",
           "component": "TextTitleHero",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "component_renamed",
+              "from": "Text Title Hero",
+              "to": "Line Clamp=None"
+            },
+            {
+              "kind": "stale_allow",
+              "side": "key",
+              "prop": "Text Title Hero",
+              "renamedTo": "Line Clamp=None",
+              "file": "docs/code-connect/property-limitations.json"
+            },
+            {
+              "kind": "missing_prop",
+              "prop": "Text"
+            }
+          ],
           "allowed": [
             {
               "prop": "lineClamp",
@@ -1502,11 +1743,11 @@
           ],
           "run": {
             "mode": "all",
-            "states": 2,
-            "total": 2,
+            "states": 1,
+            "total": 1,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "36ef8ab8067075ba"
         },
         "7:902": {
           "name": "Text List Item",
@@ -1757,7 +1998,10 @@
             "mode": "all",
             "states": 12,
             "total": 12,
-            "failed": 0
+            "failed": 0,
+            "warnings": [
+              "Card: slot（Cards）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した"
+            ]
           },
           "fingerprint": null
         },
@@ -1799,7 +2043,10 @@
             "mode": "all",
             "states": 12,
             "total": 12,
-            "failed": 0
+            "failed": 0,
+            "warnings": [
+              "Card: slot（Slot）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した"
+            ]
           },
           "fingerprint": null
         },
@@ -1841,7 +2088,10 @@
             "mode": "all",
             "states": 12,
             "total": 12,
-            "failed": 0
+            "failed": 0,
+            "warnings": [
+              "Card: slot（Cards）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した"
+            ]
           },
           "fingerprint": null
         },
@@ -1883,7 +2133,10 @@
             "mode": "all",
             "states": 12,
             "total": 12,
-            "failed": 0
+            "failed": 0,
+            "warnings": [
+              "Pricing Card: slot（Card Grid）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した"
+            ]
           },
           "fingerprint": null
         },
@@ -1925,7 +2178,10 @@
             "mode": "all",
             "states": 12,
             "total": 12,
-            "failed": 0
+            "failed": 0,
+            "warnings": [
+              "Testimonial Card: slot（Card Grid）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した"
+            ]
           },
           "fingerprint": null
         },
@@ -2051,7 +2307,16 @@
             "mode": "all",
             "states": 12,
             "total": 12,
-            "failed": 0
+            "failed": 0,
+            "warnings": [
+              "Text Heading: slot（Column）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した",
+              "Tag: slot（Column）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した",
+              "Text Price: slot（Column）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した",
+              "Text: slot（Column）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した",
+              "Select Field: slot（Column）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した",
+              "Button: slot（Column）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した",
+              "Accordion: slot（Column）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した"
+            ]
           },
           "fingerprint": null
         },
@@ -2093,7 +2358,14 @@
             "mode": "all",
             "states": 24,
             "total": 24,
-            "failed": 0
+            "failed": 0,
+            "warnings": [
+              "Text: slot（Slot）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した",
+              "Tag: slot（Slot）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した",
+              "Checkbox Group: slot（Slot）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した",
+              "Slider Field: slot（Slot）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した",
+              "Product Info Card: slot（Card Grid）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した"
+            ]
           },
           "fingerprint": null
         },
@@ -2159,7 +2431,11 @@
             "mode": "all",
             "states": 4,
             "total": 4,
-            "failed": 0
+            "failed": 0,
+            "warnings": [
+              "Text Content Heading: slot（Text Content Flow）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した",
+              "Text: slot（Text Content Flow）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した"
+            ]
           },
           "fingerprint": null
         },
@@ -2183,7 +2459,11 @@
             "mode": "all",
             "states": 4,
             "total": 4,
-            "failed": 0
+            "failed": 0,
+            "warnings": [
+              "Text Content Heading: slot（Text Content Flow）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した",
+              "Text: slot（Text Content Flow）の既定の中身にしか無いレイヤーを、figma.properties.children で見つかるものとして実行した"
+            ]
           },
           "fingerprint": null
         },
@@ -2603,10 +2883,7 @@
             "mode": "all",
             "states": 64,
             "total": 64,
-            "failed": 0,
-            "warnings": [
-              "findLayers: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -2706,8 +2983,8 @@
       "platform": "swift",
       "label": "SwiftUI",
       "counts": {
-        "in_sync": 129,
-        "drift": 0,
+        "in_sync": 120,
+        "drift": 9,
         "unmapped": 0,
         "orphan": 0
       },
@@ -2828,10 +3105,7 @@
             "mode": "all",
             "states": 20,
             "total": 20,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -2907,10 +3181,7 @@
             "mode": "all",
             "states": 2,
             "total": 2,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -2940,10 +3211,7 @@
             "mode": "all",
             "states": 2,
             "total": 2,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -2973,10 +3241,7 @@
             "mode": "all",
             "states": 2,
             "total": 2,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -3006,10 +3271,7 @@
             "mode": "all",
             "states": 2,
             "total": 2,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -3039,10 +3301,7 @@
             "mode": "all",
             "states": 2,
             "total": 2,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -3072,10 +3331,7 @@
             "mode": "all",
             "states": 2,
             "total": 2,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -3105,10 +3361,7 @@
             "mode": "all",
             "states": 2,
             "total": 2,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -3138,10 +3391,7 @@
             "mode": "all",
             "states": 2,
             "total": 2,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -3171,10 +3421,7 @@
             "mode": "all",
             "states": 2,
             "total": 2,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -3204,10 +3451,7 @@
             "mode": "all",
             "states": 2,
             "total": 2,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -3237,10 +3481,7 @@
             "mode": "all",
             "states": 2,
             "total": 2,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -3270,10 +3511,7 @@
             "mode": "all",
             "states": 4,
             "total": 4,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -3339,10 +3577,7 @@
             "mode": "all",
             "states": 2,
             "total": 2,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -3367,7 +3602,11 @@
             "total": 2,
             "failed": 0,
             "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
+              "Analog Clock React app: slot（Block）の既定の中身にしか無いレイヤーを、見つかるものとして実行した",
+              "Simple Design System: slot（Block）の既定の中身にしか無いレイヤーを、見つかるものとして実行した",
+              "Figma variable planning: slot（Block）の既定の中身にしか無いレイヤーを、見つかるものとして実行した",
+              "OKCLH token algorithm: slot（Block）の既定の中身にしか無いレイヤーを、見つかるものとして実行した",
+              "Component naming advice: slot（Block）の既定の中身にしか無いレイヤーを、見つかるものとして実行した"
             ]
           },
           "fingerprint": null
@@ -3391,10 +3630,7 @@
             "mode": "all",
             "states": 1,
             "total": 1,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -3424,7 +3660,10 @@
             "mode": "all",
             "states": 2,
             "total": 2,
-            "failed": 0
+            "failed": 0,
+            "warnings": [
+              "import React, { useState, useEffect } fr…: slot（Code）の既定の中身にしか無いレイヤーを、見つかるものとして実行した"
+            ]
           },
           "fingerprint": null
         },
@@ -3454,10 +3693,7 @@
             "mode": "all",
             "states": 2,
             "total": 2,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -3510,10 +3746,7 @@
             "mode": "all",
             "states": 2,
             "total": 2,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -3579,10 +3812,7 @@
             "mode": "all",
             "states": 4,
             "total": 4,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -3612,10 +3842,7 @@
             "mode": "all",
             "states": 32,
             "total": 32,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -3638,10 +3865,7 @@
             "mode": "all",
             "states": 1,
             "total": 1,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -3707,10 +3931,7 @@
             "mode": "all",
             "states": 1,
             "total": 1,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -3813,7 +4034,8 @@
             "total": 256,
             "failed": 0,
             "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
+              "Title: slot（Body2）の既定の中身にしか無いレイヤーを、見つかるものとして実行した",
+              "Body text for whatever you’d like to say…: slot（Body2）の既定の中身にしか無いレイヤーを、見つかるものとして実行した"
             ]
           },
           "fingerprint": null
@@ -3845,10 +4067,7 @@
             "mode": "all",
             "states": 4,
             "total": 4,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -3878,10 +4097,7 @@
             "mode": "all",
             "states": 1,
             "total": 1,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -3916,10 +4132,7 @@
             "mode": "all",
             "states": 1,
             "total": 1,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -3949,10 +4162,7 @@
             "mode": "all",
             "states": 1,
             "total": 1,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -3982,10 +4192,7 @@
             "mode": "all",
             "states": 4,
             "total": 4,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -4047,7 +4254,10 @@
             "total": 64,
             "failed": 0,
             "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
+              "Text Heading: slot（Slot）の既定の中身にしか無いレイヤーを、見つかるものとして実行した",
+              "Body text: slot（Slot）の既定の中身にしか無いレイヤーを、見つかるものとして実行した",
+              "Text Heading: slot（Slot 2）の既定の中身にしか無いレイヤーを、見つかるものとして実行した",
+              "Body text: slot（Slot 2）の既定の中身にしか無いレイヤーを、見つかるものとして実行した"
             ]
           },
           "fingerprint": null
@@ -4078,10 +4288,7 @@
             "mode": "all",
             "states": 1,
             "total": 1,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -4506,7 +4713,7 @@
             "total": 2,
             "failed": 0,
             "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
+              "Heading: slot（Slot）の既定の中身にしか無いレイヤーを、見つかるものとして実行した"
             ]
           },
           "fingerprint": null
@@ -4537,19 +4744,29 @@
             "mode": "all",
             "states": 1,
             "total": 1,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
         "7:116": {
-          "name": "Menu Heading",
-          "status": "in_sync",
+          "name": "Line Clamp=None",
+          "status": "drift",
           "template": "code-connect/components/PulseMenuHeading.figma.ts",
           "component": "PulseMenuHeading",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "component_renamed",
+              "from": "Menu Heading",
+              "to": "Line Clamp=None"
+            },
+            {
+              "kind": "stale_allow",
+              "side": "key",
+              "prop": "Menu Heading",
+              "renamedTo": "Line Clamp=None",
+              "file": "ds-sync.allow.json"
+            }
+          ],
           "allowed": [
             {
               "prop": "textContent",
@@ -4570,12 +4787,9 @@
             "mode": "all",
             "states": 1,
             "total": 1,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "54d8ad1a7ee4b750"
         },
         "7:119": {
           "name": "Menu Separator",
@@ -4644,10 +4858,7 @@
             "mode": "all",
             "states": 96,
             "total": 96,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -4719,10 +4930,7 @@
             "mode": "all",
             "states": 128,
             "total": 128,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -4753,10 +4961,7 @@
             "mode": "pairwise",
             "states": 175,
             "total": 1024,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -4823,7 +5028,8 @@
             "total": 128,
             "failed": 0,
             "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
+              "Title: slot（Title2）の既定の中身にしか無いレイヤーを、見つかるものとして実行した",
+              "Body text.: slot（Title2）の既定の中身にしか無いレイヤーを、見つかるものとして実行した"
             ]
           },
           "fingerprint": null
@@ -4854,10 +5060,7 @@
             "mode": "all",
             "states": 1,
             "total": 1,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -5025,10 +5228,7 @@
             "mode": "all",
             "states": 2,
             "total": 2,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -5094,10 +5294,7 @@
             "mode": "all",
             "states": 2,
             "total": 2,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -5163,10 +5360,7 @@
             "mode": "all",
             "states": 2,
             "total": 2,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -5309,10 +5503,7 @@
             "mode": "all",
             "states": 8,
             "total": 8,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -5342,10 +5533,7 @@
             "mode": "all",
             "states": 8,
             "total": 8,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -5386,40 +5574,44 @@
           "fingerprint": null
         },
         "7:880": {
-          "name": "Text Small",
-          "status": "in_sync",
+          "name": "Line Clamp=None, Line Height=Body",
+          "status": "drift",
           "template": "code-connect/components/PulseTextSmall.figma.ts",
           "component": "PulseTextSmall",
-          "issues": [],
-          "allowed": [
+          "issues": [
             {
-              "prop": "children",
-              "side": "code",
-              "category": "code-only",
-              "reason": "コード生成が全部品の init に付ける共通の引数（子ビューの差し込み用）。この部品のテンプレートは子を別の引数（slot など）で渡すか、子を持たない"
+              "kind": "component_renamed",
+              "from": "Text Small",
+              "to": "Line Clamp=None, Line Height=Body"
             },
             {
-              "prop": "textContent",
-              "side": "code",
-              "category": "code-only",
-              "reason": "コード生成が全部品の init に付ける共通の引数（文字列の差し込み用）。Figma の component property には対応しない"
-            }
-          ],
-          "notes": [
+              "kind": "stale_allow",
+              "side": "key",
+              "prop": "Text Small",
+              "renamedTo": "Line Clamp=None, Line Height=Body",
+              "file": "ds-sync.allow.json"
+            },
             {
-              "kind": "code_prop_function_skipped",
-              "props": [
-                "action"
-              ]
+              "kind": "template_error",
+              "message": "TypeError: text.replace is not a function",
+              "when": {},
+              "states": 1,
+              "of": 1,
+              "sample": ""
+            },
+            {
+              "kind": "missing_prop",
+              "prop": "Text"
             }
           ],
+          "allowed": [],
           "run": {
             "mode": "all",
-            "states": 2,
-            "total": 2,
-            "failed": 0
+            "states": 1,
+            "total": 1,
+            "failed": 1
           },
-          "fingerprint": null
+          "fingerprint": "91063facd713d8b2"
         },
         "7:882": {
           "name": "Text Code",
@@ -5458,40 +5650,44 @@
           "fingerprint": null
         },
         "7:884": {
-          "name": "Text Strong",
-          "status": "in_sync",
+          "name": "Line Clamp=None",
+          "status": "drift",
           "template": "code-connect/components/PulseTextStrong.figma.ts",
           "component": "PulseTextStrong",
-          "issues": [],
-          "allowed": [
+          "issues": [
             {
-              "prop": "children",
-              "side": "code",
-              "category": "code-only",
-              "reason": "コード生成が全部品の init に付ける共通の引数（子ビューの差し込み用）。この部品のテンプレートは子を別の引数（slot など）で渡すか、子を持たない"
+              "kind": "component_renamed",
+              "from": "Text Strong",
+              "to": "Line Clamp=None"
             },
             {
-              "prop": "textContent",
-              "side": "code",
-              "category": "code-only",
-              "reason": "コード生成が全部品の init に付ける共通の引数（文字列の差し込み用）。Figma の component property には対応しない"
-            }
-          ],
-          "notes": [
+              "kind": "stale_allow",
+              "side": "key",
+              "prop": "Text Strong",
+              "renamedTo": "Line Clamp=None",
+              "file": "ds-sync.allow.json"
+            },
             {
-              "kind": "code_prop_function_skipped",
-              "props": [
-                "action"
-              ]
+              "kind": "template_error",
+              "message": "TypeError: text.replace is not a function",
+              "when": {},
+              "states": 1,
+              "of": 1,
+              "sample": ""
+            },
+            {
+              "kind": "missing_prop",
+              "prop": "Text"
             }
           ],
+          "allowed": [],
           "run": {
             "mode": "all",
-            "states": 2,
-            "total": 2,
-            "failed": 0
+            "states": 1,
+            "total": 1,
+            "failed": 1
           },
-          "fingerprint": null
+          "fingerprint": "7afa75f9864e0077"
         },
         "7:886": {
           "name": "Text Link",
@@ -5566,220 +5762,244 @@
           "fingerprint": null
         },
         "7:890": {
-          "name": "Text",
-          "status": "in_sync",
+          "name": "Line Clamp=None, Line Height=Body",
+          "status": "drift",
           "template": "code-connect/components/PulseText.figma.ts",
           "component": "PulseText",
-          "issues": [],
-          "allowed": [
+          "issues": [
             {
-              "prop": "children",
-              "side": "code",
-              "category": "code-only",
-              "reason": "コード生成が全部品の init に付ける共通の引数（子ビューの差し込み用）。この部品のテンプレートは子を別の引数（slot など）で渡すか、子を持たない"
+              "kind": "component_renamed",
+              "from": "Text",
+              "to": "Line Clamp=None, Line Height=Body"
             },
             {
-              "prop": "textContent",
-              "side": "code",
-              "category": "code-only",
-              "reason": "コード生成が全部品の init に付ける共通の引数（文字列の差し込み用）。Figma の component property には対応しない"
-            }
-          ],
-          "notes": [
+              "kind": "stale_allow",
+              "side": "key",
+              "prop": "Text",
+              "renamedTo": "Line Clamp=None, Line Height=Body",
+              "file": "ds-sync.allow.json"
+            },
             {
-              "kind": "code_prop_function_skipped",
-              "props": [
-                "action"
-              ]
+              "kind": "template_error",
+              "message": "TypeError: text.replace is not a function",
+              "when": {},
+              "states": 1,
+              "of": 1,
+              "sample": ""
+            },
+            {
+              "kind": "missing_prop",
+              "prop": "Text"
             }
           ],
+          "allowed": [],
           "run": {
             "mode": "all",
-            "states": 2,
-            "total": 2,
-            "failed": 0
+            "states": 1,
+            "total": 1,
+            "failed": 1
           },
-          "fingerprint": null
+          "fingerprint": "7459800f2396aefa"
         },
         "7:892": {
-          "name": "Text Subheading",
-          "status": "in_sync",
+          "name": "Line Clamp=None",
+          "status": "drift",
           "template": "code-connect/components/PulseTextSubheading.figma.ts",
           "component": "PulseTextSubheading",
-          "issues": [],
-          "allowed": [
+          "issues": [
             {
-              "prop": "children",
-              "side": "code",
-              "category": "code-only",
-              "reason": "コード生成が全部品の init に付ける共通の引数（子ビューの差し込み用）。この部品のテンプレートは子を別の引数（slot など）で渡すか、子を持たない"
+              "kind": "component_renamed",
+              "from": "Text Subheading",
+              "to": "Line Clamp=None"
             },
             {
-              "prop": "textContent",
-              "side": "code",
-              "category": "code-only",
-              "reason": "コード生成が全部品の init に付ける共通の引数（文字列の差し込み用）。Figma の component property には対応しない"
-            }
-          ],
-          "notes": [
+              "kind": "stale_allow",
+              "side": "key",
+              "prop": "Text Subheading",
+              "renamedTo": "Line Clamp=None",
+              "file": "ds-sync.allow.json"
+            },
             {
-              "kind": "code_prop_function_skipped",
-              "props": [
-                "action"
-              ]
+              "kind": "template_error",
+              "message": "TypeError: text.replace is not a function",
+              "when": {},
+              "states": 1,
+              "of": 1,
+              "sample": ""
+            },
+            {
+              "kind": "missing_prop",
+              "prop": "Text"
             }
           ],
+          "allowed": [],
           "run": {
             "mode": "all",
-            "states": 2,
-            "total": 2,
-            "failed": 0
+            "states": 1,
+            "total": 1,
+            "failed": 1
           },
-          "fingerprint": null
+          "fingerprint": "549ea866b0c41fe8"
         },
         "7:894": {
-          "name": "Text Heading",
-          "status": "in_sync",
+          "name": "Line Clamp=None",
+          "status": "drift",
           "template": "code-connect/components/PulseTextHeading.figma.ts",
           "component": "PulseTextHeading",
-          "issues": [],
-          "allowed": [
+          "issues": [
             {
-              "prop": "children",
-              "side": "code",
-              "category": "code-only",
-              "reason": "コード生成が全部品の init に付ける共通の引数（子ビューの差し込み用）。この部品のテンプレートは子を別の引数（slot など）で渡すか、子を持たない"
+              "kind": "component_renamed",
+              "from": "Text Heading",
+              "to": "Line Clamp=None"
             },
             {
-              "prop": "textContent",
-              "side": "code",
-              "category": "code-only",
-              "reason": "コード生成が全部品の init に付ける共通の引数（文字列の差し込み用）。Figma の component property には対応しない"
-            }
-          ],
-          "notes": [
+              "kind": "stale_allow",
+              "side": "key",
+              "prop": "Text Heading",
+              "renamedTo": "Line Clamp=None",
+              "file": "ds-sync.allow.json"
+            },
             {
-              "kind": "code_prop_function_skipped",
-              "props": [
-                "action"
-              ]
+              "kind": "template_error",
+              "message": "TypeError: text.replace is not a function",
+              "when": {},
+              "states": 1,
+              "of": 1,
+              "sample": ""
+            },
+            {
+              "kind": "missing_prop",
+              "prop": "Text"
             }
           ],
+          "allowed": [],
           "run": {
             "mode": "all",
-            "states": 2,
-            "total": 2,
-            "failed": 0
+            "states": 1,
+            "total": 1,
+            "failed": 1
           },
-          "fingerprint": null
+          "fingerprint": "90497a976d6af7b1"
         },
         "7:896": {
-          "name": "Text Subtitle",
-          "status": "in_sync",
+          "name": "Line Clamp=None",
+          "status": "drift",
           "template": "code-connect/components/PulseTextSubtitle.figma.ts",
           "component": "PulseTextSubtitle",
-          "issues": [],
-          "allowed": [
+          "issues": [
             {
-              "prop": "children",
-              "side": "code",
-              "category": "code-only",
-              "reason": "コード生成が全部品の init に付ける共通の引数（子ビューの差し込み用）。この部品のテンプレートは子を別の引数（slot など）で渡すか、子を持たない"
+              "kind": "component_renamed",
+              "from": "Text Subtitle",
+              "to": "Line Clamp=None"
             },
             {
-              "prop": "textContent",
-              "side": "code",
-              "category": "code-only",
-              "reason": "コード生成が全部品の init に付ける共通の引数（文字列の差し込み用）。Figma の component property には対応しない"
-            }
-          ],
-          "notes": [
+              "kind": "stale_allow",
+              "side": "key",
+              "prop": "Text Subtitle",
+              "renamedTo": "Line Clamp=None",
+              "file": "ds-sync.allow.json"
+            },
             {
-              "kind": "code_prop_function_skipped",
-              "props": [
-                "action"
-              ]
+              "kind": "template_error",
+              "message": "TypeError: text.replace is not a function",
+              "when": {},
+              "states": 1,
+              "of": 1,
+              "sample": ""
+            },
+            {
+              "kind": "missing_prop",
+              "prop": "Text"
             }
           ],
+          "allowed": [],
           "run": {
             "mode": "all",
-            "states": 2,
-            "total": 2,
-            "failed": 0
+            "states": 1,
+            "total": 1,
+            "failed": 1
           },
-          "fingerprint": null
+          "fingerprint": "a15d4d1290b3cbf7"
         },
         "7:898": {
-          "name": "Text Title Page",
-          "status": "in_sync",
+          "name": "Line Clamp=None",
+          "status": "drift",
           "template": "code-connect/components/PulseTextTitlePage.figma.ts",
           "component": "PulseTextTitlePage",
-          "issues": [],
-          "allowed": [
+          "issues": [
             {
-              "prop": "children",
-              "side": "code",
-              "category": "code-only",
-              "reason": "コード生成が全部品の init に付ける共通の引数（子ビューの差し込み用）。この部品のテンプレートは子を別の引数（slot など）で渡すか、子を持たない"
+              "kind": "component_renamed",
+              "from": "Text Title Page",
+              "to": "Line Clamp=None"
             },
             {
-              "prop": "textContent",
-              "side": "code",
-              "category": "code-only",
-              "reason": "コード生成が全部品の init に付ける共通の引数（文字列の差し込み用）。Figma の component property には対応しない"
-            }
-          ],
-          "notes": [
+              "kind": "stale_allow",
+              "side": "key",
+              "prop": "Text Title Page",
+              "renamedTo": "Line Clamp=None",
+              "file": "ds-sync.allow.json"
+            },
             {
-              "kind": "code_prop_function_skipped",
-              "props": [
-                "action"
-              ]
+              "kind": "template_error",
+              "message": "TypeError: text.replace is not a function",
+              "when": {},
+              "states": 1,
+              "of": 1,
+              "sample": ""
+            },
+            {
+              "kind": "missing_prop",
+              "prop": "Text"
             }
           ],
+          "allowed": [],
           "run": {
             "mode": "all",
-            "states": 2,
-            "total": 2,
-            "failed": 0
+            "states": 1,
+            "total": 1,
+            "failed": 1
           },
-          "fingerprint": null
+          "fingerprint": "d3fd8addee97c036"
         },
         "7:900": {
-          "name": "Text Title Hero",
-          "status": "in_sync",
+          "name": "Line Clamp=None",
+          "status": "drift",
           "template": "code-connect/components/PulseTextTitleHero.figma.ts",
           "component": "PulseTextTitleHero",
-          "issues": [],
-          "allowed": [
+          "issues": [
             {
-              "prop": "children",
-              "side": "code",
-              "category": "code-only",
-              "reason": "コード生成が全部品の init に付ける共通の引数（子ビューの差し込み用）。この部品のテンプレートは子を別の引数（slot など）で渡すか、子を持たない"
+              "kind": "component_renamed",
+              "from": "Text Title Hero",
+              "to": "Line Clamp=None"
             },
             {
-              "prop": "textContent",
-              "side": "code",
-              "category": "code-only",
-              "reason": "コード生成が全部品の init に付ける共通の引数（文字列の差し込み用）。Figma の component property には対応しない"
-            }
-          ],
-          "notes": [
+              "kind": "stale_allow",
+              "side": "key",
+              "prop": "Text Title Hero",
+              "renamedTo": "Line Clamp=None",
+              "file": "ds-sync.allow.json"
+            },
             {
-              "kind": "code_prop_function_skipped",
-              "props": [
-                "action"
-              ]
+              "kind": "template_error",
+              "message": "TypeError: text.replace is not a function",
+              "when": {},
+              "states": 1,
+              "of": 1,
+              "sample": ""
+            },
+            {
+              "kind": "missing_prop",
+              "prop": "Text"
             }
           ],
+          "allowed": [],
           "run": {
             "mode": "all",
-            "states": 2,
-            "total": 2,
-            "failed": 0
+            "states": 1,
+            "total": 1,
+            "failed": 1
           },
-          "fingerprint": null
+          "fingerprint": "cb4c06e908431c97"
         },
         "7:902": {
           "name": "Text List Item",
@@ -5880,7 +6100,11 @@
             "mode": "all",
             "states": 64,
             "total": 64,
-            "failed": 0
+            "failed": 0,
+            "warnings": [
+              "Title: slot（Slot）の既定の中身にしか無いレイヤーを、見つかるものとして実行した",
+              "Body text: slot（Slot）の既定の中身にしか無いレイヤーを、見つかるものとして実行した"
+            ]
           },
           "fingerprint": null
         },
@@ -5910,10 +6134,7 @@
             "mode": "all",
             "states": 1,
             "total": 1,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -5943,10 +6164,7 @@
             "mode": "all",
             "states": 1,
             "total": 1,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -5976,10 +6194,7 @@
             "mode": "all",
             "states": 1,
             "total": 1,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -6009,10 +6224,7 @@
             "mode": "all",
             "states": 1,
             "total": 1,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -6035,10 +6247,7 @@
             "mode": "all",
             "states": 1,
             "total": 1,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -6104,10 +6313,7 @@
             "mode": "all",
             "states": 1,
             "total": 1,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -6141,10 +6347,7 @@
             "mode": "all",
             "states": 12,
             "total": 12,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -6178,10 +6381,7 @@
             "mode": "all",
             "states": 12,
             "total": 12,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -6215,10 +6415,7 @@
             "mode": "all",
             "states": 12,
             "total": 12,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -6252,10 +6449,7 @@
             "mode": "all",
             "states": 12,
             "total": 12,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -6289,10 +6483,7 @@
             "mode": "all",
             "states": 12,
             "total": 12,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -6326,10 +6517,7 @@
             "mode": "all",
             "states": 6,
             "total": 6,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -6363,10 +6551,7 @@
             "mode": "all",
             "states": 6,
             "total": 6,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -6400,10 +6585,7 @@
             "mode": "all",
             "states": 12,
             "total": 12,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -6437,10 +6619,7 @@
             "mode": "all",
             "states": 24,
             "total": 24,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -6474,10 +6653,7 @@
             "mode": "all",
             "states": 6,
             "total": 6,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -6507,10 +6683,7 @@
             "mode": "all",
             "states": 4,
             "total": 4,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -6540,10 +6713,7 @@
             "mode": "all",
             "states": 4,
             "total": 4,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -6645,10 +6815,7 @@
             "mode": "all",
             "states": 2,
             "total": 2,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -6678,10 +6845,7 @@
             "mode": "all",
             "states": 2,
             "total": 2,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -6711,10 +6875,7 @@
             "mode": "all",
             "states": 2,
             "total": 2,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -6744,10 +6905,7 @@
             "mode": "all",
             "states": 2,
             "total": 2,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -6777,10 +6935,7 @@
             "mode": "all",
             "states": 2,
             "total": 2,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -6846,10 +7001,7 @@
             "mode": "all",
             "states": 8,
             "total": 8,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -6879,10 +7031,7 @@
             "mode": "all",
             "states": 2,
             "total": 2,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -6912,10 +7061,7 @@
             "mode": "all",
             "states": 4,
             "total": 4,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -6945,10 +7091,7 @@
             "mode": "all",
             "states": 3,
             "total": 3,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -7002,10 +7145,7 @@
             "mode": "all",
             "states": 64,
             "total": 64,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -7059,10 +7199,7 @@
             "mode": "all",
             "states": 64,
             "total": 64,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -7160,10 +7297,7 @@
             "mode": "all",
             "states": 8,
             "total": 8,
-            "failed": 0,
-            "warnings": [
-              "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
-            ]
+            "failed": 0
           },
           "fingerprint": null
         },
@@ -7607,7 +7741,7 @@
           "issues": []
         },
         "7:116": {
-          "name": "Menu Heading",
+          "name": "Line Clamp=None",
           "status": "unmapped",
           "issues": []
         },
@@ -7745,7 +7879,7 @@
           "issues": []
         },
         "7:880": {
-          "name": "Text Small",
+          "name": "Line Clamp=None, Line Height=Body",
           "status": "unmapped",
           "issues": []
         },
@@ -7755,7 +7889,7 @@
           "issues": []
         },
         "7:884": {
-          "name": "Text Strong",
+          "name": "Line Clamp=None",
           "status": "unmapped",
           "issues": []
         },
@@ -7770,32 +7904,32 @@
           "issues": []
         },
         "7:890": {
-          "name": "Text",
+          "name": "Line Clamp=None, Line Height=Body",
           "status": "unmapped",
           "issues": []
         },
         "7:892": {
-          "name": "Text Subheading",
+          "name": "Line Clamp=None",
           "status": "unmapped",
           "issues": []
         },
         "7:894": {
-          "name": "Text Heading",
+          "name": "Line Clamp=None",
           "status": "unmapped",
           "issues": []
         },
         "7:896": {
-          "name": "Text Subtitle",
+          "name": "Line Clamp=None",
           "status": "unmapped",
           "issues": []
         },
         "7:898": {
-          "name": "Text Title Page",
+          "name": "Line Clamp=None",
           "status": "unmapped",
           "issues": []
         },
         "7:900": {
-          "name": "Text Title Hero",
+          "name": "Line Clamp=None",
           "status": "unmapped",
           "issues": []
         },
@@ -8011,5 +8145,5 @@
       }
     }
   },
-  "checkedAt": "2026-12-16T07:50:22.546Z"
+  "checkedAt": "2026-12-16T09:49:53.576Z"
 }
