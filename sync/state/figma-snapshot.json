@@ -1,7 +1,7 @@
 {
   "fileKey": "KvZojcUkOfHSSBIixVHjbg",
   "source": "rest",
-  "fetchedAt": "2026-12-15T05:59:43.255Z",
+  "fetchedAt": "2026-12-16T07:45:29.826Z",
   "components": {
     "3:129": {
       "name": "Button",
@@ -731,6 +731,12 @@
         "Has Description": {
           "type": "BOOLEAN"
         },
+        "Has Error": {
+          "type": "BOOLEAN"
+        },
+        "Error": {
+          "type": "TEXT"
+        },
         "Description": {
           "type": "TEXT"
         },
@@ -753,7 +759,7 @@
           ]
         }
       },
-      "hash": "7eedcbe9b9ea5845",
+      "hash": "8afda8a30cdd6678",
       "published": true
     },
     "6:219": {
@@ -901,6 +907,12 @@
         "Has Description": {
           "type": "BOOLEAN"
         },
+        "Has Error": {
+          "type": "BOOLEAN"
+        },
+        "Error": {
+          "type": "TEXT"
+        },
         "Description": {
           "type": "TEXT"
         },
@@ -922,7 +934,7 @@
           ]
         }
       },
-      "hash": "3260110ef545463a",
+      "hash": "6ddbb3c99ee28795",
       "published": true
     },
     "6:397": {
@@ -1001,6 +1013,15 @@
       "name": "Slider Field",
       "key": "5f2300db7f808a8c8cdf4ba69ec339c17a1c8421",
       "props": {
+        "Has Thumb Labels": {
+          "type": "BOOLEAN"
+        },
+        "Thumb Start Label": {
+          "type": "TEXT"
+        },
+        "Thumb End Label": {
+          "type": "TEXT"
+        },
         "Label": {
           "type": "TEXT"
         },
@@ -1021,13 +1042,19 @@
           ]
         }
       },
-      "hash": "760a77514ba2ffd8",
+      "hash": "3117e9ec4c40158f",
       "published": true
     },
     "6:508": {
       "name": "Switch Field",
       "key": "db093a071cffb127a06780abf37da270629eef54",
       "props": {
+        "Has Error": {
+          "type": "BOOLEAN"
+        },
+        "Error": {
+          "type": "TEXT"
+        },
         "Description": {
           "type": "TEXT"
         },
@@ -1055,7 +1082,7 @@
           ]
         }
       },
-      "hash": "bfbaa8ea62319992",
+      "hash": "647ce441f1b5aec7",
       "published": true
     },
     "6:533": {
@@ -1066,6 +1093,9 @@
           "type": "BOOLEAN"
         },
         "Has Error": {
+          "type": "BOOLEAN"
+        },
+        "Resizable": {
           "type": "BOOLEAN"
         },
         "Label": {
@@ -1099,7 +1129,7 @@
           ]
         }
       },
-      "hash": "b01eebd5d89012e5",
+      "hash": "6590de76d20f3391",
       "published": true
     },
     "7:53": {
@@ -1877,9 +1907,17 @@
             "Desktop",
             "Mobile"
           ]
+        },
+        "Variant": {
+          "type": "VARIANT",
+          "options": [
+            "Neutral",
+            "Stroke",
+            "Subtle"
+          ]
         }
       },
-      "hash": "b163f46a02799b3c",
+      "hash": "9b3377cb01e23825",
       "published": true
     },
     "7:1282": {
@@ -1895,9 +1933,17 @@
             "Desktop",
             "Mobile"
           ]
+        },
+        "Variant": {
+          "type": "VARIANT",
+          "options": [
+            "Neutral",
+            "Stroke",
+            "Subtle"
+          ]
         }
       },
-      "hash": "43833a5412c757e1",
+      "hash": "bf37cac30aabfe00",
       "published": true
     },
     "7:1381": {
@@ -1913,9 +1959,17 @@
             "Desktop",
             "Mobile"
           ]
+        },
+        "Variant": {
+          "type": "VARIANT",
+          "options": [
+            "Neutral",
+            "Stroke",
+            "Subtle"
+          ]
         }
       },
-      "hash": "223ce90238ce60b4",
+      "hash": "36dd763c64b79a78",
       "published": true
     },
     "7:1474": {
@@ -1931,9 +1985,17 @@
             "Desktop",
             "Mobile"
           ]
+        },
+        "Variant": {
+          "type": "VARIANT",
+          "options": [
+            "Neutral",
+            "Stroke",
+            "Subtle"
+          ]
         }
       },
-      "hash": "06da6e18e63bd913",
+      "hash": "7d2cfbaf7aec1a86",
       "published": true
     },
     "7:1763": {
@@ -1949,9 +2011,17 @@
             "Desktop",
             "Mobile"
           ]
+        },
+        "Variant": {
+          "type": "VARIANT",
+          "options": [
+            "Neutral",
+            "Stroke",
+            "Subtle"
+          ]
         }
       },
-      "hash": "597dd52903074bbe",
+      "hash": "170ee01bf89621f7",
       "published": true
     },
     "7:1889": {
@@ -1964,9 +2034,17 @@
             "Desktop",
             "Mobile"
           ]
+        },
+        "Variant": {
+          "type": "VARIANT",
+          "options": [
+            "Neutral",
+            "Stroke",
+            "Subtle"
+          ]
         }
       },
-      "hash": "24cac9fd95e6bb1d",
+      "hash": "2079bbeea651fafa",
       "published": true
     },
     "7:2048": {
@@ -1979,9 +2057,17 @@
             "Desktop",
             "Mobile"
           ]
+        },
+        "Variant": {
+          "type": "VARIANT",
+          "options": [
+            "Neutral",
+            "Stroke",
+            "Subtle"
+          ]
         }
       },
-      "hash": "3e402fba41133392",
+      "hash": "71eec4592a1f88c9",
       "published": true
     },
     "7:2145": {
@@ -1997,9 +2083,17 @@
             "Desktop",
             "Mobile"
           ]
+        },
+        "Variant": {
+          "type": "VARIANT",
+          "options": [
+            "Neutral",
+            "Stroke",
+            "Subtle"
+          ]
         }
       },
-      "hash": "00136a73213402c6",
+      "hash": "1414c9ef47c55e0c",
       "published": true
     },
     "7:2306": {
@@ -2018,9 +2112,17 @@
             "Desktop",
             "Mobile"
           ]
+        },
+        "Variant": {
+          "type": "VARIANT",
+          "options": [
+            "Neutral",
+            "Stroke",
+            "Subtle"
+          ]
         }
       },
-      "hash": "c7bd8dbbbb0eef7b",
+      "hash": "995c8f521462d241",
       "published": true
     },
     "7:2624": {
@@ -2033,9 +2135,17 @@
             "Desktop",
             "Mobile"
           ]
+        },
+        "Variant": {
+          "type": "VARIANT",
+          "options": [
+            "Neutral",
+            "Stroke",
+            "Subtle"
+          ]
         }
       },
-      "hash": "4f16272134def4c0",
+      "hash": "feae95e4913e40b4",
       "published": true
     },
     "7:2663": {
@@ -2274,15 +2384,53 @@
     "12:22": {
       "name": "Radio Group",
       "key": "2b51f521452c325716531ba0ba9bffead1d0c385",
-      "props": {},
-      "hash": "11715332221af042",
+      "props": {
+        "Has Label": {
+          "type": "BOOLEAN"
+        },
+        "Label": {
+          "type": "TEXT"
+        },
+        "Has Description": {
+          "type": "BOOLEAN"
+        },
+        "Description": {
+          "type": "TEXT"
+        },
+        "Has Error": {
+          "type": "BOOLEAN"
+        },
+        "Error": {
+          "type": "TEXT"
+        }
+      },
+      "hash": "d14f9907358b31d9",
       "published": true
     },
     "12:47": {
       "name": "Checkbox Group",
       "key": "71c4245b244fedf17a8c72dfedcaac161144b459",
-      "props": {},
-      "hash": "a17d1105a9499557",
+      "props": {
+        "Has Label": {
+          "type": "BOOLEAN"
+        },
+        "Label": {
+          "type": "TEXT"
+        },
+        "Has Description": {
+          "type": "BOOLEAN"
+        },
+        "Description": {
+          "type": "TEXT"
+        },
+        "Has Error": {
+          "type": "BOOLEAN"
+        },
+        "Error": {
+          "type": "TEXT"
+        }
+      },
+      "hash": "210e57a155f4d850",
       "published": true
     },
     "12:128": {

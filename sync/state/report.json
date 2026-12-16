@@ -1,13 +1,13 @@
 {
   "snapshotSource": "rest",
-  "snapshotFetchedAt": "2026-12-15T05:59:43.255Z",
+  "snapshotFetchedAt": "2026-12-16T07:45:29.826Z",
   "platforms": {
     "react": {
       "platform": "react",
       "label": "React",
       "counts": {
-        "in_sync": 97,
-        "drift": 0,
+        "in_sync": 80,
+        "drift": 17,
         "unmapped": 32,
         "orphan": 0
       },
@@ -576,10 +576,19 @@
         },
         "6:166": {
           "name": "Checkbox Field",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/primitives/checkbox/CheckboxField.figma.ts",
           "component": "CheckboxField",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Has Error"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Error"
+            }
+          ],
           "allowed": [
             {
               "prop": "placeholder",
@@ -596,11 +605,11 @@
           ],
           "run": {
             "mode": "all",
-            "states": 48,
-            "total": 48,
+            "states": 192,
+            "total": 192,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "8951963e1dce5f2b"
         },
         "6:219": {
           "name": "Date Picker Field",
@@ -629,10 +638,19 @@
         },
         "6:364": {
           "name": "Radio Field",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/primitives/radio/RadioField.figma.ts",
           "component": "RadioField",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Has Error"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Error"
+            }
+          ],
           "allowed": [
             {
               "prop": "placeholder",
@@ -649,11 +667,11 @@
           ],
           "run": {
             "mode": "all",
-            "states": 32,
-            "total": 32,
+            "states": 128,
+            "total": 128,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "fa9ba304fdf6e262"
         },
         "6:397": {
           "name": "Select Field",
@@ -709,10 +727,23 @@
         },
         "6:483": {
           "name": "Slider Field",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/primitives/SliderField.figma.ts",
           "component": "SliderField",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Has Thumb Labels"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Thumb Start Label"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Thumb End Label"
+            }
+          ],
           "allowed": [
             {
               "prop": "name",
@@ -729,18 +760,27 @@
           ],
           "run": {
             "mode": "all",
-            "states": 32,
-            "total": 32,
+            "states": 256,
+            "total": 256,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "006acdd11463c211"
         },
         "6:508": {
           "name": "Switch Field",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/primitives/SwitchField.figma.ts",
           "component": "SwitchField",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Has Error"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Error"
+            }
+          ],
           "allowed": [
             {
               "prop": "placeholder",
@@ -757,18 +797,23 @@
           ],
           "run": {
             "mode": "all",
-            "states": 64,
-            "total": 64,
+            "states": 256,
+            "total": 256,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "76d7bd9eb7e84b87"
         },
         "6:533": {
           "name": "Textarea Field",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/primitives/TextareaField.figma.ts",
           "component": "TextareaField",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Resizable"
+            }
+          ],
           "allowed": [
             {
               "prop": "isResizable",
@@ -779,11 +824,11 @@
           ],
           "run": {
             "mode": "pairwise",
-            "states": 188,
-            "total": 768,
+            "states": 232,
+            "total": 1536,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "820cc8447383ae61"
         },
         "7:53": {
           "name": "Menu",
@@ -1758,10 +1803,15 @@
         },
         "7:1174": {
           "name": "Card Grid Icon",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/compositions/card-grid/CardGridIcon.figma.ts",
           "component": "Section",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Variant"
+            }
+          ],
           "allowed": [
             {
               "prop": "elementType",
@@ -1798,18 +1848,23 @@
           ],
           "run": {
             "mode": "all",
-            "states": 4,
-            "total": 4,
+            "states": 12,
+            "total": 12,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "a0c0aacff27e3674"
         },
         "7:1282": {
           "name": "Card Grid Image",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/compositions/card-grid/CardGridImage.figma.ts",
           "component": "Section",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Variant"
+            }
+          ],
           "allowed": [
             {
               "prop": "elementType",
@@ -1846,18 +1901,23 @@
           ],
           "run": {
             "mode": "all",
-            "states": 4,
-            "total": 4,
+            "states": 12,
+            "total": 12,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "99e24a6a3f981f40"
         },
         "7:1381": {
           "name": "Card Grid Content List",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/compositions/card-grid/CardGridContentList.figma.ts",
           "component": "Section",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Variant"
+            }
+          ],
           "allowed": [
             {
               "prop": "elementType",
@@ -1894,18 +1954,23 @@
           ],
           "run": {
             "mode": "all",
-            "states": 4,
-            "total": 4,
+            "states": 12,
+            "total": 12,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "dd9cb00a7fc8c8e1"
         },
         "7:1474": {
           "name": "Card Grid Pricing",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/compositions/card-grid/CardGridPricing.figma.ts",
           "component": "Section",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Variant"
+            }
+          ],
           "allowed": [
             {
               "prop": "elementType",
@@ -1942,18 +2007,23 @@
           ],
           "run": {
             "mode": "all",
-            "states": 4,
-            "total": 4,
+            "states": 12,
+            "total": 12,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "3202cb96f63a4755"
         },
         "7:1763": {
           "name": "Card Grid Testimonials",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/compositions/card-grid/CardGridTestimonials.figma.ts",
           "component": "Section",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Variant"
+            }
+          ],
           "allowed": [
             {
               "prop": "elementType",
@@ -1990,18 +2060,23 @@
           ],
           "run": {
             "mode": "all",
-            "states": 4,
-            "total": 4,
+            "states": 12,
+            "total": 12,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "141188cb35d8f302"
         },
         "7:1889": {
           "name": "Card Grid Reviews",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/compositions/card-grid/CardGridReviews.figma.ts",
           "component": "Section",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Variant"
+            }
+          ],
           "allowed": [
             {
               "prop": "elementType",
@@ -2038,18 +2113,23 @@
           ],
           "run": {
             "mode": "all",
-            "states": 2,
-            "total": 2,
+            "states": 6,
+            "total": 6,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "edb0b968ab546372"
         },
         "7:2048": {
           "name": "Page Accordion",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/compositions/page/PageAccordion.figma.ts",
           "component": "Section",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Variant"
+            }
+          ],
           "allowed": [
             {
               "prop": "elementType",
@@ -2086,18 +2166,23 @@
           ],
           "run": {
             "mode": "all",
-            "states": 2,
-            "total": 2,
+            "states": 6,
+            "total": 6,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "a538b210c92f5bd4"
         },
         "7:2145": {
           "name": "Page Product",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/compositions/page/PageProduct.figma.ts",
           "component": "Section",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Variant"
+            }
+          ],
           "allowed": [
             {
               "prop": "elementType",
@@ -2134,18 +2219,23 @@
           ],
           "run": {
             "mode": "all",
-            "states": 4,
-            "total": 4,
+            "states": 12,
+            "total": 12,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "afbaaa332b59acab"
         },
         "7:2306": {
           "name": "Page Product Results",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/compositions/page/PageProductResults.figma.ts",
           "component": "Section",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Variant"
+            }
+          ],
           "allowed": [
             {
               "prop": "elementType",
@@ -2182,18 +2272,23 @@
           ],
           "run": {
             "mode": "all",
-            "states": 8,
-            "total": 8,
+            "states": 24,
+            "total": 24,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "8b408930677b3115"
         },
         "7:2624": {
           "name": "Page Newsletter",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/compositions/page/PageNewsletter.figma.ts",
           "component": "Section",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Variant"
+            }
+          ],
           "allowed": [
             {
               "prop": "elementType",
@@ -2230,11 +2325,11 @@
           ],
           "run": {
             "mode": "all",
-            "states": 2,
-            "total": 2,
+            "states": 6,
+            "total": 6,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "15ea7add13a55db4"
         },
         "7:2663": {
           "name": "Panel Image Content",
@@ -2684,10 +2779,47 @@
         },
         "12:22": {
           "name": "Radio Group",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/primitives/radio/RadioGroup.figma.ts",
           "component": "RadioGroup",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Has Label"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Label"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Has Description"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Description"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Has Error"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Error"
+            },
+            {
+              "kind": "allow_pending_resolved",
+              "prop": "label",
+              "figmaProp": "Has Label",
+              "component": "RadioGroup"
+            },
+            {
+              "kind": "allow_pending_resolved",
+              "prop": "description",
+              "figmaProp": "Has Description",
+              "component": "RadioGroup"
+            }
+          ],
           "allowed": [
             {
               "prop": "label",
@@ -2716,21 +2848,58 @@
           ],
           "run": {
             "mode": "all",
-            "states": 1,
-            "total": 1,
+            "states": 64,
+            "total": 64,
             "failed": 0,
             "warnings": [
               "findLayers: 子レイヤーの中身は分からないので、見つからないものとして実行した"
             ]
           },
-          "fingerprint": null
+          "fingerprint": "fe463103765e1936"
         },
         "12:47": {
           "name": "Checkbox Group",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/primitives/checkbox/CheckboxGroup.figma.ts",
           "component": "CheckboxGroup",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Has Label"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Label"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Has Description"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Description"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Has Error"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Error"
+            },
+            {
+              "kind": "allow_pending_resolved",
+              "prop": "label",
+              "figmaProp": "Has Label",
+              "component": "CheckboxGroup"
+            },
+            {
+              "kind": "allow_pending_resolved",
+              "prop": "description",
+              "figmaProp": "Has Description",
+              "component": "CheckboxGroup"
+            }
+          ],
           "allowed": [
             {
               "prop": "label",
@@ -2759,11 +2928,11 @@
           ],
           "run": {
             "mode": "all",
-            "states": 1,
-            "total": 1,
+            "states": 64,
+            "total": 64,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "ec475fc5f002c740"
         },
         "12:128": {
           "name": "Menu Shortcut",
@@ -2839,8 +3008,8 @@
       "platform": "swift",
       "label": "SwiftUI",
       "counts": {
-        "in_sync": 129,
-        "drift": 0,
+        "in_sync": 112,
+        "drift": 17,
         "unmapped": 0,
         "orphan": 0
       },
@@ -4220,10 +4389,19 @@
         },
         "6:166": {
           "name": "Checkbox Field",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulseCheckboxField.figma.ts",
           "component": "PulseCheckboxField",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Has Error"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Error"
+            }
+          ],
           "allowed": [
             {
               "prop": "children",
@@ -4248,11 +4426,11 @@
           ],
           "run": {
             "mode": "all",
-            "states": 48,
-            "total": 48,
+            "states": 192,
+            "total": 192,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "8951963e1dce5f2b"
         },
         "6:219": {
           "name": "Date Picker Field",
@@ -4364,10 +4542,19 @@
         },
         "6:364": {
           "name": "Radio Field",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulseRadioField.figma.ts",
           "component": "PulseRadioField",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Has Error"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Error"
+            }
+          ],
           "allowed": [
             {
               "prop": "children",
@@ -4392,11 +4579,11 @@
           ],
           "run": {
             "mode": "all",
-            "states": 32,
-            "total": 32,
+            "states": 128,
+            "total": 128,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "fa9ba304fdf6e262"
         },
         "6:397": {
           "name": "Select Field",
@@ -4472,10 +4659,23 @@
         },
         "6:483": {
           "name": "Slider Field",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulseSliderField.figma.ts",
           "component": "PulseSliderField",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Has Thumb Labels"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Thumb Start Label"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Thumb End Label"
+            }
+          ],
           "allowed": [
             {
               "prop": "children",
@@ -4500,18 +4700,27 @@
           ],
           "run": {
             "mode": "all",
-            "states": 32,
-            "total": 32,
+            "states": 256,
+            "total": 256,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "006acdd11463c211"
         },
         "6:508": {
           "name": "Switch Field",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulseSwitchField.figma.ts",
           "component": "PulseSwitchField",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Has Error"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Error"
+            }
+          ],
           "allowed": [
             {
               "prop": "children",
@@ -4536,18 +4745,23 @@
           ],
           "run": {
             "mode": "all",
-            "states": 64,
-            "total": 64,
+            "states": 256,
+            "total": 256,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "76d7bd9eb7e84b87"
         },
         "6:533": {
           "name": "Textarea Field",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulseTextareaField.figma.ts",
           "component": "PulseTextareaField",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Resizable"
+            }
+          ],
           "allowed": [
             {
               "prop": "children",
@@ -4572,11 +4786,11 @@
           ],
           "run": {
             "mode": "pairwise",
-            "states": 188,
-            "total": 768,
+            "states": 232,
+            "total": 1536,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "820cc8447383ae61"
         },
         "7:53": {
           "name": "Menu",
@@ -6206,10 +6420,15 @@
         },
         "7:1174": {
           "name": "Card Grid Icon",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulseCardGridIcon.figma.ts",
           "component": "PulseCardGridIcon",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Variant"
+            }
+          ],
           "allowed": [
             {
               "prop": "textContent",
@@ -6228,21 +6447,26 @@
           ],
           "run": {
             "mode": "all",
-            "states": 4,
-            "total": 4,
+            "states": 12,
+            "total": 12,
             "failed": 0,
             "warnings": [
               "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
             ]
           },
-          "fingerprint": null
+          "fingerprint": "a0c0aacff27e3674"
         },
         "7:1282": {
           "name": "Card Grid Image",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulseCardGridImage.figma.ts",
           "component": "PulseCardGridImage",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Variant"
+            }
+          ],
           "allowed": [
             {
               "prop": "textContent",
@@ -6261,21 +6485,26 @@
           ],
           "run": {
             "mode": "all",
-            "states": 4,
-            "total": 4,
+            "states": 12,
+            "total": 12,
             "failed": 0,
             "warnings": [
               "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
             ]
           },
-          "fingerprint": null
+          "fingerprint": "99e24a6a3f981f40"
         },
         "7:1381": {
           "name": "Card Grid Content List",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulseCardGridContentList.figma.ts",
           "component": "PulseCardGridContentList",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Variant"
+            }
+          ],
           "allowed": [
             {
               "prop": "textContent",
@@ -6294,21 +6523,26 @@
           ],
           "run": {
             "mode": "all",
-            "states": 4,
-            "total": 4,
+            "states": 12,
+            "total": 12,
             "failed": 0,
             "warnings": [
               "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
             ]
           },
-          "fingerprint": null
+          "fingerprint": "dd9cb00a7fc8c8e1"
         },
         "7:1474": {
           "name": "Card Grid Pricing",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulseCardGridPricing.figma.ts",
           "component": "PulseCardGridPricing",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Variant"
+            }
+          ],
           "allowed": [
             {
               "prop": "textContent",
@@ -6327,21 +6561,26 @@
           ],
           "run": {
             "mode": "all",
-            "states": 4,
-            "total": 4,
+            "states": 12,
+            "total": 12,
             "failed": 0,
             "warnings": [
               "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
             ]
           },
-          "fingerprint": null
+          "fingerprint": "3202cb96f63a4755"
         },
         "7:1763": {
           "name": "Card Grid Testimonials",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulseCardGridTestimonials.figma.ts",
           "component": "PulseCardGridTestimonials",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Variant"
+            }
+          ],
           "allowed": [
             {
               "prop": "textContent",
@@ -6360,21 +6599,26 @@
           ],
           "run": {
             "mode": "all",
-            "states": 4,
-            "total": 4,
+            "states": 12,
+            "total": 12,
             "failed": 0,
             "warnings": [
               "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
             ]
           },
-          "fingerprint": null
+          "fingerprint": "141188cb35d8f302"
         },
         "7:1889": {
           "name": "Card Grid Reviews",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulseCardGridReviews.figma.ts",
           "component": "PulseCardGridReviews",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Variant"
+            }
+          ],
           "allowed": [
             {
               "prop": "textContent",
@@ -6393,21 +6637,26 @@
           ],
           "run": {
             "mode": "all",
-            "states": 2,
-            "total": 2,
+            "states": 6,
+            "total": 6,
             "failed": 0,
             "warnings": [
               "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
             ]
           },
-          "fingerprint": null
+          "fingerprint": "edb0b968ab546372"
         },
         "7:2048": {
           "name": "Page Accordion",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulsePageAccordion.figma.ts",
           "component": "PulsePageAccordion",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Variant"
+            }
+          ],
           "allowed": [
             {
               "prop": "textContent",
@@ -6426,21 +6675,26 @@
           ],
           "run": {
             "mode": "all",
-            "states": 2,
-            "total": 2,
+            "states": 6,
+            "total": 6,
             "failed": 0,
             "warnings": [
               "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
             ]
           },
-          "fingerprint": null
+          "fingerprint": "a538b210c92f5bd4"
         },
         "7:2145": {
           "name": "Page Product",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulsePageProduct.figma.ts",
           "component": "PulsePageProduct",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Variant"
+            }
+          ],
           "allowed": [
             {
               "prop": "textContent",
@@ -6459,21 +6713,26 @@
           ],
           "run": {
             "mode": "all",
-            "states": 4,
-            "total": 4,
+            "states": 12,
+            "total": 12,
             "failed": 0,
             "warnings": [
               "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
             ]
           },
-          "fingerprint": null
+          "fingerprint": "afbaaa332b59acab"
         },
         "7:2306": {
           "name": "Page Product Results",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulsePageProductResults.figma.ts",
           "component": "PulsePageProductResults",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Variant"
+            }
+          ],
           "allowed": [
             {
               "prop": "textContent",
@@ -6492,21 +6751,26 @@
           ],
           "run": {
             "mode": "all",
-            "states": 8,
-            "total": 8,
+            "states": 24,
+            "total": 24,
             "failed": 0,
             "warnings": [
               "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
             ]
           },
-          "fingerprint": null
+          "fingerprint": "8b408930677b3115"
         },
         "7:2624": {
           "name": "Page Newsletter",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulsePageNewsletter.figma.ts",
           "component": "PulsePageNewsletter",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Variant"
+            }
+          ],
           "allowed": [
             {
               "prop": "textContent",
@@ -6525,14 +6789,14 @@
           ],
           "run": {
             "mode": "all",
-            "states": 2,
-            "total": 2,
+            "states": 6,
+            "total": 6,
             "failed": 0,
             "warnings": [
               "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
             ]
           },
-          "fingerprint": null
+          "fingerprint": "15ea7add13a55db4"
         },
         "7:2663": {
           "name": "Panel Image Content",
@@ -7007,10 +7271,35 @@
         },
         "12:22": {
           "name": "Radio Group",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulseRadioGroup.figma.ts",
           "component": "PulseRadioGroup",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Has Label"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Label"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Has Description"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Description"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Has Error"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Error"
+            }
+          ],
           "allowed": [
             {
               "prop": "textContent",
@@ -7029,21 +7318,46 @@
           ],
           "run": {
             "mode": "all",
-            "states": 1,
-            "total": 1,
+            "states": 64,
+            "total": 64,
             "failed": 0,
             "warnings": [
               "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
             ]
           },
-          "fingerprint": null
+          "fingerprint": "d2607360a89ba58b"
         },
         "12:47": {
           "name": "Checkbox Group",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulseCheckboxGroup.figma.ts",
           "component": "PulseCheckboxGroup",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Has Label"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Label"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Has Description"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Description"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Has Error"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Error"
+            }
+          ],
           "allowed": [
             {
               "prop": "textContent",
@@ -7062,14 +7376,14 @@
           ],
           "run": {
             "mode": "all",
-            "states": 1,
-            "total": 1,
+            "states": 64,
+            "total": 64,
             "failed": 0,
             "warnings": [
               "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
             ]
           },
-          "fingerprint": null
+          "fingerprint": "25741fceccd889cd"
         },
         "12:128": {
           "name": "Menu Shortcut",
@@ -7250,8 +7564,8 @@
       "platform": "react-native",
       "label": "React Native",
       "counts": {
-        "in_sync": 5,
-        "drift": 0,
+        "in_sync": 4,
+        "drift": 1,
         "unmapped": 124,
         "orphan": 0
       },
@@ -7566,10 +7880,19 @@
         },
         "6:508": {
           "name": "Switch Field",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/SwitchField.figma.ts",
           "component": "SwitchField",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Has Error"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Error"
+            }
+          ],
           "allowed": [],
           "notes": [
             {
@@ -7581,11 +7904,11 @@
           ],
           "run": {
             "mode": "all",
-            "states": 64,
-            "total": 64,
+            "states": 256,
+            "total": 256,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "76d7bd9eb7e84b87"
         },
         "6:533": {
           "name": "Textarea Field",
@@ -8007,5 +8330,5 @@
       }
     }
   },
-  "checkedAt": "2026-12-16T06:29:06.517Z"
+  "checkedAt": "2026-12-16T07:45:37.728Z"
 }
