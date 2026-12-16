@@ -1,0 +1,87 @@
+# 指定したノードの Code Connect の公開を取り消す（手動で起動する）。
+# `figma connect publish` は古い対応を消さないので、部品の作り替えなどで接続先のノードが変わったときに使う。
+# トークンはリポジトリの secret（FIGMA_ACCESS_TOKEN）を使う。
+name: Code Connect unpublish
+
+on:
+  workflow_dispatch:
+    inputs:
+      nodes:
+        description: "取り消すノード ID（例: 7:890 7-880。空白・改行・カンマ区切り）"
+        required: true
+        type: string
+      labels:
+        description: "取り消すラベル（例: React SwiftUI）"
+        required: true
+        default: "React SwiftUI"
+        type: string
+      dry_run:
+        description: "確かめるだけ（取り消さない）"
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: code-connect-unpublish
+  cancel-in-progress: false
+
+jobs:
+  unpublish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Unpublish
+        env:
+          FIGMA_ACCESS_TOKEN: ${{ secrets.FIGMA_ACCESS_TOKEN }}
+          NODES: ${{ inputs.nodes }}
+          LABELS: ${{ inputs.labels }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          if [ -z "${FIGMA_ACCESS_TOKEN:-}" ]; then
+            echo "::error::FIGMA_ACCESS_TOKEN が設定されていません"
+            exit 1
+          fi
+          FILE_KEY=$(node -p 'require("./sync/platforms.json").fileKey')
+          case "$FILE_KEY" in (*[!A-Za-z0-9]*|"") echo "::error::fileKey が読めません"; exit 1;; esac
+          nodes=$(printf '%s' "$NODES" | tr ',\n' '  ')
+          labels=$(printf '%s' "$LABELS" | tr ',\n' '  ')
+          for n in $nodes; do
+            case "$n" in (*[!0-9:-]*|"") echo "::error::ノード ID の形が違います: $n"; exit 1;; esac
+          done
+          for l in $labels; do
+            case "$l" in (React|SwiftUI|"React Native"|ReactNative) ;; (*) echo "::error::ラベルが違います: $l"; exit 1;; esac
+          done
+          {
+            echo "### Code Connect unpublish"
+            echo ""
+            [ "$DRY_RUN" = "true" ] && echo "確かめるだけ：取り消す対象を並べるだけで、CLI は呼ばない（CLI 1.4.9 の unpublish は --node を付けると --dry-run を無視して取り消すため）" && echo ""
+          } >> "$GITHUB_STEP_SUMMARY"
+          status=0
+          for n in $nodes; do
+            id=${n//:/-}
+            url="https://www.figma.com/design/${FILE_KEY}?node-id=${id}"
+            for l in $labels; do
+              if [ "$DRY_RUN" = "true" ]; then
+                echo "- 取り消す予定: ${n} / ${l}（${url}）" >> "$GITHUB_STEP_SUMMARY"
+                continue
+              fi
+              if out=$(npx figma connect unpublish --node "$url" --label "$l" --skip-update-check 2>&1); then
+                result=$(printf '%s\n' "$out" | grep -E "Successfully deleted|No Code Connect mappings" | head -1)
+                echo "- ${n} / ${l}: OK（${result:-結果の行なし}）" >> "$GITHUB_STEP_SUMMARY"
+              else
+                echo "- ${n} / ${l}: 失敗" >> "$GITHUB_STEP_SUMMARY"
+                status=1
+              fi
+              printf '%s\n' "$out"
+            done
+          done
+          exit $status
