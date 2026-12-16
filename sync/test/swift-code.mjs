@@ -194,7 +194,8 @@ if (!flag("with-swift")) {
 
   // Template changes that the code does not follow → 要対応
   pattern("テンプレート: コードに無い引数を渡す（size:）", { status: "drift", issues: ["code_prop_missing"] }, ({ replace }) =>
-    replace(TAG_TEMPLATE, "    variant: ${p4}\n", "    variant: ${p4},\n    size: .`small`\n"));
+    // テンプレートは JS のテンプレート文字列なので、バッククォートを入れると JS として壊れる（それは template_error）。
+    replace(TAG_TEMPLATE, "    variant: ${p4}\n", "    variant: ${p4},\n    size: .small\n"));
 
   // Refactors that keep the API → 一致のまま（誤検出しない。case も読めていること）
   pattern("書き方: 外部ラベルと内部名を分ける（scheme s:）", { status: "in_sync", scheme: SCHEME }, ({ replace }) => {
