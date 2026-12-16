@@ -34,13 +34,12 @@ export function CheckboxGroup({
   );
 }
 
-export type CheckboxFieldProps = RACCheckboxProps & SharedFieldProps;
+export type CheckboxFieldProps = RACCheckboxProps & Omit<SharedFieldProps, "errorMessage">;
 export function CheckboxField({
   children,
   className,
   label,
   description,
-  errorMessage,
   ...props
 }: CheckboxFieldProps) {
   const classNames = clsx(className, "checkbox-field");
@@ -52,7 +51,6 @@ export function CheckboxField({
         <Label>{labelText}</Label>
         <Checkbox />
         {description && <Description>{description}</Description>}
-        <FieldError>{errorMessage}</FieldError>
         {labelText !== children && children}
       </>
     </RACCheckbox>
