@@ -11,7 +11,7 @@ const onRemove = instance.getBoolean("Removable", {
   true: figma.helpers.react.function("() => {}"),
   false: undefined,
 });
-const label = instance.getString("Label");
+const label = instance.getString("Label";
 const variant = instance.getEnum("Variant", {"Primary": "primary", "Secondary": "secondary"});
 const scheme = figma.selectedInstance.getEnum("Scheme", {"Brand": "brand", "Neutral": "neutral", "Positive": "positive", "Danger": "danger", "Warning": "warning"});
 
