@@ -9,6 +9,7 @@ type NotificationVariant = "message" | "alert";
 // TODO: notification still needs an onDismiss handler or something
 export type NotificationProps = React.ComponentPropsWithoutRef<"div"> & {
   isDismissible?: boolean;
+  onDismiss: () => void;
   icon?: ReactNode;
   variant?: NotificationVariant;
 };
