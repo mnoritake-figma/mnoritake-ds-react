@@ -18,6 +18,19 @@ function loadProgram(repoDir, files) {
 // Props React supplies itself; a template never writes them.
 const NOT_PASSED = new Set(["key", "ref"]);
 
+/** A prop whose every (non-nullish) member is callable: a callback such as onPress. */
+function isFunctionType(type) {
+  const parts = (type.isUnion() ? type.types : [type]).filter((t) => !(t.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Null | ts.TypeFlags.Void)));
+  return parts.length > 0 && parts.every((t) => t.getCallSignatures().length > 0);
+}
+
+const NULLISH = ts.TypeFlags.Undefined | ts.TypeFlags.Null | ts.TypeFlags.Void | ts.TypeFlags.Never;
+const onlyNullish = (type) => (type.isUnion() ? type.types : [type]).every((t) => t.flags & NULLISH);
+
+/** Declared in the repository (not inherited from a package in node_modules, e.g. HTML attributes). */
+const declaredInRepo = (symbol) =>
+  (symbol.declarations ?? []).some((d) => !d.getSourceFile().fileName.split(/[\\/]/).includes("node_modules"));
+
 function literalValues(checker, type) {
   const parts = type.isUnion() ? type.types : [type];
   const values = new Set();
@@ -34,7 +47,9 @@ function literalValues(checker, type) {
 /**
  * For each { id, file, name }, return { status, props, signatures } where props maps a prop name
  * to its literal values (Set) or null when any value is allowed, and signatures lists, per member
- * of a union props type, the props it takes and the ones that are not optional. status is "ok", "missing" (the
+ * of a union props type, the props it takes, the ones that are not optional and the ones the
+ * component declares itself (`own`). info maps a prop to { own, function }: declared in the
+ * repository (not node_modules), and typed as a function (a callback). status is "ok", "missing" (the
  * file is not there), "no-export", or "unresolved" (the types depend on packages that are not
  * installed, so the result would be guesswork and is skipped).
  */
@@ -76,6 +91,7 @@ export function readTypeScript(repoDir, targets) {
     // Union props (e.g. anchor-or-button): a prop accepted by any member is accepted.
     const members = propsType.isUnion() ? propsType.types : [propsType];
     const props = {};
+    const info = {};
     let indexed = false;
     // One signature per union member: which props it takes and which of them can't be left out.
     const signatures = [];
@@ -86,17 +102,23 @@ export function readTypeScript(repoDir, targets) {
       signatures.push({
         params: memberProps.map((p) => p.name),
         required: memberProps.filter((p) => !(p.flags & ts.SymbolFlags.Optional) && !NOT_PASSED.has(p.name)).map((p) => p.name),
+        // `src?: undefined` in one member of a union only says "not in this member": nothing to pass
+        own: memberProps.filter((p) => !NOT_PASSED.has(p.name) && declaredInRepo(p) && !onlyNullish(checker.getTypeOfSymbolAtLocation(p, sf))).map((p) => p.name),
         indexed: memberIndexed,
       });
       for (const p of memberProps) {
-        const values = literalValues(checker, checker.getTypeOfSymbolAtLocation(p, sf));
+        const propType = checker.getTypeOfSymbolAtLocation(p, sf);
+        const fn = isFunctionType(propType);
+        const own = declaredInRepo(p);
+        info[p.name] = info[p.name] ? { own: info[p.name].own || own, function: info[p.name].function && fn } : { own, function: fn };
+        const values = literalValues(checker, propType);
         const prev = props[p.name];
         if (prev === undefined) props[p.name] = values;
         else if (prev && values) props[p.name] = new Set([...prev, ...values]);
         else props[p.name] = null;
       }
     }
-    out[t.id] = { status: "ok", props, indexed, signatures };
+    out[t.id] = { status: "ok", props, indexed, signatures, info };
   }
   return out;
 }

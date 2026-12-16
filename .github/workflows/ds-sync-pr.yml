@@ -1,7 +1,8 @@
 name: ds-sync PR check (React)
 
 # テンプレートや部品を触る PR で、Figma のスナップショットと突き合わせる。
-# main の照合結果（sync/state/report.json）より不一致が増えたときだけ落とす（ラチェット）。
+# ベースブランチのコミットにある照合結果（sync/state/report.json）より不一致が増えたときだけ落とす（ラチェット）。
+# 基準と Figma のスナップショットは PR のツリーではなくベースブランチから読む（PR で report を書き換えても基準は緩まない）。
 # トークン不要: Figma 側はスナップショットを読むだけ。
 
 on:
@@ -23,7 +24,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci --prefix sync
+      # 基準: ベースブランチの先頭（checkout は PR のマージコミットだけを浅く取るので、別に取ってくる）
+      - name: ベースブランチを取ってくる
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: git fetch --no-tags --depth=1 origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
+      # --ignore-scripts: tree-sitter は同梱のビルド済みバイナリを使う（tree-sitter-cli のダウンロードは要らない）
+      - run: npm ci --prefix sync --ignore-scripts --no-audit --no-fund
       - name: React の依存を入れる（コード側の型を読むため）
         run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: node sync/ds-sync.mjs pr-check --platform react --dir .
+      - run: node sync/ds-sync.mjs pr-check --platform react --dir . --baseline-ref "origin/${BASE_REF}"
+        env:
+          BASE_REF: ${{ github.base_ref }}

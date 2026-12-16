@@ -1,0 +1,8 @@
+{
+  "$comment": "fixture: Badge の testID はコードのみ（テスト用）",
+  "Badge": {
+    "$code": {
+      "testID": "テスト用の ID"
+    }
+  }
+}

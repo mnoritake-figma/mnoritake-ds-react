@@ -1,18 +1,15 @@
-// Code side of ds-sync: read the parserless `.figma.ts` templates of one platform and list
-// which Figma properties each one reads, with the variant values it maps. No Figma access.
+// Code side of ds-sync: find the parserless `.figma.ts` templates of one platform, read them the
+// way the official CLI does (`figma connect parse`), and run each one in every Figma state of its
+// component to record what it reads and what code it writes. No Figma access.
+//
+// Nothing here parses the template's own source: the CLI turns it into the JavaScript Figma runs,
+// lib/run/execute.mjs runs that JavaScript against a mock of the template API, and the code
+// example it returns is read with public parsers (TypeScript for JSX, tree-sitter for Swift).
 import fs from "node:fs";
 import path from "node:path";
-import ts from "typescript";
 import { readCodeApi, sourcePath } from "./code/index.mjs";
-
-const METHOD_TYPE = {
-  getEnum: "VARIANT",
-  getString: "TEXT",
-  getBoolean: "BOOLEAN",
-  getInstanceSwap: "INSTANCE_SWAP",
-  getSlot: "SLOT",
-  getPropertyValue: null, // any type
-};
+import { cliVersion, isRawTemplate, parseRawFile } from "./run/cli.mjs";
+import { executeTemplate } from "./run/execute.mjs";
 
 function globToRegExp(glob) {
   let re = "";
@@ -37,358 +34,20 @@ function walkFiles(dir, base = dir, out = []) {
   return out;
 }
 
-function nodeIdFromUrl(url) {
-  const m = /node-id=([0-9]+[-:][0-9]+)/.exec(url);
-  return m ? m[1].replace("-", ":") : null;
-}
-
-/** Parse one template file into { nodeId, component, source, props }. */
-export function readTemplate(file, text, substitutions = {}, { language } = {}) {
-  const header = (k) => new RegExp(`^//\\s*${k}=(.+)$`, "m").exec(text)?.[1].trim();
-  let url = header("url") ?? "";
-  for (const [k, v] of Object.entries(substitutions)) url = url.replaceAll(k, v);
-  const sf = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
-  const props = {};
-
-  // Only the selected instance's own properties count. Nested layers found with findInstance()
-  // carry their own component's properties and are checked by that component's template.
-  const selected = new Set(["figma.selectedInstance"]);
-  const collectAliases = (node) => {
-    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer?.getText(sf) === "figma.selectedInstance") {
-      selected.add(node.name.text);
-    }
-    ts.forEachChild(node, collectAliases);
-  };
-  collectAliases(sf);
-  const isSelectedCall = (node) =>
-    ts.isCallExpression(node) &&
-    ts.isPropertyAccessExpression(node.expression) &&
-    node.expression.name.text in METHOD_TYPE &&
-    selected.has(node.expression.expression.getText(sf));
-
-  // Helpers such as `function swapped(name) { instance.getInstanceSwap(name) }` read the
-  // property named by their argument; a call `swapped("Icon End")` is a read of "Icon End".
-  const helpers = {};
-  const collectHelpers = (node) => {
-    if (ts.isFunctionDeclaration(node) && node.name) {
-      const params = node.parameters.map((p) => p.name.getText(sf));
-      const find = (n) => {
-        if (isSelectedCall(n) && n.arguments[0] && ts.isIdentifier(n.arguments[0])) {
-          const index = params.indexOf(n.arguments[0].text);
-          if (index !== -1) helpers[node.name.text] = { method: n.expression.name.text, index };
-        }
-        ts.forEachChild(n, find);
-      };
-      find(node);
-    }
-    ts.forEachChild(node, collectHelpers);
-  };
-  collectHelpers(sf);
-
-  const record = (method, name, map) => {
-    const entry = (props[name] ??= { types: [], values: null });
-    const type = METHOD_TYPE[method];
-    if (type && !entry.types.includes(type)) entry.types.push(type);
-    if (method === "getEnum" && map && ts.isObjectLiteralExpression(map)) {
-      const keys = map.properties
-        .map((p) => (p.name && (ts.isIdentifier(p.name) || ts.isStringLiteralLike(p.name)) ? p.name.text : null))
-        .filter(Boolean);
-      entry.values = [...new Set([...(entry.values ?? []), ...keys])].sort();
-    }
-  };
-  const visit = (node) => {
-    if (isSelectedCall(node) && node.arguments[0] && ts.isStringLiteralLike(node.arguments[0])) {
-      record(node.expression.name.text, node.arguments[0].text, node.arguments[1]);
-    } else if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && helpers[node.expression.text]) {
-      const h = helpers[node.expression.text];
-      const arg = node.arguments[h.index];
-      if (arg && ts.isStringLiteralLike(arg)) record(h.method, arg.text);
-    }
-    ts.forEachChild(node, visit);
-  };
-  visit(sf);
-  return {
-    nodeId: nodeIdFromUrl(url),
-    component: header("component") ?? null,
-    source: header("source") ?? null,
-    template: file,
-    props,
-    ...readExample(sf, selected, language),
-  };
-}
-
-const literal = (n) =>
-  ts.isStringLiteralLike(n) ? n.text : n.kind === ts.SyntaxKind.TrueKeyword ? true : n.kind === ts.SyntaxKind.FalseKeyword ? false : undefined;
-
-/**
- * What the template hands to the code: the root element of `figma.code`…`` and the props
- * written on it, with the values each prop can take when it comes from a getEnum/getBoolean map.
- * Returns { root, emits: [{ prop, values, complete }] } or {} when there is no code example.
- */
-/** A value renderProp drops (prints no attribute for): false, "", undefined, null. */
-function vanishes(e) {
-  while (ts.isParenthesizedExpression(e)) e = e.expression;
-  return (
-    e.kind === ts.SyntaxKind.FalseKeyword ||
-    e.kind === ts.SyntaxKind.NullKeyword ||
-    (ts.isIdentifier(e) && e.text === "undefined") ||
-    (ts.isStringLiteralLike(e) && e.text === "")
-  );
-}
-
-function readExample(sf, selected, language) {
-  // Variables that hold the result of a map: const size = instance.getEnum("Size", { Medium: "medium" })
-  const vars = {};
-  const collect = (node) => {
-    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer && ts.isCallExpression(node.initializer)) {
-      const call = node.initializer;
-      const method = ts.isPropertyAccessExpression(call.expression) ? call.expression.name.text : null;
-      const onSelected = method && selected.has(call.expression.expression.getText(sf));
-      const map = call.arguments[1];
-      const source = call.arguments[0];
-      const figmaProp = source && ts.isStringLiteralLike(source) ? source.text : null;
-      if (onSelected && (method === "getEnum" || method === "getBoolean") && map && ts.isObjectLiteralExpression(map)) {
-        const inits = map.properties.filter(ts.isPropertyAssignment).map((p) => p.initializer);
-        const values = inits.map((i) => literal(i));
-        vars[node.name.text] = {
-          figmaProp,
-          values: values.filter((v) => v !== undefined),
-          // getEnum with only literal values is the full list the template can produce
-          complete: method === "getEnum" && values.every((v) => v !== undefined),
-          // renderProp leaves the prop out when the value is false, "" or undefined
-          mayVanish: inits.some(vanishes),
-        };
-      } else if (onSelected && method === "getBoolean" && !map) {
-        vars[node.name.text] = { figmaProp, values: null, complete: false, mayVanish: true };
-      }
-    }
-    ts.forEachChild(node, collect);
-  };
-  collect(sf);
-
-  // The example of the default export comes first: helper functions in a template can hold
-  // other figma.code`…` fragments (Swift templates build children with figma.code``).
-  let tagged;
-  const findExample = (node) => {
-    if (
-      !tagged &&
-      ts.isPropertyAssignment(node) &&
-      node.name.getText(sf) === "example" &&
-      ts.isTaggedTemplateExpression(node.initializer) &&
-      /^figma\.(code|tsx)$/.test(node.initializer.tag.getText(sf))
-    )
-      tagged = node.initializer;
-    ts.forEachChild(node, findExample);
-  };
-  findExample(sf);
-  const findTagged = (node) => {
-    if (!tagged && ts.isTaggedTemplateExpression(node) && /^figma\.(code|tsx)$/.test(node.tag.getText(sf))) tagged = node;
-    ts.forEachChild(node, findTagged);
-  };
-  findTagged(sf);
-  if (!tagged || !ts.isTemplateExpression(tagged.template)) {
-    const raw = tagged?.template.text;
-    if (raw === undefined) return {};
-    return language === "swift" ? parseSwiftCall(raw, []) : parseRoot(raw, []);
+export function nodeIdOf(url) {
+  try {
+    return new URL(url).searchParams.get("node-id")?.replace("-", ":") ?? null;
+  } catch {
+    return null;
   }
-  const t = tagged.template;
-  let text = t.head.text;
-  const exprs = [];
-  t.templateSpans.forEach((span, i) => {
-    exprs.push(span.expression);
-    text += `__E${i}__` + span.literal.text;
-  });
-  return language === "swift" ? parseSwiftCall(text, exprs, vars) : parseRoot(text, exprs, vars, sf);
-}
-
-/** `.\`warning\`` → "warning": the enum case a Swift template writes for a variant value. */
-const swiftCase = (v) => (typeof v === "string" ? /^\s*\.?`?([A-Za-z_]\w*)`?\s*$/.exec(v)?.[1] ?? null : null);
-
-/**
- * Swift counterpart of parseRoot: the example starts with a call `PulseTag(label: …, scheme: …)`.
- * Only the labelled arguments of that outer call count; calls nested in an argument such as
- * `AnyView(VStack(alignment: .leading) { … })` belong to other types.
- */
-function parseSwiftCall(text, exprs, vars = {}) {
-  const open = /^\s*([A-Z][A-Za-z0-9_]*(?:\.[A-Z][A-Za-z0-9_]*)*)\s*\(/.exec(text);
-  if (!open) return {};
-  const root = open[1];
-  const args = [];
-  let depth = 1;
-  let quote = false;
-  let current = "";
-  for (let i = open[0].length; i < text.length; i++) {
-    const c = text[i];
-    if (quote) {
-      if (c === "\\") {
-        current += c + (text[i + 1] ?? "");
-        i++;
-        continue;
-      }
-      if (c === '"') quote = false;
-    } else if (c === '"') quote = true;
-    else if ("([{".includes(c)) depth++;
-    else if (")]}".includes(c)) {
-      depth--;
-      if (depth === 0) break;
-    } else if (c === "," && depth === 1) {
-      args.push(current);
-      current = "";
-      continue;
-    }
-    current += c;
-  }
-  if (current.trim()) args.push(current);
-  const emits = [];
-  let positional = 0;
-  let opaqueArgs = false;
-  for (const arg of args) {
-    const m = /^\s*`?([A-Za-z_]\w*)`?\s*:\s*([\s\S]*?)\s*$/.exec(arg);
-    if (!m) {
-      // unlabelled argument: a value in position, or a placeholder that may hold several arguments
-      if (/^\s*__E\d+__\s*$/.test(arg)) opaqueArgs = true;
-      else if (arg.trim()) positional++;
-      continue;
-    }
-    const [, prop, value] = m;
-    const placeholder = /^__E(\d+)__$/.exec(value);
-    const e = placeholder ? exprs[Number(placeholder[1])] : null;
-    const v = e && ts.isIdentifier(e) ? vars[e.text] : undefined;
-    let values = null;
-    if (v?.values) {
-      const cases = v.values.map(swiftCase);
-      values = cases.every(Boolean) ? cases : null;
-    } else if (!placeholder && swiftCase(value) && value.trim().startsWith(".")) values = [swiftCase(value)];
-    emits.push({ prop, values, complete: (v?.complete ?? false) && values !== null, figmaProp: v?.figmaProp ?? null });
-  }
-  return { root, rootCandidates: [], emits, positional, opaqueArgs };
-}
-
-function parseRoot(text, exprs, vars = {}, sf) {
-  // Root tag: <Button …, or a placeholder choosing between names: <${hasLabel ? "InputField" : "Input"}
-  const open = /<(?:([A-Z][A-Za-z0-9.]*)|__E(\d+)__)/.exec(text);
-  if (!open) return {};
-  let root = open[1] ?? null;
-  const rootCandidates = [];
-  if (open[2] !== undefined) {
-    const walk = (n) => {
-      if (ts.isStringLiteralLike(n)) rootCandidates.push(n.text);
-      ts.forEachChild(n, walk);
-    };
-    if (exprs[Number(open[2])]) walk(exprs[Number(open[2])]);
-  }
-  // Scan the opening tag up to its closing ">" at brace depth 0 (values can contain "=>").
-  let i = open.index + open[0].length;
-  let depth = 0;
-  let quote = null;
-  const start = i;
-  for (; i < text.length; i++) {
-    const c = text[i];
-    if (quote) {
-      if (c === quote) quote = null;
-    } else if (c === '"' || c === "'") quote = c;
-    else if (c === "{") depth++;
-    else if (c === "}") depth--;
-    else if (c === ">" && depth === 0) break;
-  }
-  // Only attributes of the root element count: blank out what sits inside {…} (values, nested
-  // JSX such as asset={<Image src=… />}), except a brace that holds just one ${…} placeholder.
-  const raw = text.slice(start, i);
-  let tag = "";
-  depth = 0;
-  for (let k = 0; k < raw.length; k++) {
-    const c = raw[k];
-    if (c === "{") {
-      const close = raw.indexOf("}", k);
-      const inner = close === -1 ? "" : raw.slice(k + 1, close);
-      if (depth === 0 && /^\s*__E\d+__\s*$/.test(inner)) {
-        tag += raw.slice(k, close + 1);
-        k = close;
-        continue;
-      }
-      depth++;
-      tag += depth === 1 ? "{" : " ";
-      continue;
-    }
-    if (c === "}") {
-      depth--;
-      tag += depth === 0 ? "}" : " ";
-      continue;
-    }
-    tag += depth > 0 ? " " : c;
-  }
-  // Children: anything between the opening tag and the closing tag counts as passing `children`.
-  const selfClosing = text[i - 1] === "/";
-  const close = text.lastIndexOf("</");
-  const hasChildren = !selfClosing && close > i && /\S/.test(text.slice(i + 1, close));
-  // A spread ({...props}) or a placeholder that is neither an attribute value nor renderProp may
-  // pass props we cannot see, so "required prop not passed" is not judged for such a template.
-  let opaqueArgs = /\{\s*\.\.\./.test(raw);
-  const conditional = [];
-  const emits = [];
-  const fromVar = (idx) => {
-    const e = exprs[idx];
-    return e && ts.isIdentifier(e) ? vars[e.text] : undefined;
-  };
-  // Attributes written directly: name="..." / name={...}
-  const attr = /(?<=^|\s)([A-Za-z_][\w-]*)\s*=\s*("(__E(\d+)__|[^"]*)"|\{\s*__E(\d+)__\s*\}|\{)/g;
-  let m;
-  while ((m = attr.exec(tag))) {
-    const idx = m[4] ?? m[5];
-    const v = idx !== undefined ? fromVar(Number(idx)) : undefined;
-    const staticValue = m[2].startsWith('"') && idx === undefined ? m[3] : undefined;
-    emits.push({ prop: m[1], values: v?.values ?? (staticValue !== undefined ? [staticValue] : null), complete: v?.complete ?? false, figmaProp: v?.figmaProp ?? null });
-  }
-  // Props spread by the renderProp helper: ${rp("variant", variant)}
-  for (const [, idx] of tag.matchAll(/(?<![="{])\s__E(\d+)__/g)) {
-    const e = exprs[Number(idx)];
-    if (!e || !ts.isCallExpression(e) || !/renderProp$|^rp$/.test(e.expression.getText(sf))) {
-      // ${cond ? figma.code`size="${size}"` : ""}: attributes written only in some states
-      const names = e && conditionalAttributes(e, sf);
-      if (names) conditional.push(...names);
-      else opaqueArgs = true;
-      continue;
-    }
-    const [name, value] = e.arguments;
-    if (!name || !ts.isStringLiteralLike(name)) continue;
-    const v = value && ts.isIdentifier(value) ? vars[value.text] : undefined;
-    const mayVanish = v ? !!v.mayVanish : !!value && vanishes(value);
-    emits.push({ prop: name.text, values: v?.values ?? null, complete: v?.complete ?? false, figmaProp: v?.figmaProp ?? null, via: "renderProp", mayVanish });
-  }
-  return { root, rootCandidates, emits, hasChildren, opaqueArgs, conditional };
 }
 
 /**
- * Attribute names in `cond ? figma.code\`a="…" b={…}\` : ""` (or `cond && figma.code\`…\``): each
- * branch must be empty or a figma.code fragment made only of attributes. Anything else → null.
+ * The templates of one platform repository, driven by its own figma.config.json so the checker
+ * sees exactly the files the CLI would publish, each read with the CLI's own parseRawFile.
+ * Icon batch files are counted, not read. Cheap: nothing is run.
  */
-function conditionalAttributes(e, sf) {
-  const branches = ts.isConditionalExpression(e)
-    ? [e.whenTrue, e.whenFalse]
-    : ts.isBinaryExpression(e) && e.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken
-      ? [e.right]
-      : null;
-  if (!branches) return null;
-  const names = [];
-  for (let b of branches) {
-    while (ts.isParenthesizedExpression(b)) b = b.expression;
-    if (ts.isStringLiteralLike(b) && !b.text.trim()) continue;
-    if (!ts.isTaggedTemplateExpression(b) || !/^figma\.(code|tsx)$/.test(b.tag.getText(sf))) return null;
-    const t = b.template;
-    const text = ts.isNoSubstitutionTemplateLiteral(t) ? t.text : [t.head.text, ...t.templateSpans.map((x) => "__E__" + x.literal.text)].join("");
-    const attrs = [...text.matchAll(/([A-Za-z_][\w-]*)\s*=\s*("[^"]*"|\{[^}]*\}|__E__)/g)];
-    const rest = text.replace(/([A-Za-z_][\w-]*)\s*=\s*("[^"]*"|\{[^}]*\}|__E__)/g, "").trim();
-    if (!attrs.length || rest) return null;
-    names.push(...attrs.map((m) => m[1]));
-  }
-  return names;
-}
-
-/**
- * Manifest of one platform repository, driven by its own figma.config.json so the checker sees
- * exactly the files the Code Connect CLI would publish. Icon batch files are counted, not read.
- */
-export function buildManifest({ repoDir, platform }) {
+export function collectTemplates({ repoDir, platform }) {
   const configPath = path.join(repoDir, platform.figmaConfig ?? "figma.config.json");
   const config = JSON.parse(fs.readFileSync(configPath, "utf8")).codeConnect;
   const root = path.dirname(configPath);
@@ -399,48 +58,127 @@ export function buildManifest({ repoDir, platform }) {
     .sort();
   const templates = {};
   const duplicates = [];
+  const unreadable = [];
   let iconConnections = 0;
   for (const file of files) {
     if (file.endsWith(".figma.batch.json")) {
       iconConnections += JSON.parse(fs.readFileSync(path.join(root, file), "utf8")).components?.length ?? 0;
       continue;
     }
-    if (!file.endsWith(".figma.ts") && !file.endsWith(".figma.tsx")) continue;
-    const t = readTemplate(file, fs.readFileSync(path.join(root, file), "utf8"), config.documentUrlSubstitutions, { language: config.language });
-    if (!t.nodeId) continue;
-    if (templates[t.nodeId]) duplicates.push(t.nodeId);
-    templates[t.nodeId] = t;
+    if (!/\.(ts|tsx|js)$/.test(file)) continue;
+    const full = path.join(root, file);
+    if (!isRawTemplate(fs.readFileSync(full, "utf8"))) continue; // a parser-based file; parse-check covers it
+    let doc;
+    try {
+      doc = parseRawFile(full, config, root);
+    } catch (e) {
+      unreadable.push({ template: file, error: String(e.message).split("\n")[0] });
+      continue;
+    }
+    const nodeId = nodeIdOf(doc.figmaNode);
+    if (!nodeId) {
+      unreadable.push({ template: file, error: `node-id の無い URL: ${doc.figmaNode}` });
+      continue;
+    }
+    if (templates[nodeId]) duplicates.push(nodeId);
+    templates[nodeId] = {
+      nodeId,
+      template: file,
+      component: doc.component ?? null,
+      source: doc.source || null,
+      language: doc.language,
+      label: doc.label,
+      js: doc.template,
+    };
+  }
+  return { platform: platform.id, label: config.label, language: config.language, templates, duplicates, unreadable, iconConnections, cliVersion };
+}
+
+/**
+ * Manifest of one platform: the templates, each run in every state of its Figma component
+ * (snapshot), plus the API of the component it calls (TypeScript checker / Swift symbol graph)
+ * and the allowlist.
+ */
+export function buildManifest({ repoDir, platform, snapshot }) {
+  const m = collectTemplates({ repoDir, platform });
+  for (const t of Object.values(m.templates)) {
+    const fig = snapshot?.components?.[t.nodeId];
+    if (!fig) continue; // orphan: nothing to run against
+    const r = executeTemplate({ template: t.js, file: t.template, fig, language: t.language });
+    t.run = r;
+    // Meta information the template exports itself (id, imports, metadata) comes from running it.
+    const first = r.runs.find((x) => x.exported);
+    if (first) t.exported = first.exported;
+    t.roots = [...new Set(r.runs.map((x) => x.call?.root).filter(Boolean))];
   }
   // Does the file the template links to exist?
   const ownRepo = (platform.repo ?? "").toLowerCase();
-  for (const t of Object.values(templates)) {
+  for (const t of Object.values(m.templates)) {
     if (t.source && t.source.toLowerCase().includes(`github.com/${ownRepo}/`)) {
       t.sourceExists = fs.existsSync(sourcePath(repoDir, t.source));
     }
   }
-  // Code side, any language: does the component the example calls accept those arguments and values?
+  // Code side, any language: the API of the component the example calls (in some state).
   if (platform.codeCheck) {
-    const targets = Object.values(templates)
-      .filter((t) => t.sourceExists && t.component && (t.root === t.component || t.rootCandidates?.includes(t.component)))
+    const targets = Object.values(m.templates)
+      .filter((t) => t.sourceExists && t.component && t.roots?.includes(t.component))
       .map((t) => ({ id: t.nodeId, file: sourcePath(repoDir, t.source), name: t.component }));
     const code = readCodeApi(platform, repoDir, targets);
-    for (const [id, info] of Object.entries(code)) templates[id].code = info;
+    for (const [id, info] of Object.entries(code)) m.templates[id].code = info;
   }
-  const allow = platform.allowlist ? readAllowlist(path.join(repoDir, platform.allowlist)) : {};
-  return { platform: platform.id, label: config.label, templates, duplicates, iconConnections, allow };
+  m.allow = platform.allowlist ? readAllowlist(path.join(repoDir, platform.allowlist)) : {};
+  return m;
 }
 
+export const ALLOW_CATEGORIES = {
+  "code-only": "コードのみ",
+  "pending-figma": "Figma の対応待ち",
+};
+
 /**
- * Allowlist of properties deliberately not mapped, keyed by component name or node id:
- * { "Header": { "State": "runtime state" } }. Reasons end up in the report and in Notion.
+ * Allowlist of deliberate differences, keyed by component name or node id. Two sides:
+ *
+ *   {
+ *     "Tag": {
+ *       "State": "Hover は実行時の押下状態",                     ← Figma の property（従来の形）
+ *       "Size": { "reason": "…" },                               ← 同じ、オブジェクトでも書ける
+ *       "$code": {                                               ← コードの props（Swift は init の引数ラベル）
+ *         "testID": { "category": "code-only", "reason": "テスト用の ID" },
+ *         "size":   { "category": "pending-figma", "reason": "Figma に Size がまだ無い", "figmaProperty": "Size" },
+ *         "style":  "見た目の上書き用"                               ← 文字列だけなら category は code-only
+ *       }
+ *     }
+ *   }
+ *
+ * category: "code-only"（コードにしか無い。Figma に出す予定もない）/ "pending-figma"（Figma に
+ * property ができたらテンプレートで対応する）。figmaProperty は pending-figma のとき、Figma に
+ * 現れるはずの property 名（省略時は prop と同じ名前を、大文字小文字・空白・is/has を無視して探す）。
+ * Returns { [key]: { figma: { prop: { reason } }, code: { prop: { reason, category, figmaProperty? } }, problems: [] } }.
  */
-function readAllowlist(file) {
+export function readAllowlist(file) {
   if (!fs.existsSync(file)) return {};
-  const data = JSON.parse(fs.readFileSync(file, "utf8"));
+  return parseAllowlist(JSON.parse(fs.readFileSync(file, "utf8")));
+}
+
+export function parseAllowlist(data) {
   const out = {};
-  for (const [k, v] of Object.entries(data)) {
+  const text = (r) => (typeof r === "string" ? r : r && typeof r === "object" && typeof r.reason === "string" ? r.reason : JSON.stringify(r));
+  for (const [k, v] of Object.entries(data ?? {})) {
     if (k.startsWith("$")) continue;
-    out[k] = Object.fromEntries(Object.entries(v).map(([p, r]) => [p, typeof r === "string" ? r : JSON.stringify(r)]));
+    const entry = { figma: {}, code: {}, problems: [] };
+    for (const [p, r] of Object.entries(v ?? {})) {
+      if (p === "$code") {
+        for (const [cp, cr] of Object.entries(r ?? {})) {
+          const category = typeof cr === "string" ? "code-only" : cr?.category ?? "code-only";
+          if (!ALLOW_CATEGORIES[category]) entry.problems.push(`$code.${cp}: category "${category}" は使えない（${Object.keys(ALLOW_CATEGORIES).join(" / ")}）`);
+          entry.code[cp] = { reason: text(cr), category, ...(cr?.figmaProperty ? { figmaProperty: cr.figmaProperty } : {}) };
+        }
+        continue;
+      }
+      if (p.startsWith("$")) continue;
+      entry.figma[p] = { reason: text(r) };
+    }
+    out[k] = entry;
   }
   return out;
 }

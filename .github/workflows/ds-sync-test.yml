@@ -30,12 +30,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci --prefix sync
+      - run: npm ci --prefix sync --ignore-scripts --no-audit --no-fund
       - name: React と RN の依存を入れる（コード側の型を読むため）
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           npm ci --ignore-scripts --no-audit --no-fund --prefix .platforms/react-native
-      # 12 場面と、ずれ方の 27 パターン
+      # テンプレートを実行して記録する仕組みの単体テスト（fixture。静的な読み取りが取りこぼした書き方など）
+      - run: node sync/test/run-templates.mjs
+      # 12 場面と、ずれ方のパターン
       - run: node sync/test/scenarios.mjs --swift .platforms/swift --rn .platforms/react-native
       - run: node sync/test/patterns.mjs --rn .platforms/react-native
       # Swift の symbol graph の読み取り（fixture）。コードを書き換えるパターンは macOS のワークフローで

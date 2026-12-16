@@ -50,7 +50,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci --prefix sync
+      - run: npm ci --prefix sync --ignore-scripts --no-audit --no-fund
 
       # 毎時の実行だけここで止まりうる。それ以外の起動は必ず照合まで進む。
       # 公開日時は毎回記録しておき、次の毎時の実行の比較に使う。

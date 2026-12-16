@@ -25,7 +25,7 @@ Swift / RN の main 更新（repository_dispatch）─────────�
                          3. Notion の表を更新（変わった行だけ）
                          4. 不一致を各リポジトリの Issue にする（同じ不一致は二重に作らない）
 
-各リポジトリの PR ── ds-sync-pr.yml：main の照合結果より不一致が増えたら落とす（トークン不要）
+各リポジトリの PR ── ds-sync-pr.yml：ベースブランチのコミットにある照合結果より不一致が増えたら落とす（トークン不要）
 各リポジトリの公開 ── code-connect-publish.yml：Figma の画面で付けた接続に阻まれたら Issue にする
 ```
 
@@ -34,7 +34,13 @@ Webhook は使いません。受け口（外から呼べるサーバー）を持
 ### 何を比べるか
 
 - **Figma 側**：部品ごとに「プロパティ名・種類・バリアントの値の一覧」だけを取り出して正規化し、ハッシュにします。色・余白・既定値は含めないので、見た目の調整では反応しません。対象は公開済みの部品と、公開していなくてもテンプレートが指している部品です（Notion では「ライブラリに未公開」と出ます）。
-- **コード側**：各リポジトリの `figma.config.json` に従ってテンプレートを集め、選択中のインスタンスから読んでいるプロパティと、`getEnum` の対応表のキーを TypeScript の構文木から取り出します。入れ子のインスタンス（`findInstance`）のプロパティは、その部品自身のテンプレートで見ます。
+- **テンプレート**：静的には読まず、**実行して記録します**（`lib/run/`）。
+  1. 各リポジトリの `figma.config.json` に従ってテンプレートを集め、公式 CLI（`@figma/code-connect`、`sync/package.json` で固定）の `parseRawFile` で読みます。`figma connect parse` と同じ処理で、ヘッダー（url・component・source、`documentUrlSubstitutions`）と、Figma が実行する JavaScript（TypeScript を変換したもの）が得られます。parse-check は、ここで実行した JavaScript と CLI の parse の結果が一字一句同じかも確かめます。
+  2. その JavaScript を、Figma の**全状態**で実行します。状態は `state/figma-snapshot.json` の property 定義から作ります（VARIANT は全選択肢、BOOLEAN は true・false、TEXT は空文字と空でない文字、INSTANCE_SWAP は代表の 1 つ、SLOT は中身ありと空）。テンプレートが入れ子のレイヤー（`findInstance(…).getEnum` など）を読んだら、その対応表のキーも状態に加えます。全組み合わせが 256 を超えたら、どの 2 つの property の値の組も 1 回は通る組み合わせ（ペアワイズ）に、「全部オン」「全部オフ」から 1 つずつ変えた状態を足して回します（どちらで回したかは report の `run.mode` に残ります）。
+  3. 実行は CLI のテスト（`e2e_parse_command_raw.test.ts`）にある実行の約束どおりです：`require('figma')` だけが使え、最後の `export default` を `return` にした関数として、別の V8 コンテキスト（`node:vm`、1 状態 1 秒まで）で動かします。`figma` は `lib/run/figma-mock.mjs` のモックで、`figma.helpers.react.*` は CLI の `dist/react/parser_template_helpers.js` の関数（`_fcc_renderReactProp` など）をそのまま使います。
+  4. モックは、選択中のインスタンスの property を読むたびに「どのメソッドで・どの property を・そのときの値・対応表のキー・キーがあったか」を記録します。**「Figma の property を使っているか」「対応表に Figma の値がすべてあるか」は、この記録で判定します。**
+  5. 出てきたコード例（`figma.code` の結果）を、公開のパーサーで読みます。React・RN は TypeScript の `createSourceFile`（TSX）、SwiftUI は tree-sitter-swift です。一番外側の要素（呼び出し）の名前、書いた props（引数ラベル）と値、子要素があるかを、状態ごとに記録します。**「どの prop にどの値を出したか」はこの記録で判定します。**
+  入れ子のインスタンスの中身（そのレイヤーの property）は、その部品自身のテンプレートで見ます。
 
 | 状態 | 意味 |
 |---|---|
@@ -44,8 +50,8 @@ Webhook は使いません。受け口（外から呼べるサーバー）を持
 | Figma から削除 | テンプレートの対象ノードが Figma のファイルに無い |
 
 - **コード側（テンプレート ↔ コンポーネント）**：テンプレートがコードに渡す引数と値を、コンポーネントが本当に受け取るかを確かめます。テンプレートのリンク先のファイルがあるかは全部見ます。
-  - React と React Native：TypeScript の型チェッカーで props の型を読みます（`codeCheck: "typescript"`）。
-  - SwiftUI：Swift コンパイラが書き出す **symbol graph**（Xcode のドキュメントや DocC が使う公開 API の JSON）から、`init` の引数ラベルと、引数の型が enum ならその case を読みます（`codeCheck: "swift-symbolgraph"`）。型の解決（typealias、別ファイルの enum、extension の init）はコンパイラが済ませているので、ds-sync は JSON を引くだけです。symbol graph は SwiftUI のある macOS でしか作れないので、Swift リポジトリの CI（`macos-latest`）が `scripts/symbol-graph.sh` で作り、main では `api/PulseDS.symbols.json` として commit します。毎時の照合（Ubuntu）はそのファイルを読むだけです。確かめるのは「テンプレートが書く呼び出しが、公開 API と合っているか」です。
+  - React と React Native：TypeScript の型チェッカーで props の型を読みます（`codeCheck: "typescript"`）。props ごとに、リポジトリで宣言したものか（node_modules から継承した HTML 属性などではないか）と、関数型（コールバック）かも読みます。
+  - SwiftUI：Swift コンパイラが書き出す **symbol graph**（引数の型がクロージャかも読みます）（Xcode のドキュメントや DocC が使う公開 API の JSON）から、`init` の引数ラベルと、引数の型が enum ならその case を読みます（`codeCheck: "swift-symbolgraph"`）。型の解決（typealias、別ファイルの enum、extension の init）はコンパイラが済ませているので、ds-sync は JSON を引くだけです。symbol graph は SwiftUI のある macOS でしか作れないので、Swift リポジトリの CI（`macos-latest`）が `scripts/symbol-graph.sh` で作り、main では `api/PulseDS.symbols.json` として commit します。毎時の照合（Ubuntu）はそのファイルを読むだけです。確かめるのは「テンプレートが書く呼び出しが、公開 API と合っているか」です。
 
 ### 要対応になるもの
 
@@ -58,18 +64,23 @@ Webhook は使いません。受け口（外から呼べるサーバー）を持
 | `type_mismatch` | 読み方の種類が違う | Variant を getString で読んでいる |
 | `code_prop_missing` | テンプレートが渡す prop（Swift は init の引数）をコンポーネントが受け取らない | コードで `scheme` を `tone` に改名した |
 | `code_value_missing` | テンプレートが渡す値をコンポーネントが受け付けない | コードの `scheme` から `"warning"`（Swift は `case warning`）を消した |
-| `code_required_missing` | コンポーネントが省略できない引数を、テンプレートが渡していない（そのコード例は型エラーになる）。React・RN は props の型のうち `?` の無いもの（`children` はテンプレートに子があるかで見る）、Swift は既定値（` = …`）の無い init の引数。union の props や init が複数あれば、どれか1つで呼べれば一致 | コードの Tag に必須の `size` を足した、Swift の init から既定値を外した |
+| `code_required_missing` | コンポーネントが省略できない引数を、テンプレートが**ある状態で**渡していない（その状態のコード例は型エラーになる）。React・RN は props の型のうち `?` の無いもの（`children` は子要素を出したかで見る）、Swift は既定値（` = …`）の無い init の引数。状態ごとに、union のメンバーか init のどれか 1 つで呼べれば一致。足りない prop ごとに 1 件で、どの状態で欠けたか（`when`）を残す | コードの Tag に必須の `size` を足した、Label を空にすると children が無くなる |
+| `code_prop_unmapped` | コンポーネントが宣言した props（Swift は public init の引数ラベル）を、テンプレートがどの状態でも渡しておらず、許容リストにも無い。node_modules から継承した props、`key`・`ref`、型が `undefined` だけのものは数えない。**関数型（Swift はクロージャ）は自動で除き**、除いたものは参考に残す。`children` は子要素を出していれば使っている。union の props（init が複数）は、テンプレートが書いた props を受け取れる形のうち、渡していない props が一番少ない形で数える（ほかの形だけにある props は参考に残す） | コードの Button に `href` がある、生成コードの `textContent` |
+| `template_error` | テンプレートを実行できない状態がある（例外、時間切れ、モックに無い API）。例外の内容と状態を残す | テンプレートが `throw` する、`figma.value` を使う |
+| `template_output_unreadable` | テンプレートが出したコード例が、JSX / Swift として読めない状態がある（対応表に値が無いせいのときは `option_added` だけ出す） | 閉じタグが無い |
+| `allow_pending_resolved` | 許容リストで「Figma の対応待ち」にしたコードの prop に対応する property が、Figma にできた | `size` を待っていたら Figma に Size ができた |
+| `allow_invalid` | 許容リストの区分が違う | `category: "later"` |
 | `code_export_missing` | テンプレートが指すコンポーネントがコードに無い | 書き出し名（Swift は型の名前）を変えた |
 | `source_missing` | テンプレートのリンク先のファイルが無い | コンポーネントのファイルを移した |
 | `duplicate_template` | 同じノードを指すテンプレートが複数ある | テンプレートを複製したまま |
-| `stale_allow` | 許容リストのプロパティが Figma にもう無い | 許容した State が Figma から消えた |
+| `stale_allow` | 許容リストのプロパティが Figma にもう無い（`side: "code"` はコードの props にもう無い） | 許容した State が Figma から消えた |
 | `template_removed`（PR のみ） | main では接続されていた部品のテンプレートが消えた | テンプレートを消した |
 
-**参考（要対応にはしない）**：`code_value_extra`（コードの方が値が多い＝コードが先行。例：Tooltip の placement）と、`code_unresolved`（依存が入っておらず型を確かめていない）は、Notion の「差分の内容」に「参考:」として出すだけです。
+**参考（要対応にはしない）**：`code_value_extra`（コードの方が値が多い＝コードが先行。例：Tooltip の placement）、`code_unresolved`（依存が入っておらず型を確かめていない）、`code_prop_function_skipped`（関数型なので数えなかった props）、`code_prop_other_signature`（テンプレートが使っていない union のメンバー・init の props）、`code_required_unjudged`（`{...props}` の展開や後置クロージャで判定しなかった状態）、`code_not_compared`（コード例の先頭が別の要素）、`allow_unneeded`（許容したのに渡している）は、Notion の「差分の内容」に「参考:」として出すだけです。実行の記録（状態の数、ペアワイズか、モックが仮定した点）は report の `run` に残ります。
 
 ### ずれ方のパターンと、捕まるかの監査
 
-`sync/test/patterns.mjs` が、ずれ方 26 パターンを実際に起こして、すべて期待どおり捕まることを確かめます（PR のたびに CI で実行）。Figma 側 13（値の増減・改名、プロパティの増減・改名・種類変更、部品の追加・削除・作り直し、名前だけの変更、並び順だけの変更、非公開化）、コード側 11（prop の改名、値の削除・追加、ファイルの移動、テンプレートの対応漏れ・打ち間違い・読み方の誤り・削除・重複・指し先の誤り、React の型が入り組んだ部品）、許容リスト 1、運用 1（トークン切れ）です。
+`sync/test/patterns.mjs` が、ずれ方のパターンを実際に起こして、すべて期待どおり捕まることを確かめます（PR のたびに CI で実行）。main 自体にあるずれ（コードのみの props など）は数えず、そのパターンで**増えた**ものを見ます（PR のラチェットと同じ）。`sync/test/run-templates.mjs` は、`sync/test/fixtures/run-repo` の fixture で、静的な読み取りが取りこぼした書き方（`rp(getEnum(…))` の直書き、三項演算子で作った変数、false キーの無い getBoolean の対応表、入れ子の対応表の内側の undefined、`&&` の条件付き属性、`{...}` の展開）と、新しい種類・許容リストの区分・ラチェット・PR の基準の読み方を確かめます。Figma 側 13（値の増減・改名、プロパティの増減・改名・種類変更、部品の追加・削除・作り直し、名前だけの変更、並び順だけの変更、非公開化）、コード側 11（prop の改名、値の削除・追加、ファイルの移動、テンプレートの対応漏れ・打ち間違い・読み方の誤り・削除・重複・指し先の誤り、React の型が入り組んだ部品）、許容リスト 1、運用 1（トークン切れ）です。
 
 ### 意図した差分
 
@@ -77,6 +88,26 @@ Webhook は使いません。受け口（外から呼べるサーバー）を持
 
 - React：`docs/code-connect/property-limitations.json`（分割前から使っていたもの）
 - SwiftUI / React Native：`ds-sync.allow.json`
+
+部品名（Figma の名前・テンプレートの component 名・ノード ID のどれでもよい）ごとに書きます。今までの形（`"プロパティ名": "理由"`）はそのまま Figma の property の許容です。コードの props は `$code` の下に、区分と一緒に書きます。
+
+```json
+{
+  "Tag": {
+    "State": "Hover は実行時の押下状態で表す",
+    "$code": {
+      "testID": { "category": "code-only", "reason": "テスト用の ID" },
+      "size": { "category": "pending-figma", "reason": "Figma に Size がまだ無い", "figmaProperty": "Size" },
+      "style": "文字列だけなら code-only"
+    }
+  }
+}
+```
+
+- `code-only`（コードのみ）：コードにしか無く、Figma に出す予定もない。
+- `pending-figma`（Figma の対応待ち）：Figma に property ができたらテンプレートで渡す。Figma に `figmaProperty`（省略時は prop と同じ名前。大文字小文字・空白・記号と先頭の is / has / show を無視して比べる）が現れたら `allow_pending_resolved` で知らせる。
+
+`node sync/scripts/draft-allowlist.mjs --repo …` で、今のずれから許容リストの案（理由の下書きと区分、人が見るべき点は `$review`）を作れます（`sync/proposals/allowlist-draft.json`）。案は各リポジトリの許容リストには書き込みません。
 
 ### Figma の画面で付けた接続
 
@@ -102,9 +133,11 @@ npm ci --prefix sync
 node sync/ds-sync.mjs check --repo swift=../mnoritake-ds-swift --repo react-native=../mnoritake-ds-reactNative
 # 公式 CLI の parse 結果（公開される接続）が、ds-sync の読んだリポジトリと合っているか（数・重複・ラベル・リンク先）
 node sync/ds-sync.mjs parse-check --platform swift --dir ../mnoritake-ds-swift --parsed ../mnoritake-ds-swift/.code-connect/parsed.json
-# 1 プラットフォームの PR チェック
-node sync/ds-sync.mjs pr-check --platform react-native --dir ../mnoritake-ds-reactNative
-# 差分を起こして反応を見る 12 場面と、ずれ方の 26 パターン（React と RN の依存を入れてから）
+# 1 プラットフォームの PR チェック。基準（report と snapshot）はベースブランチのコミットから読む
+node sync/ds-sync.mjs pr-check --platform react-native --dir ../mnoritake-ds-reactNative --baseline-ref origin/main
+# テンプレートを実行して記録する仕組みの単体テスト（fixture）
+node sync/test/run-templates.mjs
+# 差分を起こして反応を見る 12 場面と、ずれ方のパターン（React と RN の依存を入れてから）
 node sync/test/scenarios.mjs --swift ../mnoritake-ds-swift --rn ../mnoritake-ds-reactNative
 node sync/test/patterns.mjs --rn ../mnoritake-ds-reactNative
 # Swift: symbol graph の読み取り（どこでも）と、コードを書き換えるパターン（macOS で swift があるときだけ）
@@ -116,10 +149,13 @@ FIGMA_TOKEN=... node sync/ds-sync.mjs snapshot --repo swift=../mnoritake-ds-swif
 
 ## 限界
 
-- **検出しないもの**：Figma の子レイヤー名の変更（テンプレートの `findInstance` が名前で探す層）、プロパティの既定値の変更、インスタンス入れ替えの候補の変更。
-- 必須の引数（`code_required_missing`）：テンプレートの引数を全部読めないとき（`{...props}` の展開、属性以外を差し込む `${…}`、Swift でラベルなしの差し込み）は判定しません。`renderProp` で渡す引数は、値が `false`・空文字・`undefined`・`null` になりうるとき（`getBoolean` の値や、対応表にそれらを含む `getEnum`・`getBoolean`）は「渡していない」と数えます。renderProp はそうした値の prop を出さないためです。`getString` の値は、空文字になることがあっても「渡している」と数えます。`${cond ? figma.code\`a="…"\` : ""}` のように条件付きでしか渡さない引数は「渡していない」と数えます。Swift は init の宣言（`declarationFragments`）が入った symbol graph が要るので、それより古い `api/PulseDS.symbols.json` では判定しません。
+- **検出しないもの**：Figma の子レイヤー名の変更（テンプレートの `findInstance` が名前で探す層）、プロパティの既定値の変更、インスタンス入れ替えの候補の変更、出したコード例の型（`tsc`・`swift build` はかけない。比べるのは名前と値だけ）、テンプレートが書いた式の中身（`onPress={() => {}}` のような値は「何かを渡している」とだけ数える）。
+- **子レイヤーに左右される出力**：ds-sync は部品のレイヤー構造を持っていないので、`findLayers`・`findConnectedInstances` は「見つからない」、`figma.properties.children([…])` は「名前ごとに接続済みのインスタンスが 1 つある」、`findInstance`・`findText` は「ある」として実行します。子レイヤーの有無で変わる出力の違いは見ません（report の `run.warnings` に残ります）。
+- **状態**：INSTANCE_SWAP は代表の 1 つ（Code Connect のあるインスタンス）だけで、「空」や「Code Connect の無いインスタンス」では回しません。ペアワイズで回した部品は、3 つ以上の property が特定の組み合わせのときだけ起きる違いを見落とすことがあります（`DS_SYNC_STATE_LIMIT` で上限を上げると全組み合わせで回せます。今の main では全組み合わせと結果が同じことを確かめています）。
+- 必須の引数（`code_required_missing`）：`{...props}` の展開（オブジェクトリテラルの展開は中身を読みます）や Swift の後置クロージャがある状態は判定しません。`prop={undefined}`・`nil` は「渡していない」と数えます。`label="${…}"` のように直接書いた属性は、空文字でも「渡している」と数えます。Swift は init の宣言（`declarationFragments`）が入った symbol graph が要るので、それより古い `api/PulseDS.symbols.json` では判定しません。
+- **モックで仕様を推定した点**（Figma 側の実行系が公開されていないもの）：`figma.code` に埋め込んだ `undefined`・`null`・`false` は何も出さない（ドキュメントの `${showIcon ? iconSnippet : null}` から。`false` を埋め込んだときは `run.warnings` に残す）／数値と `true` は文字列にする／対応表に無い値の `getEnum`・`getBoolean` は `undefined`／Figma に無い property や種類の違う読み方は ErrorHandle（`PROPERTY_NOT_FOUND`・`PROPERTY_TYPE_MISMATCH`）を返す／`getSlot` の結果は SLOT の区切り 1 つと `connectedInstances`／入れ子のインスタンスの `executeTemplate()` は INSTANCE の区切り 1 つと空の `metadata.props`／`figma.helpers.react.renderProp` などは CLI の `_fcc_renderReactProp` などに対応（名前の対応は CLI の命名からの推定）。`figma.value`・`figma.helpers.swift/kotlin.renderChildren`・選択中のインスタンスの `executeTemplate()` はモックに無く、使うと `template_error` になります。
 - SwiftUI：引数の型を enum から `String` などに変えると、値は確かめられなくなります（引数名の照合は効きます）。Swift のコードがコンパイルできない PR では symbol graph が作れないので、その PR のチェックは失敗します。main の `api/PulseDS.symbols.json` がまだ無いあいだは、照合は「参考: コード側の API は確かめていない」になります。
-- React のテンプレートのうち 6 本（FormBox→Form、Panel→Section、MenuItem→MenuDescription）は、部品名と別の要素を出しているので props の型を読みません。残り 91 本と RN の 5 本は型まで、SwiftUI の 129 本は引数と enum の case まで確かめます。
+- React のテンプレートのうち 5 本（FormBox→Form、Panel→Section）は、部品名と別の要素を出しているので props の型と比べません（参考に `code_not_compared` を出します）。InputField のように状態で要素が変わる（`<Input>`）ものは、部品名と同じ要素を出した状態だけで比べます。
 - プロパティは Figma のファイルの**今の**状態から読みます。公開した後にさらに編集していると、その未公開の編集も照合に入ります。
 - アイコン（287 種 × 6 サイズ）はプロパティが無いので照合の対象外です。
 - GitHub は、リポジトリに 60 日動きが無いと定期実行を止めます。照合結果が変わるたびに ds-sync が commit するので普段は問題ありませんが、長く何も変わらない時期は注意が要ります。

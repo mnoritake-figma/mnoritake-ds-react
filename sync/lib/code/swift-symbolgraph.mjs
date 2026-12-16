@@ -101,6 +101,13 @@ function defaultsOf(fragments) {
   });
 }
 
+/** The parameter's type is a function type: `->` at the top level of the type after the colon. */
+function isClosure(fragments) {
+  const text = (fragments ?? []).map((f) => f.spelling ?? "").join("");
+  const type = text.slice(text.indexOf(":") + 1).split("=")[0];
+  return type.includes("->");
+}
+
 function enumCases(g, e) {
   if (e?.kind !== "swift.enum") return null;
   const cases = g.children(e.path, "swift.enum.case").map((c) => c.path.at(-1).replace(/\(.*$/, ""));
@@ -131,6 +138,7 @@ export function readSwiftSymbolGraph(repoDir, targets, platform) {
       continue;
     }
     const props = {};
+    const info = {};
     // One signature per public init: the labels it takes and the ones without a default value.
     // Unlabelled parameters without a default are counted, since a template passes them by position.
     let signatures = [];
@@ -144,17 +152,21 @@ export function readSwiftSymbolGraph(repoDir, targets, platform) {
           params: labels.filter(Boolean),
           required: labels.filter((l, i) => l && !defaults[i]),
           requiredPositional: labels.filter((l, i) => !l && !defaults[i]).length,
+          own: labels.filter(Boolean),
         });
       }
       labels.forEach((label, i) => {
         if (!label) return; // unlabelled argument: nothing for a template to name
+        // A closure (`action: @escaping () -> Void`, `(() -> Void)?`) is a callback.
+        const fn = isClosure(params[i]?.declarationFragments);
+        info[label] = info[label] ? { own: true, function: info[label].function && fn } : { own: true, function: fn };
         const values = enumCases(g, resolve(g, singleType(params[i]?.declarationFragments, ":")));
         if (!(label in props)) props[label] = values;
         else if (props[label] && values) props[label] = new Set([...props[label], ...values]);
         else props[label] = null;
       });
     }
-    out[t.id] = { status: "ok", props, indexed: false, ...(signatures ? { signatures } : {}) };
+    out[t.id] = { status: "ok", props, info, indexed: false, ...(signatures ? { signatures } : {}) };
   }
   return out;
 }

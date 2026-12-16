@@ -47,11 +47,18 @@ function workCopy(mutate) {
   return dir;
 }
 
-const run = (snapshot, dir) => checkPlatform({ snapshot, manifest: buildManifest({ repoDir: dir, platform }) });
+let reactBase;
+const reactBaseline = () =>
+  (reactBase ??= checkPlatform({ snapshot: base, manifest: buildManifest({ repoDir: reactDir, platform: config.platforms.find((p) => p.id === "react"), snapshot: base }) }));
+const run = (snapshot, dir) => checkPlatform({ snapshot, manifest: buildManifest({ repoDir: dir, platform, snapshot }) });
 const baselineDir = workCopy();
 const baseline = run(base, baselineDir);
-const kinds = (r, id) => (r.results[id]?.issues ?? []).map((i) => i.kind);
+// main already has differences of its own (code-only props …); a pattern counts what it adds,
+// the way the PR gate does.
+const freshIssues = (r, id) => regressions(baseline, r).find((x) => x.id === id)?.issues ?? [];
+const kinds = (r, id) => freshIssues(r, id).map((i) => i.kind);
 const notes = (r, id) => (r.results[id]?.notes ?? []).map((i) => i.kind);
+const unchanged = (r, id) => r.results[id]?.status === baseline.results[id]?.status && !freshIssues(r, id).length;
 
 const rows = [];
 async function pattern(group, name, expect, fn) {
@@ -134,7 +141,7 @@ await pattern("Figma", "部品名だけ変わった", "照合は一致のまま�
   const s = clone(base);
   s.components[TAG] = { ...makeComponent({ name: "Chip", properties: Object.fromEntries(Object.entries(base.components[TAG].props).map(([n, p]) => [n, { name: n, type: p.type, variantOptions: p.options }])) }), published: true };
   const r = run(s, baselineDir);
-  return { ok: r.results[TAG]?.status === "in_sync" && diffSnapshots(base, s).changed.includes(TAG), detail: r.results[TAG]?.status };
+  return { ok: unchanged(r, TAG) && diffSnapshots(base, s).changed.includes(TAG), detail: `${r.results[TAG]?.status} ${kinds(r, TAG).join(",")}` };
 });
 await pattern("Figma", "値の並び順だけ変わった", "変化なし", () => {
   const s = clone(base);
@@ -145,7 +152,7 @@ await pattern("Figma", "部品を非公開にした（ファイルには残る�
   const s = clone(base);
   s.components[TAG] = { ...s.components[TAG], published: false };
   const r = run(s, baselineDir);
-  return { ok: r.results[TAG]?.status === "in_sync" && r.results[TAG]?.unpublished === true, detail: JSON.stringify({ s: r.results[TAG]?.status, u: r.results[TAG]?.unpublished }) };
+  return { ok: unchanged(r, TAG) && r.results[TAG]?.unpublished === true, detail: JSON.stringify({ s: r.results[TAG]?.status, u: r.results[TAG]?.unpublished }) };
 });
 
 // ---------- コード側が変わる ----------
@@ -165,7 +172,7 @@ await pattern("コード", "コンポーネントの値を減らした（warning
 await pattern("コード", "コンポーネントに値を足した（コードが先行）", "参考として見える（要対応にはしない）", () => {
   const dir = workCopy(({ replace }) => replace("src/components/Tag.tsx", ' | "warning";', ' | "warning" | "info";'));
   const r = run(base, dir);
-  return { ok: r.results[TAG]?.status === "in_sync" && notes(r, TAG).includes("code_value_extra"), detail: `${r.results[TAG]?.status} notes=${notes(r, TAG)}` };
+  return { ok: unchanged(r, TAG) && notes(r, TAG).includes("code_value_extra"), detail: `${kinds(r, TAG).join(",") || "増えた不一致なし"} notes=${notes(r, TAG)}` };
 });
 await pattern("コード", "コンポーネントに省略できない prop を足した（テンプレートは渡していない）", "要対応: code_required_missing", () => {
   const dir = workCopy(({ replace }) => replace("src/components/Tag.tsx", "  children: ReactNode;\n", '  children: ReactNode;\n  size: "small" | "medium";\n'));
@@ -177,24 +184,56 @@ await pattern("コード", "children が必須なのに、テンプレートが�
   const r = run(base, dir);
   return { ok: kinds(r, TAG).includes("code_required_missing"), detail: kinds(r, TAG).join(",") || "検出なし" };
 });
-await pattern("コード", "必須の prop を条件付きでしか渡していない", "要対応: code_required_missing", () => {
+await pattern("コード", "必須の prop を条件付きでしか渡していない（Variant が Secondary のときだけ）", "要対応: code_required_missing（Variant=Primary のとき）", () => {
+  const dir = workCopy(({ replace }) => {
+    replace("src/components/Tag.tsx", "  scheme?: TagScheme;", "  scheme: TagScheme;");
+    replace("code-connect/Tag.figma.ts", '${rp("scheme", scheme)}', '${variant === "secondary" ? figma.code`scheme="${scheme}"` : ""}');
+  });
+  const r = run(base, dir);
+  const i = freshIssues(r, TAG).find((x) => x.kind === "code_required_missing" && x.prop === "scheme");
+  return { ok: !!i && JSON.stringify(i.when) === JSON.stringify({ any: { Variant: ["Primary"] } }), detail: i ? JSON.stringify(i.when) : kinds(r, TAG).join(",") || "検出なし" };
+});
+await pattern("コード", "必須の prop を、いつも真になる条件で渡している（値を見れば常に渡している）", "一致のまま（誤検知しない）", () => {
   const dir = workCopy(({ replace }) => {
     replace("src/components/Tag.tsx", "  scheme?: TagScheme;", "  scheme: TagScheme;");
     replace("code-connect/Tag.figma.ts", '${rp("scheme", scheme)}', '${scheme ? figma.code`scheme="${scheme}"` : ""}');
   });
   const r = run(base, dir);
-  return { ok: kinds(r, TAG).includes("code_required_missing"), detail: kinds(r, TAG).join(",") || "検出なし" };
+  return { ok: unchanged(r, TAG), detail: `${r.results[TAG]?.status} ${kinds(r, TAG).join(",") || "増えた不一致なし"}` };
 });
 await pattern("コード", "必須の prop を、false・undefined になりうる値の renderProp で渡している", "要対応: code_required_missing（renderProp で消える）", () => {
   const dir = workCopy(({ replace }) => replace("src/components/Tag.tsx", "  onRemove?: () => void;", "  onRemove: () => void;"));
   const r = run(base, dir);
-  const i = (r.results[TAG]?.issues ?? []).find((x) => x.kind === "code_required_missing");
-  return { ok: !!i && i.vanishing?.includes("onRemove"), detail: i ? `props=${i.props} vanishing=${i.vanishing}` : kinds(r, TAG).join(",") || "検出なし" };
+  const i = freshIssues(r, TAG).find((x) => x.kind === "code_required_missing" && x.prop === "onRemove");
+  return { ok: !!i && i.sometimes === true && JSON.stringify(i.when) === JSON.stringify({ any: { Removable: ["false"] } }), detail: i ? `prop=${i.prop} when=${JSON.stringify(i.when)}` : kinds(r, TAG).join(",") || "検出なし" };
 });
 await pattern("コード", "prop を必須にしたが、テンプレートはいつも渡している", "一致のまま（誤検知しない）", () => {
   const dir = workCopy(({ replace }) => replace("src/components/Tag.tsx", "  scheme?: TagScheme;", "  scheme: TagScheme;"));
   const r = run(base, dir);
-  return { ok: r.results[TAG]?.status === "in_sync", detail: `${r.results[TAG]?.status} ${kinds(r, TAG).join(",")}` };
+  return { ok: unchanged(r, TAG), detail: `${r.results[TAG]?.status} ${kinds(r, TAG).join(",") || "増えた不一致なし"}` };
+});
+await pattern("コード", "コンポーネントに prop を足した（テンプレートは渡していない）", "要対応: code_prop_unmapped", () => {
+  const dir = workCopy(({ replace }) => replace("src/components/Tag.tsx", "  variant?: TagVariant;\n", '  variant?: TagVariant;\n  size?: "small" | "medium";\n'));
+  const r = run(base, dir);
+  const i = freshIssues(r, TAG).find((x) => x.kind === "code_prop_unmapped");
+  return { ok: i?.prop === "size", detail: kinds(r, TAG).join(",") || "検出なし" };
+});
+await pattern("コード", "コンポーネントにコールバックを足した（onLongPress）", "一致のまま（関数型は自動で除き、参考に残す）", () => {
+  const dir = workCopy(({ replace }) => replace("src/components/Tag.tsx", "  onRemove?: () => void;\n", "  onRemove?: () => void;\n  onLongPress?: () => void;\n"));
+  const r = run(base, dir);
+  const skipped = (r.results[TAG]?.notes ?? []).find((n) => n.kind === "code_prop_function_skipped")?.props ?? [];
+  return { ok: unchanged(r, TAG) && skipped.includes("onLongPress"), detail: `${kinds(r, TAG).join(",") || "増えた不一致なし"} 除外=${skipped}` };
+});
+await pattern("許容リスト", "コードにしか無い prop を許容リストの $code に書いた", "一致のまま（許容に区分と理由が残る）", () => {
+  const dir = workCopy(({ replace, file }) => {
+    replace("src/components/Tag.tsx", "  variant?: TagVariant;\n", '  variant?: TagVariant;\n  testID?: string;\n');
+    const allow = JSON.parse(fs.readFileSync(file("ds-sync.allow.json"), "utf8"));
+    allow.Tag.$code = { testID: { category: "code-only", reason: "テスト用の ID" } };
+    fs.writeFileSync(file("ds-sync.allow.json"), JSON.stringify(allow));
+  });
+  const r = run(base, dir);
+  const a = (r.results[TAG]?.allowed ?? []).find((x) => x.side === "code");
+  return { ok: unchanged(r, TAG) && a?.prop === "testID" && a?.category === "code-only", detail: JSON.stringify(a ?? kinds(r, TAG)) };
 });
 await pattern("コード", "コンポーネントのファイルを消した・移した", "要対応: source_missing", () => {
   const dir = workCopy(({ file }) => fs.renameSync(file("src/components/Tag.tsx"), file("src/components/Chip.tsx")));
@@ -242,12 +281,12 @@ await pattern("コード", "React: Button の prop 名を変えた（型が入�
   if (!text.includes(from)) throw new Error("pattern setup: Button props changed shape");
   fs.writeFileSync(f, text.replace(from, from.replace("  variant?:", "  tone?:")));
   const react = config.platforms.find((p) => p.id === "react");
-  const r = checkPlatform({ snapshot: base, manifest: buildManifest({ repoDir: dir, platform: react }) });
-  const k = (r.results[BUTTON]?.issues ?? []).map((i) => i.kind);
+  const r = checkPlatform({ snapshot: base, manifest: buildManifest({ repoDir: dir, platform: react, snapshot: base }) });
+  const k = regressions(reactBaseline(), r).find((x) => x.id === BUTTON)?.issues.map((i) => i.kind) ?? [];
   return { ok: k.includes("code_prop_missing"), detail: k.join(",") || `検出なし ${JSON.stringify(r.results[BUTTON]?.notes ?? [])}` };
 });
 
-await pattern("コード", "React: PaginationPage の current を必須にした（State が Default だと false で消える）", "要対応: code_required_missing", () => {
+await pattern("コード", "React: PaginationPage の current を必須にした（State が Default・Hover だと false で消える）", "要対応: code_required_missing", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ds-pattern-react-"));
   for (const e of ["src", "figma.config.json", "tsconfig.json", "package.json", "docs"]) fs.cpSync(path.join(reactDir, e), path.join(dir, e), { recursive: true });
   if (fs.existsSync(path.join(reactDir, "node_modules"))) fs.symlinkSync(path.join(reactDir, "node_modules"), path.join(dir, "node_modules"));
@@ -256,15 +295,16 @@ await pattern("コード", "React: PaginationPage の current を必須にした
   if (!text.includes("current?: boolean")) throw new Error("pattern setup: PaginationPage props changed shape");
   fs.writeFileSync(f, text.replace("current?: boolean", "current: boolean"));
   const react = config.platforms.find((p) => p.id === "react");
-  const r = checkPlatform({ snapshot: base, manifest: buildManifest({ repoDir: dir, platform: react }) });
-  const hit = Object.values(r.results).find((x) => (x.issues ?? []).some((i) => i.kind === "code_required_missing" && i.props.includes("current")));
-  return { ok: !!hit, detail: hit ? `${hit.name}: code_required_missing` : "検出なし" };
+  const r = checkPlatform({ snapshot: base, manifest: buildManifest({ repoDir: dir, platform: react, snapshot: base }) });
+  const hit = regressions(reactBaseline(), r).find((x) => x.issues.some((i) => i.kind === "code_required_missing" && i.prop === "current"));
+  const i = hit?.issues.find((x) => x.prop === "current");
+  return { ok: !!hit && JSON.stringify(i.when) === JSON.stringify({ any: { State: ["Default", "Hover"] } }), detail: hit ? `${hit.name}: ${JSON.stringify(i.when)}` : "検出なし" };
 });
 
 await pattern("コード", "換算型の対応（Platform を見て padding を決める）では「コードが先行」を出さない", "Card Grid Reviews に参考なし、Tooltip にはあり", () => {
   const react = config.platforms.find((p) => p.id === "react");
-  const r = checkPlatform({ snapshot: base, manifest: buildManifest({ repoDir: reactDir, platform: react }) });
-  const cardGrid = notes(r, "7:1889");
+  const r = checkPlatform({ snapshot: base, manifest: buildManifest({ repoDir: reactDir, platform: react, snapshot: base }) });
+  const cardGrid = notes(r, "7:1889").filter((k) => k === "code_value_extra");
   const tooltip = notes(r, "7:931");
   return { ok: cardGrid.length === 0 && tooltip.includes("code_value_extra"), detail: `Card Grid Reviews=${cardGrid.join(",") || "なし"} / Tooltip=${tooltip.join(",") || "なし"}` };
 });
@@ -299,12 +339,13 @@ for (const r of rows) {
   console.log(`${r.ok ? "検出 " : "穴   "} ${r.name.padEnd(width)}  期待: ${r.expect}  結果: ${r.detail ?? ""}`);
 }
 console.log(`
-[検出しないもの（既知の限界）]
+[検出しないもの（既知の限界。README の「限界」）]
 - Figma の子レイヤー名の変更（テンプレートの findInstance / findText が名前で探す層）: スナップショットに子の名前を持っていない
+- 子レイヤーの有無で変わる出力（findLayers / findConnectedInstances は「見つからない」として実行する）
 - プロパティの既定値の変更: 見た目の調整で反応しないよう、わざと比べていない
 - インスタンス入れ替えの候補（preferred values）の変更: 比べていない
-- SwiftUI のコードの中身: リンク先のファイルの有無だけ見る（Swift の型は読まない）
-- テンプレートが部品名と別の要素を出している 6 本（FormBox→Form、Panel→Section など）: props の型は読まない
+- 出したコード例の型（tsc / swift build はかけない。比べるのは名前と値だけ）
+- テンプレートが部品名と別の要素を出している 5 本（FormBox→Form、Panel→Section）: props の型とは比べない
 - 公開した後の未公開の編集: ファイルの今の状態を読むので、照合に入る`);
 
 const holes = rows.filter((r) => !r.ok);
