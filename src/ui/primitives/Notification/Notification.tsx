@@ -6,8 +6,9 @@ import "./notification.css";
 
 type NotificationVariant = "message" | "alert";
 
-// TODO: notification still needs an onDismiss handler or something
 export type NotificationProps = React.ComponentPropsWithoutRef<"div"> & {
+  /** Called when the dismiss button is pressed. Required. */
+  onDismiss: () => void;
   isDismissible?: boolean;
   icon?: ReactNode;
   variant?: NotificationVariant;
@@ -18,6 +19,7 @@ export function Notification({
   isDismissible,
   icon,
   variant = "message",
+  onDismiss,
   ...props
 }: NotificationProps) {
   const classNames = clsx(
@@ -35,6 +37,7 @@ export function Notification({
             size="small"
             variant="danger-subtle"
             aria-label="Dismiss notification"
+            onPress={onDismiss}
           >
             <IconX />
           </DestructiveIconButton>
@@ -43,6 +46,7 @@ export function Notification({
             size="small"
             variant="subtle"
             aria-label="Dismiss notification"
+            onPress={onDismiss}
           >
             <IconX />
           </IconButton>

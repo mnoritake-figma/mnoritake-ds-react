@@ -26,7 +26,7 @@ export const StoryAvatar: StoryObj<
         initials="JA"
         size="small"
       />
-      <Avatar src={props["[image]"] ? placeholder : undefined} initials="JA" />
+      <Avatar size="medium" src={props["[image]"] ? placeholder : undefined} initials="JA" />
       <Avatar
         src={props["[image]"] ? placeholder : undefined}
         initials="JA"
@@ -82,12 +82,12 @@ export const StoryAvatarGroup: StoryObj<typeof AvatarGroup> = {
   },
   render: (args) => (
     <AvatarGroup {...args}>
-      <Avatar initials="JA" />
-      <Avatar src={placeholder} />
-      <Avatar initials="LO" />
-      <Avatar src={placeholder} />
-      <Avatar initials="WM" />
-      <Avatar src={placeholder} />
+      <Avatar size="medium" initials="JA" />
+      <Avatar size="medium" src={placeholder} />
+      <Avatar size="medium" initials="LO" />
+      <Avatar size="medium" src={placeholder} />
+      <Avatar size="medium" initials="WM" />
+      <Avatar size="medium" src={placeholder} />
     </AvatarGroup>
   ),
 };

@@ -118,7 +118,7 @@ export function HeaderAuth() {
                     <Flex alignSecondary="center" gap="200" direction="column">
                       <FlexItem>
                         <Flex alignPrimary="center">
-                          <Avatar
+                          <Avatar size="medium"
                             src={user.avatar}
                             initials={user.name.charAt(0)}
                           />
@@ -154,14 +154,14 @@ export function HeaderAuth() {
             {user ? (
               <MenuTrigger>
                 <AnchorOrButton className={clsx("header-auth-avatar-button")}>
-                  <Avatar src={user.avatar} initials={user.name.charAt(0)} />
+                  <Avatar size="medium" src={user.avatar} initials={user.name.charAt(0)} />
                   <IconChevronDown />
                 </AnchorOrButton>
                 <MenuPopover placement="bottom right">
                   <Menu>
                     <MenuItem>
                       <AvatarBlock title={user.name} description="View profile">
-                        <Avatar
+                        <Avatar size="medium"
                           src={user.avatar}
                           initials={user.name.charAt(0)}
                         />

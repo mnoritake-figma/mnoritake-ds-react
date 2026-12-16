@@ -43,15 +43,17 @@ function renderInitialsAndImage({
   );
 }
 
-export type AvatarProps = SharedAvatarProps &
-  React.ComponentPropsWithoutRef<"span">;
+export type AvatarProps = Omit<SharedAvatarProps, "size"> & {
+  /** Avatar size. Required (no implicit default). */
+  size: NonNullable<SharedAvatarProps["size"]>;
+} & React.ComponentPropsWithoutRef<"span">;
 export function Avatar({
   className,
   src = null,
   square = false,
   initials,
   alt = "",
-  size = "medium",
+  size,
   ...props
 }: AvatarProps) {
   const classNames = clsx(
