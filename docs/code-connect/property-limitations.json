@@ -631,5 +631,8 @@
         "reason": "表示する行数の制限。Figma のテキスト部品には無い"
       }
     }
+  },
+  "Tagg": {
+    "State": "Hover is an interaction state controlled by CSS."
   }
 }
