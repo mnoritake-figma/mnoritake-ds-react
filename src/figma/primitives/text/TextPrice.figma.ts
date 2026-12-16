@@ -6,7 +6,7 @@ import figma from "figma"
 
 const label = figma.selectedInstance.getBoolean("Has Label") ? figma.selectedInstance.getString("Label") : undefined
 const size = figma.selectedInstance.getEnum("Size", {"Large": "large", "Small": "small"})
-const currency = figma.selectedInstance.getString("Currency")
+const currency = size === "small" ? undefined : figma.selectedInstance.getString("Currency")
 const price = figma.selectedInstance.getString("Price")
 
 export default {
