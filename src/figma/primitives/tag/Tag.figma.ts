@@ -18,12 +18,12 @@ const scheme = figma.selectedInstance.getEnum("Scheme", {"Brand": "brand", "Neut
 export default {
   id: "Tag",
   imports: ['import { Tag } from "primitives";'],
-  example: figma.code`<Tag
+  example: figma.code`<Tagg
       ${rp("onRemove", onRemove)}
       ${rp("variant", variant)}
       ${rp("scheme", scheme)}
     >
       ${label}
-    </Tag>`,
+    </Tagg>`,
   metadata: { nestable: true },
 };
