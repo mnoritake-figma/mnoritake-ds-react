@@ -1,14 +1,14 @@
 {
   "snapshotSource": "rest",
-  "snapshotFetchedAt": "2026-12-16T09:49:44.651Z",
+  "snapshotFetchedAt": "2026-12-16T09:54:29.208Z",
   "platforms": {
     "react": {
       "platform": "react",
       "label": "React",
       "counts": {
-        "in_sync": 83,
-        "drift": 14,
-        "unmapped": 32,
+        "in_sync": 97,
+        "drift": 0,
+        "unmapped": 41,
         "orphan": 0
       },
       "iconConnections": 1722,
@@ -388,7 +388,7 @@
               "prop": "align",
               "side": "code",
               "category": "code-only",
-              "reason": "中身の揃え（start / center / end）。Figma の Card には揃えの property が無い"
+              "reason": "コードの CSS では揃えが見た目に効かない（.card-content の align-items を変えるが、子要素が .card-content > * { width: 100% } で幅いっぱいになるため）。Figma に property を足しても見た目と結び付けられない"
             },
             {
               "prop": "interactionProps",
@@ -424,30 +424,11 @@
         },
         "5:14703": {
           "name": "Product Info Card",
-          "status": "drift",
+          "status": "in_sync",
           "unpublished": true,
           "template": "src/figma/compositions/card/ProductInfoCard.figma.ts",
           "component": "ProductInfoCard",
-          "issues": [
-            {
-              "kind": "missing_prop",
-              "prop": "Text",
-              "layer": "Text",
-              "component": "Line Clamp=None, Line Height=Body"
-            },
-            {
-              "kind": "missing_prop",
-              "prop": "Text",
-              "layer": "Text Strong",
-              "component": "Line Clamp=None"
-            },
-            {
-              "kind": "missing_prop",
-              "prop": "Text",
-              "layer": "Text Small",
-              "component": "Line Clamp=None, Line Height=Body"
-            }
-          ],
+          "issues": [],
           "allowed": [
             {
               "prop": "Body",
@@ -465,21 +446,14 @@
               "Text Small: slot（Body）の既定の中身にしか無いレイヤーを、見つかるものとして実行した"
             ]
           },
-          "fingerprint": "6a44924ab8fd074a"
+          "fingerprint": null
         },
         "5:14712": {
           "name": "Testimonial Card",
-          "status": "drift",
+          "status": "in_sync",
           "template": "src/figma/compositions/card/TestimonialCard.figma.ts",
           "component": "TestimonialCard",
-          "issues": [
-            {
-              "kind": "missing_prop",
-              "prop": "Text",
-              "layer": "Text Heading",
-              "component": "Line Clamp=None"
-            }
-          ],
+          "issues": [],
           "allowed": [],
           "run": {
             "mode": "all",
@@ -487,27 +461,14 @@
             "total": 2,
             "failed": 0
           },
-          "fingerprint": "6f5280d6c3119f80"
+          "fingerprint": null
         },
         "5:14721": {
           "name": "Stats Card",
-          "status": "drift",
+          "status": "in_sync",
           "template": "src/figma/compositions/card/StatsCard.figma.ts",
           "component": "StatsCard",
-          "issues": [
-            {
-              "kind": "missing_prop",
-              "prop": "Text",
-              "layer": "Text",
-              "component": "Line Clamp=None, Line Height=Body"
-            },
-            {
-              "kind": "missing_prop",
-              "prop": "Text",
-              "layer": "Text Heading",
-              "component": "Line Clamp=None"
-            }
-          ],
+          "issues": [],
           "allowed": [],
           "notes": [
             {
@@ -522,27 +483,14 @@
             "total": 1,
             "failed": 0
           },
-          "fingerprint": "c46b06692859f88c"
+          "fingerprint": null
         },
         "5:14729": {
           "name": "Review Card",
-          "status": "drift",
+          "status": "in_sync",
           "template": "src/figma/compositions/card/ReviewCard.figma.ts",
           "component": "ReviewCard",
-          "issues": [
-            {
-              "kind": "missing_prop",
-              "prop": "Text",
-              "layer": "Text Heading",
-              "component": "Line Clamp=None"
-            },
-            {
-              "kind": "missing_prop",
-              "prop": "Text",
-              "layer": "Text",
-              "component": "Line Clamp=None, Line Height=Body"
-            }
-          ],
+          "issues": [],
           "allowed": [],
           "run": {
             "mode": "all",
@@ -550,21 +498,14 @@
             "total": 1,
             "failed": 0
           },
-          "fingerprint": "e31e9ab3b9396630"
+          "fingerprint": null
         },
         "5:14752": {
           "name": "Pricing Card",
-          "status": "drift",
+          "status": "in_sync",
           "template": "src/figma/compositions/card/PricingCard.figma.ts",
           "component": "PricingCard",
-          "issues": [
-            {
-              "kind": "missing_prop",
-              "prop": "Text",
-              "layer": "Text Heading",
-              "component": "Line Clamp=None"
-            }
-          ],
+          "issues": [],
           "allowed": [
             {
               "prop": "Device",
@@ -592,7 +533,7 @@
             "total": 72,
             "failed": 0
           },
-          "fingerprint": "2b2fa077228d2750"
+          "fingerprint": null
         },
         "5:14867": {
           "name": "Card (Slot)",
@@ -859,38 +800,8 @@
         },
         "7:116": {
           "name": "Line Clamp=None",
-          "status": "drift",
-          "template": "src/figma/primitives/menu/MenuHeading.figma.ts",
-          "component": "MenuHeading",
-          "issues": [
-            {
-              "kind": "component_renamed",
-              "from": "Menu Heading",
-              "to": "Line Clamp=None"
-            },
-            {
-              "kind": "stale_allow",
-              "side": "key",
-              "prop": "Menu Heading",
-              "renamedTo": "Line Clamp=None",
-              "file": "docs/code-connect/property-limitations.json"
-            }
-          ],
-          "allowed": [
-            {
-              "prop": "lineClamp",
-              "side": "code",
-              "category": "code-only",
-              "reason": "表示する行数の制限。Figma のテキスト部品には無い"
-            }
-          ],
-          "run": {
-            "mode": "all",
-            "states": 1,
-            "total": 1,
-            "failed": 0
-          },
-          "fingerprint": "983dbdc0a3403065"
+          "status": "unmapped",
+          "issues": []
         },
         "7:119": {
           "name": "Menu Separator",
@@ -1389,48 +1300,8 @@
         },
         "7:880": {
           "name": "Line Clamp=None, Line Height=Body",
-          "status": "drift",
-          "template": "src/figma/primitives/text/TextSmall.figma.ts",
-          "component": "TextSmall",
-          "issues": [
-            {
-              "kind": "component_renamed",
-              "from": "Text Small",
-              "to": "Line Clamp=None, Line Height=Body"
-            },
-            {
-              "kind": "stale_allow",
-              "side": "key",
-              "prop": "Text Small",
-              "renamedTo": "Line Clamp=None, Line Height=Body",
-              "file": "docs/code-connect/property-limitations.json"
-            },
-            {
-              "kind": "missing_prop",
-              "prop": "Text"
-            }
-          ],
-          "allowed": [
-            {
-              "prop": "lineClamp",
-              "side": "code",
-              "category": "code-only",
-              "reason": "表示する行数の制限。Figma のテキスト部品には無い"
-            },
-            {
-              "prop": "lineHeight",
-              "side": "code",
-              "category": "code-only",
-              "reason": "行の高さの上書き。Figma のテキスト部品はスタイルで決めている"
-            }
-          ],
-          "run": {
-            "mode": "all",
-            "states": 1,
-            "total": 1,
-            "failed": 0
-          },
-          "fingerprint": "f1655dbe16bdc0c5"
+          "status": "unmapped",
+          "issues": []
         },
         "7:882": {
           "name": "Text Code",
@@ -1449,42 +1320,8 @@
         },
         "7:884": {
           "name": "Line Clamp=None",
-          "status": "drift",
-          "template": "src/figma/primitives/text/TextStrong.figma.ts",
-          "component": "TextStrong",
-          "issues": [
-            {
-              "kind": "component_renamed",
-              "from": "Text Strong",
-              "to": "Line Clamp=None"
-            },
-            {
-              "kind": "stale_allow",
-              "side": "key",
-              "prop": "Text Strong",
-              "renamedTo": "Line Clamp=None",
-              "file": "docs/code-connect/property-limitations.json"
-            },
-            {
-              "kind": "missing_prop",
-              "prop": "Text"
-            }
-          ],
-          "allowed": [
-            {
-              "prop": "lineClamp",
-              "side": "code",
-              "category": "code-only",
-              "reason": "表示する行数の制限。Figma のテキスト部品には無い"
-            }
-          ],
-          "run": {
-            "mode": "all",
-            "states": 1,
-            "total": 1,
-            "failed": 0
-          },
-          "fingerprint": "4333b811c3b261d6"
+          "status": "unmapped",
+          "issues": []
         },
         "7:886": {
           "name": "Text Link",
@@ -1518,236 +1355,33 @@
         },
         "7:890": {
           "name": "Line Clamp=None, Line Height=Body",
-          "status": "drift",
-          "template": "src/figma/primitives/text/Text.figma.ts",
-          "component": "Text",
-          "issues": [
-            {
-              "kind": "component_renamed",
-              "from": "Text",
-              "to": "Line Clamp=None, Line Height=Body"
-            },
-            {
-              "kind": "missing_prop",
-              "prop": "Text"
-            }
-          ],
-          "allowed": [
-            {
-              "prop": "lineClamp",
-              "side": "code",
-              "category": "code-only",
-              "reason": "表示する行数の制限。Figma のテキスト部品には無い"
-            },
-            {
-              "prop": "lineHeight",
-              "side": "code",
-              "category": "code-only",
-              "reason": "行の高さの上書き。Figma のテキスト部品はスタイルで決めている"
-            }
-          ],
-          "run": {
-            "mode": "all",
-            "states": 1,
-            "total": 1,
-            "failed": 0
-          },
-          "fingerprint": "af5b481787f45ffe"
+          "status": "unmapped",
+          "issues": []
         },
         "7:892": {
           "name": "Line Clamp=None",
-          "status": "drift",
-          "template": "src/figma/primitives/text/TextSubheading.figma.ts",
-          "component": "TextSubheading",
-          "issues": [
-            {
-              "kind": "component_renamed",
-              "from": "Text Subheading",
-              "to": "Line Clamp=None"
-            },
-            {
-              "kind": "stale_allow",
-              "side": "key",
-              "prop": "Text Subheading",
-              "renamedTo": "Line Clamp=None",
-              "file": "docs/code-connect/property-limitations.json"
-            },
-            {
-              "kind": "missing_prop",
-              "prop": "Text"
-            }
-          ],
-          "allowed": [
-            {
-              "prop": "lineClamp",
-              "side": "code",
-              "category": "code-only",
-              "reason": "表示する行数の制限。Figma のテキスト部品には無い"
-            }
-          ],
-          "run": {
-            "mode": "all",
-            "states": 1,
-            "total": 1,
-            "failed": 0
-          },
-          "fingerprint": "2d762723cd4c75cd"
+          "status": "unmapped",
+          "issues": []
         },
         "7:894": {
           "name": "Line Clamp=None",
-          "status": "drift",
-          "template": "src/figma/primitives/text/TextHeading.figma.ts",
-          "component": "TextHeading",
-          "issues": [
-            {
-              "kind": "component_renamed",
-              "from": "Text Heading",
-              "to": "Line Clamp=None"
-            },
-            {
-              "kind": "stale_allow",
-              "side": "key",
-              "prop": "Text Heading",
-              "renamedTo": "Line Clamp=None",
-              "file": "docs/code-connect/property-limitations.json"
-            },
-            {
-              "kind": "missing_prop",
-              "prop": "Text"
-            }
-          ],
-          "allowed": [
-            {
-              "prop": "lineClamp",
-              "side": "code",
-              "category": "code-only",
-              "reason": "表示する行数の制限。Figma のテキスト部品には無い"
-            }
-          ],
-          "run": {
-            "mode": "all",
-            "states": 1,
-            "total": 1,
-            "failed": 0
-          },
-          "fingerprint": "f4ca8627dd42f5dd"
+          "status": "unmapped",
+          "issues": []
         },
         "7:896": {
           "name": "Line Clamp=None",
-          "status": "drift",
-          "template": "src/figma/primitives/text/TextSubtitle.figma.ts",
-          "component": "TextSubtitle",
-          "issues": [
-            {
-              "kind": "component_renamed",
-              "from": "Text Subtitle",
-              "to": "Line Clamp=None"
-            },
-            {
-              "kind": "stale_allow",
-              "side": "key",
-              "prop": "Text Subtitle",
-              "renamedTo": "Line Clamp=None",
-              "file": "docs/code-connect/property-limitations.json"
-            },
-            {
-              "kind": "missing_prop",
-              "prop": "Text"
-            }
-          ],
-          "allowed": [
-            {
-              "prop": "lineClamp",
-              "side": "code",
-              "category": "code-only",
-              "reason": "表示する行数の制限。Figma のテキスト部品には無い"
-            }
-          ],
-          "run": {
-            "mode": "all",
-            "states": 1,
-            "total": 1,
-            "failed": 0
-          },
-          "fingerprint": "62ba728170aba95f"
+          "status": "unmapped",
+          "issues": []
         },
         "7:898": {
           "name": "Line Clamp=None",
-          "status": "drift",
-          "template": "src/figma/primitives/text/TextTitlePage.figma.ts",
-          "component": "TextTitlePage",
-          "issues": [
-            {
-              "kind": "component_renamed",
-              "from": "Text Title Page",
-              "to": "Line Clamp=None"
-            },
-            {
-              "kind": "stale_allow",
-              "side": "key",
-              "prop": "Text Title Page",
-              "renamedTo": "Line Clamp=None",
-              "file": "docs/code-connect/property-limitations.json"
-            },
-            {
-              "kind": "missing_prop",
-              "prop": "Text"
-            }
-          ],
-          "allowed": [
-            {
-              "prop": "lineClamp",
-              "side": "code",
-              "category": "code-only",
-              "reason": "表示する行数の制限。Figma のテキスト部品には無い"
-            }
-          ],
-          "run": {
-            "mode": "all",
-            "states": 1,
-            "total": 1,
-            "failed": 0
-          },
-          "fingerprint": "052bb535eda2b739"
+          "status": "unmapped",
+          "issues": []
         },
         "7:900": {
           "name": "Line Clamp=None",
-          "status": "drift",
-          "template": "src/figma/primitives/text/TextTitleHero.figma.ts",
-          "component": "TextTitleHero",
-          "issues": [
-            {
-              "kind": "component_renamed",
-              "from": "Text Title Hero",
-              "to": "Line Clamp=None"
-            },
-            {
-              "kind": "stale_allow",
-              "side": "key",
-              "prop": "Text Title Hero",
-              "renamedTo": "Line Clamp=None",
-              "file": "docs/code-connect/property-limitations.json"
-            },
-            {
-              "kind": "missing_prop",
-              "prop": "Text"
-            }
-          ],
-          "allowed": [
-            {
-              "prop": "lineClamp",
-              "side": "code",
-              "category": "code-only",
-              "reason": "表示する行数の制限。Figma のテキスト部品には無い"
-            }
-          ],
-          "run": {
-            "mode": "all",
-            "states": 1,
-            "total": 1,
-            "failed": 0
-          },
-          "fingerprint": "36ef8ab8067075ba"
+          "status": "unmapped",
+          "issues": []
         },
         "7:902": {
           "name": "Text List Item",
@@ -1832,7 +1466,7 @@
               "prop": "singleLine",
               "side": "code",
               "category": "code-only",
-              "reason": "フォームの並べ方の指定。Figma の部品には無い"
+              "reason": "この 5 本の Figma の部品は常に縦並び（auto layout が縦で、並べ方の property も無い）。横並びは Form Newsletter だけで、そのテンプレートは singleLine を固定で出している"
             }
           ],
           "run": {
@@ -1854,7 +1488,7 @@
               "prop": "singleLine",
               "side": "code",
               "category": "code-only",
-              "reason": "フォームの並べ方の指定。Figma の部品には無い"
+              "reason": "この 5 本の Figma の部品は常に縦並び（auto layout が縦で、並べ方の property も無い）。横並びは Form Newsletter だけで、そのテンプレートは singleLine を固定で出している"
             }
           ],
           "run": {
@@ -1900,7 +1534,7 @@
               "prop": "singleLine",
               "side": "code",
               "category": "code-only",
-              "reason": "フォームの並べ方の指定。Figma の部品には無い"
+              "reason": "この 5 本の Figma の部品は常に縦並び（auto layout が縦で、並べ方の property も無い）。横並びは Form Newsletter だけで、そのテンプレートは singleLine を固定で出している"
             }
           ],
           "run": {
@@ -1922,7 +1556,7 @@
               "prop": "singleLine",
               "side": "code",
               "category": "code-only",
-              "reason": "フォームの並べ方の指定。Figma の部品には無い"
+              "reason": "この 5 本の Figma の部品は常に縦並び（auto layout が縦で、並べ方の property も無い）。横並びは Form Newsletter だけで、そのテンプレートは singleLine を固定で出している"
             }
           ],
           "run": {
@@ -1949,7 +1583,7 @@
               "prop": "singleLine",
               "side": "code",
               "category": "code-only",
-              "reason": "フォームの並べ方の指定。Figma の部品には無い"
+              "reason": "この 5 本の Figma の部品は常に縦並び（auto layout が縦で、並べ方の property も無い）。横並びは Form Newsletter だけで、そのテンプレートは singleLine を固定で出している"
             }
           ],
           "run": {
@@ -2976,6 +2610,150 @@
             "failed": 0
           },
           "fingerprint": null
+        },
+        "279:93": {
+          "name": "Text Subheading",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "src/figma/primitives/text/TextSubheading.figma.ts",
+          "component": "TextSubheading",
+          "issues": [],
+          "allowed": [],
+          "run": {
+            "mode": "all",
+            "states": 8,
+            "total": 8,
+            "failed": 0
+          },
+          "fingerprint": null
+        },
+        "279:119": {
+          "name": "Text Heading",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "src/figma/primitives/text/TextHeading.figma.ts",
+          "component": "TextHeading",
+          "issues": [],
+          "allowed": [],
+          "run": {
+            "mode": "all",
+            "states": 8,
+            "total": 8,
+            "failed": 0
+          },
+          "fingerprint": null
+        },
+        "279:3549": {
+          "name": "Text Small",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "src/figma/primitives/text/TextSmall.figma.ts",
+          "component": "TextSmall",
+          "issues": [],
+          "allowed": [],
+          "run": {
+            "mode": "all",
+            "states": 16,
+            "total": 16,
+            "failed": 0
+          },
+          "fingerprint": null
+        },
+        "279:4887": {
+          "name": "Text",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "src/figma/primitives/text/Text.figma.ts",
+          "component": "Text",
+          "issues": [],
+          "allowed": [],
+          "run": {
+            "mode": "all",
+            "states": 16,
+            "total": 16,
+            "failed": 0
+          },
+          "fingerprint": null
+        },
+        "279:4986": {
+          "name": "Text Strong",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "src/figma/primitives/text/TextStrong.figma.ts",
+          "component": "TextStrong",
+          "issues": [],
+          "allowed": [],
+          "run": {
+            "mode": "all",
+            "states": 8,
+            "total": 8,
+            "failed": 0
+          },
+          "fingerprint": null
+        },
+        "279:4993": {
+          "name": "Text Subtitle",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "src/figma/primitives/text/TextSubtitle.figma.ts",
+          "component": "TextSubtitle",
+          "issues": [],
+          "allowed": [],
+          "run": {
+            "mode": "all",
+            "states": 8,
+            "total": 8,
+            "failed": 0
+          },
+          "fingerprint": null
+        },
+        "279:5000": {
+          "name": "Text Title Page",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "src/figma/primitives/text/TextTitlePage.figma.ts",
+          "component": "TextTitlePage",
+          "issues": [],
+          "allowed": [],
+          "run": {
+            "mode": "all",
+            "states": 8,
+            "total": 8,
+            "failed": 0
+          },
+          "fingerprint": null
+        },
+        "279:5007": {
+          "name": "Text Title Hero",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "src/figma/primitives/text/TextTitleHero.figma.ts",
+          "component": "TextTitleHero",
+          "issues": [],
+          "allowed": [],
+          "run": {
+            "mode": "all",
+            "states": 8,
+            "total": 8,
+            "failed": 0
+          },
+          "fingerprint": null
+        },
+        "279:8810": {
+          "name": "Menu Heading",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "src/figma/primitives/menu/MenuHeading.figma.ts",
+          "component": "MenuHeading",
+          "issues": [],
+          "allowed": [],
+          "run": {
+            "mode": "all",
+            "states": 4,
+            "total": 4,
+            "failed": 0
+          },
+          "fingerprint": null
         }
       }
     },
@@ -2983,9 +2761,9 @@
       "platform": "swift",
       "label": "SwiftUI",
       "counts": {
-        "in_sync": 120,
-        "drift": 9,
-        "unmapped": 0,
+        "in_sync": 129,
+        "drift": 0,
+        "unmapped": 9,
         "orphan": 0
       },
       "iconConnections": 1722,
@@ -4750,46 +4528,8 @@
         },
         "7:116": {
           "name": "Line Clamp=None",
-          "status": "drift",
-          "template": "code-connect/components/PulseMenuHeading.figma.ts",
-          "component": "PulseMenuHeading",
-          "issues": [
-            {
-              "kind": "component_renamed",
-              "from": "Menu Heading",
-              "to": "Line Clamp=None"
-            },
-            {
-              "kind": "stale_allow",
-              "side": "key",
-              "prop": "Menu Heading",
-              "renamedTo": "Line Clamp=None",
-              "file": "ds-sync.allow.json"
-            }
-          ],
-          "allowed": [
-            {
-              "prop": "textContent",
-              "side": "code",
-              "category": "code-only",
-              "reason": "コード生成が全部品の init に付ける共通の引数（文字列の差し込み用）。Figma の component property には対応しない"
-            }
-          ],
-          "notes": [
-            {
-              "kind": "code_prop_function_skipped",
-              "props": [
-                "action"
-              ]
-            }
-          ],
-          "run": {
-            "mode": "all",
-            "states": 1,
-            "total": 1,
-            "failed": 0
-          },
-          "fingerprint": "54d8ad1a7ee4b750"
+          "status": "unmapped",
+          "issues": []
         },
         "7:119": {
           "name": "Menu Separator",
@@ -5575,43 +5315,8 @@
         },
         "7:880": {
           "name": "Line Clamp=None, Line Height=Body",
-          "status": "drift",
-          "template": "code-connect/components/PulseTextSmall.figma.ts",
-          "component": "PulseTextSmall",
-          "issues": [
-            {
-              "kind": "component_renamed",
-              "from": "Text Small",
-              "to": "Line Clamp=None, Line Height=Body"
-            },
-            {
-              "kind": "stale_allow",
-              "side": "key",
-              "prop": "Text Small",
-              "renamedTo": "Line Clamp=None, Line Height=Body",
-              "file": "ds-sync.allow.json"
-            },
-            {
-              "kind": "template_error",
-              "message": "TypeError: text.replace is not a function",
-              "when": {},
-              "states": 1,
-              "of": 1,
-              "sample": ""
-            },
-            {
-              "kind": "missing_prop",
-              "prop": "Text"
-            }
-          ],
-          "allowed": [],
-          "run": {
-            "mode": "all",
-            "states": 1,
-            "total": 1,
-            "failed": 1
-          },
-          "fingerprint": "91063facd713d8b2"
+          "status": "unmapped",
+          "issues": []
         },
         "7:882": {
           "name": "Text Code",
@@ -5651,43 +5356,8 @@
         },
         "7:884": {
           "name": "Line Clamp=None",
-          "status": "drift",
-          "template": "code-connect/components/PulseTextStrong.figma.ts",
-          "component": "PulseTextStrong",
-          "issues": [
-            {
-              "kind": "component_renamed",
-              "from": "Text Strong",
-              "to": "Line Clamp=None"
-            },
-            {
-              "kind": "stale_allow",
-              "side": "key",
-              "prop": "Text Strong",
-              "renamedTo": "Line Clamp=None",
-              "file": "ds-sync.allow.json"
-            },
-            {
-              "kind": "template_error",
-              "message": "TypeError: text.replace is not a function",
-              "when": {},
-              "states": 1,
-              "of": 1,
-              "sample": ""
-            },
-            {
-              "kind": "missing_prop",
-              "prop": "Text"
-            }
-          ],
-          "allowed": [],
-          "run": {
-            "mode": "all",
-            "states": 1,
-            "total": 1,
-            "failed": 1
-          },
-          "fingerprint": "7afa75f9864e0077"
+          "status": "unmapped",
+          "issues": []
         },
         "7:886": {
           "name": "Text Link",
@@ -5763,243 +5433,33 @@
         },
         "7:890": {
           "name": "Line Clamp=None, Line Height=Body",
-          "status": "drift",
-          "template": "code-connect/components/PulseText.figma.ts",
-          "component": "PulseText",
-          "issues": [
-            {
-              "kind": "component_renamed",
-              "from": "Text",
-              "to": "Line Clamp=None, Line Height=Body"
-            },
-            {
-              "kind": "stale_allow",
-              "side": "key",
-              "prop": "Text",
-              "renamedTo": "Line Clamp=None, Line Height=Body",
-              "file": "ds-sync.allow.json"
-            },
-            {
-              "kind": "template_error",
-              "message": "TypeError: text.replace is not a function",
-              "when": {},
-              "states": 1,
-              "of": 1,
-              "sample": ""
-            },
-            {
-              "kind": "missing_prop",
-              "prop": "Text"
-            }
-          ],
-          "allowed": [],
-          "run": {
-            "mode": "all",
-            "states": 1,
-            "total": 1,
-            "failed": 1
-          },
-          "fingerprint": "7459800f2396aefa"
+          "status": "unmapped",
+          "issues": []
         },
         "7:892": {
           "name": "Line Clamp=None",
-          "status": "drift",
-          "template": "code-connect/components/PulseTextSubheading.figma.ts",
-          "component": "PulseTextSubheading",
-          "issues": [
-            {
-              "kind": "component_renamed",
-              "from": "Text Subheading",
-              "to": "Line Clamp=None"
-            },
-            {
-              "kind": "stale_allow",
-              "side": "key",
-              "prop": "Text Subheading",
-              "renamedTo": "Line Clamp=None",
-              "file": "ds-sync.allow.json"
-            },
-            {
-              "kind": "template_error",
-              "message": "TypeError: text.replace is not a function",
-              "when": {},
-              "states": 1,
-              "of": 1,
-              "sample": ""
-            },
-            {
-              "kind": "missing_prop",
-              "prop": "Text"
-            }
-          ],
-          "allowed": [],
-          "run": {
-            "mode": "all",
-            "states": 1,
-            "total": 1,
-            "failed": 1
-          },
-          "fingerprint": "549ea866b0c41fe8"
+          "status": "unmapped",
+          "issues": []
         },
         "7:894": {
           "name": "Line Clamp=None",
-          "status": "drift",
-          "template": "code-connect/components/PulseTextHeading.figma.ts",
-          "component": "PulseTextHeading",
-          "issues": [
-            {
-              "kind": "component_renamed",
-              "from": "Text Heading",
-              "to": "Line Clamp=None"
-            },
-            {
-              "kind": "stale_allow",
-              "side": "key",
-              "prop": "Text Heading",
-              "renamedTo": "Line Clamp=None",
-              "file": "ds-sync.allow.json"
-            },
-            {
-              "kind": "template_error",
-              "message": "TypeError: text.replace is not a function",
-              "when": {},
-              "states": 1,
-              "of": 1,
-              "sample": ""
-            },
-            {
-              "kind": "missing_prop",
-              "prop": "Text"
-            }
-          ],
-          "allowed": [],
-          "run": {
-            "mode": "all",
-            "states": 1,
-            "total": 1,
-            "failed": 1
-          },
-          "fingerprint": "90497a976d6af7b1"
+          "status": "unmapped",
+          "issues": []
         },
         "7:896": {
           "name": "Line Clamp=None",
-          "status": "drift",
-          "template": "code-connect/components/PulseTextSubtitle.figma.ts",
-          "component": "PulseTextSubtitle",
-          "issues": [
-            {
-              "kind": "component_renamed",
-              "from": "Text Subtitle",
-              "to": "Line Clamp=None"
-            },
-            {
-              "kind": "stale_allow",
-              "side": "key",
-              "prop": "Text Subtitle",
-              "renamedTo": "Line Clamp=None",
-              "file": "ds-sync.allow.json"
-            },
-            {
-              "kind": "template_error",
-              "message": "TypeError: text.replace is not a function",
-              "when": {},
-              "states": 1,
-              "of": 1,
-              "sample": ""
-            },
-            {
-              "kind": "missing_prop",
-              "prop": "Text"
-            }
-          ],
-          "allowed": [],
-          "run": {
-            "mode": "all",
-            "states": 1,
-            "total": 1,
-            "failed": 1
-          },
-          "fingerprint": "a15d4d1290b3cbf7"
+          "status": "unmapped",
+          "issues": []
         },
         "7:898": {
           "name": "Line Clamp=None",
-          "status": "drift",
-          "template": "code-connect/components/PulseTextTitlePage.figma.ts",
-          "component": "PulseTextTitlePage",
-          "issues": [
-            {
-              "kind": "component_renamed",
-              "from": "Text Title Page",
-              "to": "Line Clamp=None"
-            },
-            {
-              "kind": "stale_allow",
-              "side": "key",
-              "prop": "Text Title Page",
-              "renamedTo": "Line Clamp=None",
-              "file": "ds-sync.allow.json"
-            },
-            {
-              "kind": "template_error",
-              "message": "TypeError: text.replace is not a function",
-              "when": {},
-              "states": 1,
-              "of": 1,
-              "sample": ""
-            },
-            {
-              "kind": "missing_prop",
-              "prop": "Text"
-            }
-          ],
-          "allowed": [],
-          "run": {
-            "mode": "all",
-            "states": 1,
-            "total": 1,
-            "failed": 1
-          },
-          "fingerprint": "d3fd8addee97c036"
+          "status": "unmapped",
+          "issues": []
         },
         "7:900": {
           "name": "Line Clamp=None",
-          "status": "drift",
-          "template": "code-connect/components/PulseTextTitleHero.figma.ts",
-          "component": "PulseTextTitleHero",
-          "issues": [
-            {
-              "kind": "component_renamed",
-              "from": "Text Title Hero",
-              "to": "Line Clamp=None"
-            },
-            {
-              "kind": "stale_allow",
-              "side": "key",
-              "prop": "Text Title Hero",
-              "renamedTo": "Line Clamp=None",
-              "file": "ds-sync.allow.json"
-            },
-            {
-              "kind": "template_error",
-              "message": "TypeError: text.replace is not a function",
-              "when": {},
-              "states": 1,
-              "of": 1,
-              "sample": ""
-            },
-            {
-              "kind": "missing_prop",
-              "prop": "Text"
-            }
-          ],
-          "allowed": [],
-          "run": {
-            "mode": "all",
-            "states": 1,
-            "total": 1,
-            "failed": 1
-          },
-          "fingerprint": "cb4c06e908431c97"
+          "status": "unmapped",
+          "issues": []
         },
         "7:902": {
           "name": "Text List Item",
@@ -7372,6 +6832,377 @@
             "failed": 0
           },
           "fingerprint": null
+        },
+        "279:93": {
+          "name": "Text Subheading",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "code-connect/components/PulseTextSubheading.figma.ts",
+          "component": "PulseTextSubheading",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "Line Clamp",
+              "reason": "表示する行数の制限（None / 1 / 2 / 3。Figma では Truncate text と Max lines で表す）。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
+            {
+              "prop": "children",
+              "side": "code",
+              "category": "code-only",
+              "reason": "コード生成が全部品の init に付ける共通の引数（子ビューの差し込み用）。この部品のテンプレートは子を別の引数（slot など）で渡すか、子を持たない"
+            },
+            {
+              "prop": "textContent",
+              "side": "code",
+              "category": "code-only",
+              "reason": "コード生成が全部品の init に付ける共通の引数（文字列の差し込み用）。Figma の component property には対応しない"
+            }
+          ],
+          "notes": [
+            {
+              "kind": "code_prop_function_skipped",
+              "props": [
+                "action"
+              ]
+            }
+          ],
+          "run": {
+            "mode": "all",
+            "states": 8,
+            "total": 8,
+            "failed": 0
+          },
+          "fingerprint": null
+        },
+        "279:119": {
+          "name": "Text Heading",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "code-connect/components/PulseTextHeading.figma.ts",
+          "component": "PulseTextHeading",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "Line Clamp",
+              "reason": "表示する行数の制限（None / 1 / 2 / 3。Figma では Truncate text と Max lines で表す）。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
+            {
+              "prop": "children",
+              "side": "code",
+              "category": "code-only",
+              "reason": "コード生成が全部品の init に付ける共通の引数（子ビューの差し込み用）。この部品のテンプレートは子を別の引数（slot など）で渡すか、子を持たない"
+            },
+            {
+              "prop": "textContent",
+              "side": "code",
+              "category": "code-only",
+              "reason": "コード生成が全部品の init に付ける共通の引数（文字列の差し込み用）。Figma の component property には対応しない"
+            }
+          ],
+          "notes": [
+            {
+              "kind": "code_prop_function_skipped",
+              "props": [
+                "action"
+              ]
+            }
+          ],
+          "run": {
+            "mode": "all",
+            "states": 8,
+            "total": 8,
+            "failed": 0
+          },
+          "fingerprint": null
+        },
+        "279:3549": {
+          "name": "Text Small",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "code-connect/components/PulseTextSmall.figma.ts",
+          "component": "PulseTextSmall",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "Line Clamp",
+              "reason": "表示する行数の制限（None / 1 / 2 / 3。Figma では Truncate text と Max lines で表す）。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
+            {
+              "prop": "Line Height",
+              "reason": "行の高さ（Body / Single。Single は Single Line のテキストスタイルで行の高さ 100%）。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
+            {
+              "prop": "children",
+              "side": "code",
+              "category": "code-only",
+              "reason": "コード生成が全部品の init に付ける共通の引数（子ビューの差し込み用）。この部品のテンプレートは子を別の引数（slot など）で渡すか、子を持たない"
+            },
+            {
+              "prop": "textContent",
+              "side": "code",
+              "category": "code-only",
+              "reason": "コード生成が全部品の init に付ける共通の引数（文字列の差し込み用）。Figma の component property には対応しない"
+            }
+          ],
+          "notes": [
+            {
+              "kind": "code_prop_function_skipped",
+              "props": [
+                "action"
+              ]
+            }
+          ],
+          "run": {
+            "mode": "all",
+            "states": 16,
+            "total": 16,
+            "failed": 0
+          },
+          "fingerprint": null
+        },
+        "279:4887": {
+          "name": "Text",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "code-connect/components/PulseText.figma.ts",
+          "component": "PulseText",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "Line Clamp",
+              "reason": "表示する行数の制限（None / 1 / 2 / 3。Figma では Truncate text と Max lines で表す）。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
+            {
+              "prop": "Line Height",
+              "reason": "行の高さ（Body / Single。Single は Single Line のテキストスタイルで行の高さ 100%）。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
+            {
+              "prop": "children",
+              "side": "code",
+              "category": "code-only",
+              "reason": "コード生成が全部品の init に付ける共通の引数（子ビューの差し込み用）。この部品のテンプレートは子を別の引数（slot など）で渡すか、子を持たない"
+            },
+            {
+              "prop": "textContent",
+              "side": "code",
+              "category": "code-only",
+              "reason": "コード生成が全部品の init に付ける共通の引数（文字列の差し込み用）。Figma の component property には対応しない"
+            }
+          ],
+          "notes": [
+            {
+              "kind": "code_prop_function_skipped",
+              "props": [
+                "action"
+              ]
+            }
+          ],
+          "run": {
+            "mode": "all",
+            "states": 16,
+            "total": 16,
+            "failed": 0
+          },
+          "fingerprint": null
+        },
+        "279:4986": {
+          "name": "Text Strong",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "code-connect/components/PulseTextStrong.figma.ts",
+          "component": "PulseTextStrong",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "Line Clamp",
+              "reason": "表示する行数の制限（None / 1 / 2 / 3。Figma では Truncate text と Max lines で表す）。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
+            {
+              "prop": "children",
+              "side": "code",
+              "category": "code-only",
+              "reason": "コード生成が全部品の init に付ける共通の引数（子ビューの差し込み用）。この部品のテンプレートは子を別の引数（slot など）で渡すか、子を持たない"
+            },
+            {
+              "prop": "textContent",
+              "side": "code",
+              "category": "code-only",
+              "reason": "コード生成が全部品の init に付ける共通の引数（文字列の差し込み用）。Figma の component property には対応しない"
+            }
+          ],
+          "notes": [
+            {
+              "kind": "code_prop_function_skipped",
+              "props": [
+                "action"
+              ]
+            }
+          ],
+          "run": {
+            "mode": "all",
+            "states": 8,
+            "total": 8,
+            "failed": 0
+          },
+          "fingerprint": null
+        },
+        "279:4993": {
+          "name": "Text Subtitle",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "code-connect/components/PulseTextSubtitle.figma.ts",
+          "component": "PulseTextSubtitle",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "Line Clamp",
+              "reason": "表示する行数の制限（None / 1 / 2 / 3。Figma では Truncate text と Max lines で表す）。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
+            {
+              "prop": "children",
+              "side": "code",
+              "category": "code-only",
+              "reason": "コード生成が全部品の init に付ける共通の引数（子ビューの差し込み用）。この部品のテンプレートは子を別の引数（slot など）で渡すか、子を持たない"
+            },
+            {
+              "prop": "textContent",
+              "side": "code",
+              "category": "code-only",
+              "reason": "コード生成が全部品の init に付ける共通の引数（文字列の差し込み用）。Figma の component property には対応しない"
+            }
+          ],
+          "notes": [
+            {
+              "kind": "code_prop_function_skipped",
+              "props": [
+                "action"
+              ]
+            }
+          ],
+          "run": {
+            "mode": "all",
+            "states": 8,
+            "total": 8,
+            "failed": 0
+          },
+          "fingerprint": null
+        },
+        "279:5000": {
+          "name": "Text Title Page",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "code-connect/components/PulseTextTitlePage.figma.ts",
+          "component": "PulseTextTitlePage",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "Line Clamp",
+              "reason": "表示する行数の制限（None / 1 / 2 / 3。Figma では Truncate text と Max lines で表す）。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
+            {
+              "prop": "children",
+              "side": "code",
+              "category": "code-only",
+              "reason": "コード生成が全部品の init に付ける共通の引数（子ビューの差し込み用）。この部品のテンプレートは子を別の引数（slot など）で渡すか、子を持たない"
+            },
+            {
+              "prop": "textContent",
+              "side": "code",
+              "category": "code-only",
+              "reason": "コード生成が全部品の init に付ける共通の引数（文字列の差し込み用）。Figma の component property には対応しない"
+            }
+          ],
+          "notes": [
+            {
+              "kind": "code_prop_function_skipped",
+              "props": [
+                "action"
+              ]
+            }
+          ],
+          "run": {
+            "mode": "all",
+            "states": 8,
+            "total": 8,
+            "failed": 0
+          },
+          "fingerprint": null
+        },
+        "279:5007": {
+          "name": "Text Title Hero",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "code-connect/components/PulseTextTitleHero.figma.ts",
+          "component": "PulseTextTitleHero",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "Line Clamp",
+              "reason": "表示する行数の制限（None / 1 / 2 / 3。Figma では Truncate text と Max lines で表す）。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
+            {
+              "prop": "children",
+              "side": "code",
+              "category": "code-only",
+              "reason": "コード生成が全部品の init に付ける共通の引数（子ビューの差し込み用）。この部品のテンプレートは子を別の引数（slot など）で渡すか、子を持たない"
+            },
+            {
+              "prop": "textContent",
+              "side": "code",
+              "category": "code-only",
+              "reason": "コード生成が全部品の init に付ける共通の引数（文字列の差し込み用）。Figma の component property には対応しない"
+            }
+          ],
+          "notes": [
+            {
+              "kind": "code_prop_function_skipped",
+              "props": [
+                "action"
+              ]
+            }
+          ],
+          "run": {
+            "mode": "all",
+            "states": 8,
+            "total": 8,
+            "failed": 0
+          },
+          "fingerprint": null
+        },
+        "279:8810": {
+          "name": "Menu Heading",
+          "status": "in_sync",
+          "unpublished": true,
+          "template": "code-connect/components/PulseMenuHeading.figma.ts",
+          "component": "PulseMenuHeading",
+          "issues": [],
+          "allowed": [
+            {
+              "prop": "Line Clamp",
+              "reason": "表示する行数の制限（None / 1 / 2 / 3。Figma では Truncate text と Max lines で表す）。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
+            {
+              "prop": "textContent",
+              "side": "code",
+              "category": "code-only",
+              "reason": "コード生成が全部品の init に付ける共通の引数（文字列の差し込み用）。Figma の component property には対応しない"
+            }
+          ],
+          "notes": [
+            {
+              "kind": "code_prop_function_skipped",
+              "props": [
+                "action"
+              ]
+            }
+          ],
+          "run": {
+            "mode": "all",
+            "states": 4,
+            "total": 4,
+            "failed": 0
+          },
+          "fingerprint": null
         }
       }
     },
@@ -7381,7 +7212,7 @@
       "counts": {
         "in_sync": 5,
         "drift": 0,
-        "unmapped": 124,
+        "unmapped": 133,
         "orphan": 0
       },
       "iconConnections": 0,
@@ -8141,9 +7972,63 @@
           "name": "Icon Button Danger",
           "status": "unmapped",
           "issues": []
+        },
+        "279:93": {
+          "name": "Text Subheading",
+          "status": "unmapped",
+          "issues": [],
+          "unpublished": true
+        },
+        "279:119": {
+          "name": "Text Heading",
+          "status": "unmapped",
+          "issues": [],
+          "unpublished": true
+        },
+        "279:3549": {
+          "name": "Text Small",
+          "status": "unmapped",
+          "issues": [],
+          "unpublished": true
+        },
+        "279:4887": {
+          "name": "Text",
+          "status": "unmapped",
+          "issues": [],
+          "unpublished": true
+        },
+        "279:4986": {
+          "name": "Text Strong",
+          "status": "unmapped",
+          "issues": [],
+          "unpublished": true
+        },
+        "279:4993": {
+          "name": "Text Subtitle",
+          "status": "unmapped",
+          "issues": [],
+          "unpublished": true
+        },
+        "279:5000": {
+          "name": "Text Title Page",
+          "status": "unmapped",
+          "issues": [],
+          "unpublished": true
+        },
+        "279:5007": {
+          "name": "Text Title Hero",
+          "status": "unmapped",
+          "issues": [],
+          "unpublished": true
+        },
+        "279:8810": {
+          "name": "Menu Heading",
+          "status": "unmapped",
+          "issues": [],
+          "unpublished": true
         }
       }
     }
   },
-  "checkedAt": "2026-12-16T09:52:35.339Z"
+  "checkedAt": "2026-12-16T09:54:35.040Z"
 }

@@ -2,7 +2,7 @@
   "fileKey": "KvZojcUkOfHSSBIixVHjbg",
   "source": "rest",
   "format": 2,
-  "fetchedAt": "2026-12-16T09:49:44.651Z",
+  "fetchedAt": "2026-12-16T09:54:29.208Z",
   "components": {
     "3:129": {
       "name": "Button",
@@ -1626,26 +1626,26 @@
         {
           "type": "INSTANCE",
           "name": "Text Small",
-          "component": "7:880",
-          "componentName": "Line Clamp=None, Line Height=Body",
-          "slot": "Body"
-        },
-        {
-          "type": "INSTANCE",
-          "name": "Text Strong",
-          "component": "7:884",
-          "componentName": "Line Clamp=None",
+          "component": "279:3549",
+          "componentName": "Text Small",
           "slot": "Body"
         },
         {
           "type": "INSTANCE",
           "name": "Text",
-          "component": "7:890",
-          "componentName": "Line Clamp=None, Line Height=Body",
+          "component": "279:4887",
+          "componentName": "Text",
+          "slot": "Body"
+        },
+        {
+          "type": "INSTANCE",
+          "name": "Text Strong",
+          "component": "279:4986",
+          "componentName": "Text Strong",
           "slot": "Body"
         }
       ],
-      "layersHash": "a5933b3b547f81bc"
+      "layersHash": "14ca2ff8554caf57"
     },
     "5:14712": {
       "name": "Testimonial Card",
@@ -1656,18 +1656,18 @@
       "layers": [
         {
           "type": "INSTANCE",
-          "name": "Avatar Block",
-          "component": "5:14245",
-          "componentName": "Avatar Block"
+          "name": "Text Heading",
+          "component": "279:119",
+          "componentName": "Text Heading"
         },
         {
           "type": "INSTANCE",
-          "name": "Text Heading",
-          "component": "7:894",
-          "componentName": "Line Clamp=None"
+          "name": "Avatar Block",
+          "component": "5:14245",
+          "componentName": "Avatar Block"
         }
       ],
-      "layersHash": "5fddf8aac08af404"
+      "layersHash": "f7e299d027373c70"
     },
     "5:14721": {
       "name": "Stats Card",
@@ -1682,24 +1682,24 @@
       "layers": [
         {
           "type": "INSTANCE",
-          "name": "Clock",
-          "component": "5:1767",
-          "componentName": "Clock"
+          "name": "Text Heading",
+          "component": "279:119",
+          "componentName": "Text Heading"
         },
         {
           "type": "INSTANCE",
           "name": "Text",
-          "component": "7:890",
-          "componentName": "Line Clamp=None, Line Height=Body"
+          "component": "279:4887",
+          "componentName": "Text"
         },
         {
           "type": "INSTANCE",
-          "name": "Text Heading",
-          "component": "7:894",
-          "componentName": "Line Clamp=None"
+          "name": "Clock",
+          "component": "5:1767",
+          "componentName": "Clock"
         }
       ],
-      "layersHash": "6fefcf12248db8e3"
+      "layersHash": "6b54a0cfc38bf87f"
     },
     "5:14729": {
       "name": "Review Card",
@@ -1708,6 +1708,18 @@
       "hash": "b4cb9cbac29de6f7",
       "published": true,
       "layers": [
+        {
+          "type": "INSTANCE",
+          "name": "Text Heading",
+          "component": "279:119",
+          "componentName": "Text Heading"
+        },
+        {
+          "type": "INSTANCE",
+          "name": "Text",
+          "component": "279:4887",
+          "componentName": "Text"
+        },
         {
           "type": "INSTANCE",
           "name": "Avatar Block",
@@ -1720,21 +1732,9 @@
           "component": "5:7049",
           "componentName": "Star",
           "count": 5
-        },
-        {
-          "type": "INSTANCE",
-          "name": "Text",
-          "component": "7:890",
-          "componentName": "Line Clamp=None, Line Height=Body"
-        },
-        {
-          "type": "INSTANCE",
-          "name": "Text Heading",
-          "component": "7:894",
-          "componentName": "Line Clamp=None"
         }
       ],
-      "layersHash": "57c2709a4431b31a"
+      "layersHash": "f04aadf497b37cfe"
     },
     "5:14752": {
       "name": "Pricing Card",
@@ -1766,6 +1766,12 @@
       "layers": [
         {
           "type": "INSTANCE",
+          "name": "Text Heading",
+          "component": "279:119",
+          "componentName": "Text Heading"
+        },
+        {
+          "type": "INSTANCE",
           "name": "Button",
           "component": "3:129",
           "componentName": "Button"
@@ -1781,15 +1787,9 @@
           "name": "Text Price",
           "component": "7:869",
           "componentName": "Text Price"
-        },
-        {
-          "type": "INSTANCE",
-          "name": "Text Heading",
-          "component": "7:894",
-          "componentName": "Line Clamp=None"
         }
       ],
-      "layersHash": "c8199d8e2c5dd144"
+      "layersHash": "abeec5d4202d953f"
     },
     "5:14867": {
       "name": "Card (Slot)",
@@ -2736,17 +2736,17 @@
         {
           "type": "INSTANCE",
           "name": "Text Small",
-          "component": "7:880",
-          "componentName": "Line Clamp=None, Line Height=Body"
+          "component": "279:3549",
+          "componentName": "Text Small"
         },
         {
           "type": "INSTANCE",
           "name": "Text Strong",
-          "component": "7:884",
-          "componentName": "Line Clamp=None"
+          "component": "279:4986",
+          "componentName": "Text Strong"
         }
       ],
-      "layersHash": "db8a574db7d98ef8"
+      "layersHash": "91525af85c95f5f5"
     },
     "7:116": {
       "name": "Line Clamp=None",
@@ -2758,11 +2758,11 @@
         {
           "type": "INSTANCE",
           "name": "Text Strong",
-          "component": "7:884",
-          "componentName": "Line Clamp=None"
+          "component": "279:4986",
+          "componentName": "Text Strong"
         }
       ],
-      "layersHash": "2a786a2c9f9be472",
+      "layersHash": "b452c37155388b18",
       "renamedFrom": [
         "Menu Heading"
       ]
@@ -3631,8 +3631,8 @@
         {
           "type": "INSTANCE",
           "name": "Text Strong",
-          "component": "7:884",
-          "componentName": "Line Clamp=None"
+          "component": "279:4986",
+          "componentName": "Text Strong"
         },
         {
           "type": "INSTANCE",
@@ -3643,7 +3643,7 @@
           "count": 7
         }
       ],
-      "layersHash": "f351e2d875da0390"
+      "layersHash": "53a720a513e277ab"
     },
     "7:832": {
       "name": "Text List",
@@ -3673,8 +3673,8 @@
         {
           "type": "INSTANCE",
           "name": "Text Strong",
-          "component": "7:884",
-          "componentName": "Line Clamp=None"
+          "component": "279:4986",
+          "componentName": "Text Strong"
         },
         {
           "type": "INSTANCE",
@@ -3685,7 +3685,7 @@
           "count": 7
         }
       ],
-      "layersHash": "fe56b6a3253d214a"
+      "layersHash": "468d43c4b1725fac"
     },
     "7:869": {
       "name": "Text Price",
@@ -4124,6 +4124,12 @@
       "layers": [
         {
           "type": "INSTANCE",
+          "name": "Text",
+          "component": "279:4887",
+          "componentName": "Text"
+        },
+        {
+          "type": "INSTANCE",
           "name": "Button Group",
           "component": "5:188",
           "componentName": "Button Group"
@@ -4153,17 +4159,11 @@
           "componentName": "Textarea Field"
         },
         {
-          "type": "INSTANCE",
-          "name": "Text",
-          "component": "7:890",
-          "componentName": "Line Clamp=None, Line Height=Body"
-        },
-        {
           "type": "TEXT",
           "name": "Shipping information"
         }
       ],
-      "layersHash": "7119b693c9caa992"
+      "layersHash": "48e1b5b0a7148a91"
     },
     "7:1150": {
       "name": "Form (Slot)",
@@ -4573,19 +4573,19 @@
       "layers": [
         {
           "type": "INSTANCE",
+          "name": "Text Heading",
+          "component": "279:119",
+          "componentName": "Text Heading"
+        },
+        {
+          "type": "INSTANCE",
           "name": "Review Card",
           "component": "5:14729",
           "componentName": "Review Card",
           "count": 3
-        },
-        {
-          "type": "INSTANCE",
-          "name": "Text Heading",
-          "component": "7:894",
-          "componentName": "Line Clamp=None"
         }
       ],
-      "layersHash": "58e38caeb64e2cd2"
+      "layersHash": "f8fce0b02e760eb1"
     },
     "7:2048": {
       "name": "Page Accordion",
@@ -4667,6 +4667,52 @@
         "Platform=Mobile, Variant=Subtle"
       ],
       "layers": [
+        {
+          "type": "INSTANCE",
+          "name": "Text Heading",
+          "component": "279:119",
+          "componentName": "Text Heading",
+          "slot": "Column",
+          "variants": [
+            "Platform=Desktop, Variant=Subtle",
+            "Platform=Mobile, Variant=Subtle"
+          ]
+        },
+        {
+          "type": "INSTANCE",
+          "name": "Text Heading",
+          "component": "279:119",
+          "componentName": "Text Heading",
+          "variants": [
+            "Platform=Desktop, Variant=Neutral",
+            "Platform=Desktop, Variant=Stroke",
+            "Platform=Mobile, Variant=Neutral",
+            "Platform=Mobile, Variant=Stroke"
+          ]
+        },
+        {
+          "type": "INSTANCE",
+          "name": "Text",
+          "component": "279:4887",
+          "componentName": "Text",
+          "slot": "Column",
+          "variants": [
+            "Platform=Desktop, Variant=Subtle",
+            "Platform=Mobile, Variant=Subtle"
+          ]
+        },
+        {
+          "type": "INSTANCE",
+          "name": "Text",
+          "component": "279:4887",
+          "componentName": "Text",
+          "variants": [
+            "Platform=Desktop, Variant=Neutral",
+            "Platform=Desktop, Variant=Stroke",
+            "Platform=Mobile, Variant=Neutral",
+            "Platform=Mobile, Variant=Stroke"
+          ]
+        },
         {
           "type": "INSTANCE",
           "name": "Button",
@@ -4789,55 +4835,9 @@
             "Platform=Mobile, Variant=Neutral",
             "Platform=Mobile, Variant=Stroke"
           ]
-        },
-        {
-          "type": "INSTANCE",
-          "name": "Text",
-          "component": "7:890",
-          "componentName": "Line Clamp=None, Line Height=Body",
-          "slot": "Column",
-          "variants": [
-            "Platform=Desktop, Variant=Subtle",
-            "Platform=Mobile, Variant=Subtle"
-          ]
-        },
-        {
-          "type": "INSTANCE",
-          "name": "Text",
-          "component": "7:890",
-          "componentName": "Line Clamp=None, Line Height=Body",
-          "variants": [
-            "Platform=Desktop, Variant=Neutral",
-            "Platform=Desktop, Variant=Stroke",
-            "Platform=Mobile, Variant=Neutral",
-            "Platform=Mobile, Variant=Stroke"
-          ]
-        },
-        {
-          "type": "INSTANCE",
-          "name": "Text Heading",
-          "component": "7:894",
-          "componentName": "Line Clamp=None",
-          "slot": "Column",
-          "variants": [
-            "Platform=Desktop, Variant=Subtle",
-            "Platform=Mobile, Variant=Subtle"
-          ]
-        },
-        {
-          "type": "INSTANCE",
-          "name": "Text Heading",
-          "component": "7:894",
-          "componentName": "Line Clamp=None",
-          "variants": [
-            "Platform=Desktop, Variant=Neutral",
-            "Platform=Desktop, Variant=Stroke",
-            "Platform=Mobile, Variant=Neutral",
-            "Platform=Mobile, Variant=Stroke"
-          ]
         }
       ],
-      "layersHash": "ce8c23710989d895"
+      "layersHash": "b9139900281c507c"
     },
     "7:2306": {
       "name": "Page Product Results",
@@ -4896,6 +4896,31 @@
           "variants": [
             "Platform=Desktop, Variant=Neutral",
             "Platform=Desktop, Variant=Stroke"
+          ]
+        },
+        {
+          "type": "INSTANCE",
+          "name": "Text",
+          "component": "279:4887",
+          "componentName": "Text",
+          "slot": "Slot",
+          "count": 3,
+          "variants": [
+            "Platform=Desktop, Variant=Subtle",
+            "Platform=Mobile, Variant=Subtle"
+          ]
+        },
+        {
+          "type": "INSTANCE",
+          "name": "Text",
+          "component": "279:4887",
+          "componentName": "Text",
+          "count": 3,
+          "variants": [
+            "Platform=Desktop, Variant=Neutral",
+            "Platform=Desktop, Variant=Stroke",
+            "Platform=Mobile, Variant=Neutral",
+            "Platform=Mobile, Variant=Stroke"
           ]
         },
         {
@@ -5010,34 +5035,9 @@
           "name": "Tag Toggle Group",
           "component": "7:735",
           "componentName": "Tag Toggle Group"
-        },
-        {
-          "type": "INSTANCE",
-          "name": "Text",
-          "component": "7:890",
-          "componentName": "Line Clamp=None, Line Height=Body",
-          "slot": "Slot",
-          "count": 3,
-          "variants": [
-            "Platform=Desktop, Variant=Subtle",
-            "Platform=Mobile, Variant=Subtle"
-          ]
-        },
-        {
-          "type": "INSTANCE",
-          "name": "Text",
-          "component": "7:890",
-          "componentName": "Line Clamp=None, Line Height=Body",
-          "count": 3,
-          "variants": [
-            "Platform=Desktop, Variant=Neutral",
-            "Platform=Desktop, Variant=Stroke",
-            "Platform=Mobile, Variant=Neutral",
-            "Platform=Mobile, Variant=Stroke"
-          ]
         }
       ],
-      "layersHash": "c986629a3cbdf2fd"
+      "layersHash": "cffbd44187974208"
     },
     "7:2624": {
       "name": "Page Newsletter",
@@ -5109,21 +5109,21 @@
       "layers": [
         {
           "type": "INSTANCE",
+          "name": "Text",
+          "component": "279:4887",
+          "componentName": "Text",
+          "slot": "Text Content Flow",
+          "count": 2
+        },
+        {
+          "type": "INSTANCE",
           "name": "Text Content Heading",
           "component": "7:779",
           "componentName": "Text Content Heading",
           "slot": "Text Content Flow"
-        },
-        {
-          "type": "INSTANCE",
-          "name": "Text",
-          "component": "7:890",
-          "componentName": "Line Clamp=None, Line Height=Body",
-          "slot": "Text Content Flow",
-          "count": 2
         }
       ],
-      "layersHash": "4d85e29110a889ed"
+      "layersHash": "40312427e166a2e7"
     },
     "7:2684": {
       "name": "Panel Image Content Reverse",
@@ -5149,21 +5149,21 @@
       "layers": [
         {
           "type": "INSTANCE",
+          "name": "Text",
+          "component": "279:4887",
+          "componentName": "Text",
+          "slot": "Text Content Flow",
+          "count": 2
+        },
+        {
+          "type": "INSTANCE",
           "name": "Text Content Heading",
           "component": "7:779",
           "componentName": "Text Content Heading",
           "slot": "Text Content Flow"
-        },
-        {
-          "type": "INSTANCE",
-          "name": "Text",
-          "component": "7:890",
-          "componentName": "Line Clamp=None, Line Height=Body",
-          "slot": "Text Content Flow",
-          "count": 2
         }
       ],
-      "layersHash": "4d85e29110a889ed"
+      "layersHash": "40312427e166a2e7"
     },
     "7:2705": {
       "name": "Panel Image",
@@ -5861,6 +5861,315 @@
         }
       ],
       "layersHash": "b504d07e70ed7bfd"
+    },
+    "279:93": {
+      "name": "Text Subheading",
+      "props": {
+        "Text": {
+          "type": "TEXT"
+        },
+        "Line Clamp": {
+          "type": "VARIANT",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "None"
+          ]
+        }
+      },
+      "hash": "3e3aa8ca45011bc2",
+      "published": false,
+      "variants": [
+        "Line Clamp=1",
+        "Line Clamp=2",
+        "Line Clamp=3",
+        "Line Clamp=None"
+      ],
+      "layers": [
+        {
+          "type": "TEXT",
+          "name": "Text Subheading"
+        }
+      ],
+      "layersHash": "82714e3427f5fd99"
+    },
+    "279:119": {
+      "name": "Text Heading",
+      "props": {
+        "Text": {
+          "type": "TEXT"
+        },
+        "Line Clamp": {
+          "type": "VARIANT",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "None"
+          ]
+        }
+      },
+      "hash": "ab7a90a8141a9d86",
+      "published": false,
+      "variants": [
+        "Line Clamp=1",
+        "Line Clamp=2",
+        "Line Clamp=3",
+        "Line Clamp=None"
+      ],
+      "layers": [
+        {
+          "type": "TEXT",
+          "name": "Text Heading"
+        }
+      ],
+      "layersHash": "e3aa1545396aee3c"
+    },
+    "279:3549": {
+      "name": "Text Small",
+      "props": {
+        "Text": {
+          "type": "TEXT"
+        },
+        "Line Clamp": {
+          "type": "VARIANT",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "None"
+          ]
+        },
+        "Line Height": {
+          "type": "VARIANT",
+          "options": [
+            "Body",
+            "Single"
+          ]
+        }
+      },
+      "hash": "67915592d0506d58",
+      "published": false,
+      "variants": [
+        "Line Clamp=1, Line Height=Body",
+        "Line Clamp=1, Line Height=Single",
+        "Line Clamp=2, Line Height=Body",
+        "Line Clamp=2, Line Height=Single",
+        "Line Clamp=3, Line Height=Body",
+        "Line Clamp=3, Line Height=Single",
+        "Line Clamp=None, Line Height=Body",
+        "Line Clamp=None, Line Height=Single"
+      ],
+      "layers": [
+        {
+          "type": "TEXT",
+          "name": "Text Small"
+        }
+      ],
+      "layersHash": "9fb9a9a83859dd3e"
+    },
+    "279:4887": {
+      "name": "Text",
+      "props": {
+        "Text": {
+          "type": "TEXT"
+        },
+        "Line Clamp": {
+          "type": "VARIANT",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "None"
+          ]
+        },
+        "Line Height": {
+          "type": "VARIANT",
+          "options": [
+            "Body",
+            "Single"
+          ]
+        }
+      },
+      "hash": "7798dfbd24699543",
+      "published": false,
+      "variants": [
+        "Line Clamp=1, Line Height=Body",
+        "Line Clamp=1, Line Height=Single",
+        "Line Clamp=2, Line Height=Body",
+        "Line Clamp=2, Line Height=Single",
+        "Line Clamp=3, Line Height=Body",
+        "Line Clamp=3, Line Height=Single",
+        "Line Clamp=None, Line Height=Body",
+        "Line Clamp=None, Line Height=Single"
+      ],
+      "layers": [
+        {
+          "type": "TEXT",
+          "name": "Text"
+        }
+      ],
+      "layersHash": "526fd2a4b90e0e57"
+    },
+    "279:4986": {
+      "name": "Text Strong",
+      "props": {
+        "Text": {
+          "type": "TEXT"
+        },
+        "Line Clamp": {
+          "type": "VARIANT",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "None"
+          ]
+        }
+      },
+      "hash": "d43cfd24108f9915",
+      "published": false,
+      "variants": [
+        "Line Clamp=1",
+        "Line Clamp=2",
+        "Line Clamp=3",
+        "Line Clamp=None"
+      ],
+      "layers": [
+        {
+          "type": "TEXT",
+          "name": "Text Strong"
+        }
+      ],
+      "layersHash": "fc6f9593b60b835a"
+    },
+    "279:4993": {
+      "name": "Text Subtitle",
+      "props": {
+        "Text": {
+          "type": "TEXT"
+        },
+        "Line Clamp": {
+          "type": "VARIANT",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "None"
+          ]
+        }
+      },
+      "hash": "5c3ea27d565ecf14",
+      "published": false,
+      "variants": [
+        "Line Clamp=1",
+        "Line Clamp=2",
+        "Line Clamp=3",
+        "Line Clamp=None"
+      ],
+      "layers": [
+        {
+          "type": "TEXT",
+          "name": "Text Subtitle"
+        }
+      ],
+      "layersHash": "36bc2a98a858b9e0"
+    },
+    "279:5000": {
+      "name": "Text Title Page",
+      "props": {
+        "Text": {
+          "type": "TEXT"
+        },
+        "Line Clamp": {
+          "type": "VARIANT",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "None"
+          ]
+        }
+      },
+      "hash": "fde6af071f528fd8",
+      "published": false,
+      "variants": [
+        "Line Clamp=1",
+        "Line Clamp=2",
+        "Line Clamp=3",
+        "Line Clamp=None"
+      ],
+      "layers": [
+        {
+          "type": "TEXT",
+          "name": "Text Title Page"
+        }
+      ],
+      "layersHash": "cce0b31531d65045"
+    },
+    "279:5007": {
+      "name": "Text Title Hero",
+      "props": {
+        "Text": {
+          "type": "TEXT"
+        },
+        "Line Clamp": {
+          "type": "VARIANT",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "None"
+          ]
+        }
+      },
+      "hash": "395f102e4edd463b",
+      "published": false,
+      "variants": [
+        "Line Clamp=1",
+        "Line Clamp=2",
+        "Line Clamp=3",
+        "Line Clamp=None"
+      ],
+      "layers": [
+        {
+          "type": "TEXT",
+          "name": "Text Title Hero"
+        }
+      ],
+      "layersHash": "61523a74ac235e3d"
+    },
+    "279:8810": {
+      "name": "Menu Heading",
+      "props": {
+        "Line Clamp": {
+          "type": "VARIANT",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "None"
+          ]
+        }
+      },
+      "hash": "fab7ae8934b9eeb2",
+      "published": false,
+      "variants": [
+        "Line Clamp=1",
+        "Line Clamp=2",
+        "Line Clamp=3",
+        "Line Clamp=None"
+      ],
+      "layers": [
+        {
+          "type": "INSTANCE",
+          "name": "Text Strong",
+          "component": "279:4986",
+          "componentName": "Text Strong"
+        }
+      ],
+      "layersHash": "ebf8d9e27385eccb"
     }
   }
 }
