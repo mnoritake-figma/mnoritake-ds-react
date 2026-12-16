@@ -462,7 +462,7 @@ export function ReviewCard({
         <TextSmall>{body}</TextSmall>
       </Flex>
       <AvatarBlock title={name} description={date}>
-        <Avatar size="large" src={src} initials={name.charAt(0)} />
+        <Avatar square={false} size="large" src={src} initials={name.charAt(0)} />
       </AvatarBlock>
     </Card>
   );
@@ -547,7 +547,7 @@ export function TestimonialCard({
     <Card {...props} padding="600" direction="vertical" variant="stroke">
       <TextHeading>{heading}</TextHeading>
       <AvatarBlock title={name} description={`@${username}`}>
-        <Avatar size="large" src={src} initials={initials} />
+        <Avatar square={false} size="large" src={src} initials={initials} />
       </AvatarBlock>
     </Card>
   );

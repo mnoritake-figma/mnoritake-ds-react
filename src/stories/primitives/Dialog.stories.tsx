@@ -48,7 +48,7 @@ export const StoryDialog: Story = {
           <DialogBody>
             <InputField label="Amount" name="amount" placeholder="$0.00" />
           </DialogBody>
-          <ButtonGroup>
+          <ButtonGroup align="start">
             <Button onPress={close}>Refund</Button>
             <Button variant="subtle" onPress={close}>
               Cancel
@@ -81,7 +81,7 @@ export const StoryDialogControlled: Story = {
             <DialogBody>
               <InputField label="Amount" name="amount" placeholder="$0.00" />
             </DialogBody>
-            <ButtonGroup>
+            <ButtonGroup align="start">
               <Button onPress={() => setIsOpen(false)}>Refund</Button>
               <Button variant="subtle" onPress={() => setIsOpen(false)}>
                 Cancel
@@ -133,7 +133,7 @@ export const StoryDialogBodyBleed: Story = {
                 </TableBody>
               </Table>
             </DialogBody>
-            <ButtonGroup>
+            <ButtonGroup align="start">
               <Button onPress={() => setIsOpen(false)}>Refund</Button>
               <Button variant="subtle" onPress={() => setIsOpen(false)}>
                 Cancel

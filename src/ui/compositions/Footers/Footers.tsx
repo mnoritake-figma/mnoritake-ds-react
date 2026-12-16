@@ -140,7 +140,7 @@ export function Footer({ className, ...props }: FooterProps) {
 
 export function SocialButtons() {
   return (
-    <ButtonGroup>
+    <ButtonGroup align="start">
       <IconButton
         variant="subtle"
         aria-label="Twitter"

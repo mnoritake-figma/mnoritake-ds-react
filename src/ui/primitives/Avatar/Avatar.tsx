@@ -43,12 +43,14 @@ function renderInitialsAndImage({
   );
 }
 
-export type AvatarProps = SharedAvatarProps &
-  React.ComponentPropsWithoutRef<"span">;
+export type AvatarProps = Omit<SharedAvatarProps, "square"> & {
+  /** 検証 R1: 省略できない必須の prop にした */
+  square: boolean;
+} & React.ComponentPropsWithoutRef<"span">;
 export function Avatar({
   className,
   src = null,
-  square = false,
+  square,
   initials,
   alt = "",
   size = "medium",

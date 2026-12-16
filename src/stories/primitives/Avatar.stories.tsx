@@ -21,12 +21,12 @@ export const StoryAvatar: StoryObj<
   },
   render: (props) => (
     <Flex alignPrimary="center" gap="200" alignSecondary="center">
-      <Avatar
+      <Avatar square={false}
         src={props["[image]"] ? placeholder : undefined}
         initials="JA"
         size="small"
       />
-      <Avatar src={props["[image]"] ? placeholder : undefined} initials="JA" />
+      <Avatar square={false} src={props["[image]"] ? placeholder : undefined} initials="JA" />
       <Avatar
         src={props["[image]"] ? placeholder : undefined}
         initials="JA"
@@ -82,12 +82,12 @@ export const StoryAvatarGroup: StoryObj<typeof AvatarGroup> = {
   },
   render: (args) => (
     <AvatarGroup {...args}>
-      <Avatar initials="JA" />
-      <Avatar src={placeholder} />
-      <Avatar initials="LO" />
-      <Avatar src={placeholder} />
-      <Avatar initials="WM" />
-      <Avatar src={placeholder} />
+      <Avatar square={false} initials="JA" />
+      <Avatar square={false} src={placeholder} />
+      <Avatar square={false} initials="LO" />
+      <Avatar square={false} src={placeholder} />
+      <Avatar square={false} initials="WM" />
+      <Avatar square={false} src={placeholder} />
     </AvatarGroup>
   ),
 };

@@ -66,10 +66,11 @@ type ButtonBaseProps = {
 
 
 export type ButtonGroupProps = React.ComponentPropsWithoutRef<"div"> & {
-  align?: "start" | "end" | "center" | "justify" | "stack";
+  /** 検証 R1: 省略できない必須の prop にした */
+  align: "start" | "end" | "center" | "justify" | "stack";
 };
 export const ButtonGroup = ({
-  align = "start",
+  align,
   className,
   ...props
 }: ButtonGroupProps) => {

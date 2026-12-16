@@ -95,7 +95,7 @@ export const StoryFieldset: Story = {
               description="We hope you do"
             />
           </FieldGroup>
-          <ButtonGroup>
+          <ButtonGroup align="start">
             <Button type="submit">Submit</Button>
           </ButtonGroup>
         </Fieldset>
