@@ -327,9 +327,16 @@ await test("許容リスト: 従来の形（文字列）はそのまま Figma �
   assert.deepEqual(a.Tag.code.testID, { reason: "id", category: "code-only" });
   assert.deepEqual(a.Tag.code.size, { reason: "待ち", category: "pending-figma", figmaProperty: "Size" });
   assert.equal(a.Tag.problems.length, 1);
-  // 従来の React の許容リスト（docs/code-connect/property-limitations.json）も読める
-  const react = parseAllowlist(JSON.parse(fs.readFileSync(path.join(sync, "..", "docs", "code-connect", "property-limitations.json"), "utf8")));
-  assert.ok(Object.values(react).every((e) => Object.keys(e.code).length === 0 && Object.keys(e.figma).length > 0));
+  // 実際の React の許容リスト（docs/code-connect/property-limitations.json）も、誤りなく読める。
+  // 従来の形の項目は Figma 側に、$code の項目はコード側に入る。
+  const raw = JSON.parse(fs.readFileSync(path.join(sync, "..", "docs", "code-connect", "property-limitations.json"), "utf8"));
+  const react = parseAllowlist(raw);
+  assert.ok(Object.values(react).every((e) => e.problems.length === 0), "読めない項目が無い");
+  for (const [k, v] of Object.entries(raw)) {
+    if (k.startsWith("$")) continue;
+    assert.equal(Object.keys(react[k].figma).length, Object.keys(v).filter((p) => p !== "$code").length, `${k} の Figma 側`);
+    assert.equal(Object.keys(react[k].code).length, Object.keys(v.$code ?? {}).length, `${k} のコード側`);
+  }
 });
 
 await test("許容リスト: Figma の対応待ちの prop に、Figma の property が現れたら allow_pending_resolved（名前の推定と、figmaProperty の指定の両方）", () => {
