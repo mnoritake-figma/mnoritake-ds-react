@@ -58,6 +58,7 @@ Webhook は使いません。受け口（外から呼べるサーバー）を持
 | `type_mismatch` | 読み方の種類が違う | Variant を getString で読んでいる |
 | `code_prop_missing` | テンプレートが渡す prop（Swift は init の引数）をコンポーネントが受け取らない | コードで `scheme` を `tone` に改名した |
 | `code_value_missing` | テンプレートが渡す値をコンポーネントが受け付けない | コードの `scheme` から `"warning"`（Swift は `case warning`）を消した |
+| `code_required_missing` | コンポーネントが省略できない引数を、テンプレートが渡していない（そのコード例は型エラーになる）。React・RN は props の型のうち `?` の無いもの（`children` はテンプレートに子があるかで見る）、Swift は既定値（` = …`）の無い init の引数。union の props や init が複数あれば、どれか1つで呼べれば一致 | コードの Tag に必須の `size` を足した、Swift の init から既定値を外した |
 | `code_export_missing` | テンプレートが指すコンポーネントがコードに無い | 書き出し名（Swift は型の名前）を変えた |
 | `source_missing` | テンプレートのリンク先のファイルが無い | コンポーネントのファイルを移した |
 | `duplicate_template` | 同じノードを指すテンプレートが複数ある | テンプレートを複製したまま |
@@ -116,6 +117,7 @@ FIGMA_TOKEN=... node sync/ds-sync.mjs snapshot --repo swift=../mnoritake-ds-swif
 ## 限界
 
 - **検出しないもの**：Figma の子レイヤー名の変更（テンプレートの `findInstance` が名前で探す層）、プロパティの既定値の変更、インスタンス入れ替えの候補の変更。
+- 必須の引数（`code_required_missing`）：テンプレートの引数を全部読めないとき（`{...props}` の展開、属性以外を差し込む `${…}`、Swift でラベルなしの差し込み）は判定しません。`renderProp` で渡す引数は「渡している」と数えます（値が undefined の状態では消えますが、そこまでは見ません）。`${cond ? figma.code\`a="…"\` : ""}` のように条件付きでしか渡さない引数は「渡していない」と数えます。Swift は init の宣言（`declarationFragments`）が入った symbol graph が要るので、それより古い `api/PulseDS.symbols.json` では判定しません。
 - SwiftUI：引数の型を enum から `String` などに変えると、値は確かめられなくなります（引数名の照合は効きます）。Swift のコードがコンパイルできない PR では symbol graph が作れないので、その PR のチェックは失敗します。main の `api/PulseDS.symbols.json` がまだ無いあいだは、照合は「参考: コード側の API は確かめていない」になります。
 - React のテンプレートのうち 6 本（FormBox→Form、Panel→Section、MenuItem→MenuDescription）は、部品名と別の要素を出しているので props の型を読みません。残り 91 本と RN の 5 本は型まで、SwiftUI の 129 本は引数と enum の case まで確かめます。
 - プロパティは Figma のファイルの**今の**状態から読みます。公開した後にさらに編集していると、その未公開の編集も照合に入ります。

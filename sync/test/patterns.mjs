@@ -167,6 +167,29 @@ await pattern("コード", "コンポーネントに値を足した（コード�
   const r = run(base, dir);
   return { ok: r.results[TAG]?.status === "in_sync" && notes(r, TAG).includes("code_value_extra"), detail: `${r.results[TAG]?.status} notes=${notes(r, TAG)}` };
 });
+await pattern("コード", "コンポーネントに省略できない prop を足した（テンプレートは渡していない）", "要対応: code_required_missing", () => {
+  const dir = workCopy(({ replace }) => replace("src/components/Tag.tsx", "  children: ReactNode;\n", '  children: ReactNode;\n  size: "small" | "medium";\n'));
+  const r = run(base, dir);
+  return { ok: kinds(r, TAG).includes("code_required_missing"), detail: kinds(r, TAG).join(",") || "検出なし" };
+});
+await pattern("コード", "children が必須なのに、テンプレートが子を書かない（自己終了タグ）", "要対応: code_required_missing", () => {
+  const dir = workCopy(({ replace }) => replace("code-connect/Tag.figma.ts", "    >\n      ${label}\n    </Tag>`", "    />`"));
+  const r = run(base, dir);
+  return { ok: kinds(r, TAG).includes("code_required_missing"), detail: kinds(r, TAG).join(",") || "検出なし" };
+});
+await pattern("コード", "必須の prop を条件付きでしか渡していない", "要対応: code_required_missing", () => {
+  const dir = workCopy(({ replace }) => {
+    replace("src/components/Tag.tsx", "  scheme?: TagScheme;", "  scheme: TagScheme;");
+    replace("code-connect/Tag.figma.ts", '${rp("scheme", scheme)}', '${scheme ? figma.code`scheme="${scheme}"` : ""}');
+  });
+  const r = run(base, dir);
+  return { ok: kinds(r, TAG).includes("code_required_missing"), detail: kinds(r, TAG).join(",") || "検出なし" };
+});
+await pattern("コード", "prop を必須にしたが、テンプレートはいつも渡している", "一致のまま（誤検知しない）", () => {
+  const dir = workCopy(({ replace }) => replace("src/components/Tag.tsx", "  scheme?: TagScheme;", "  scheme: TagScheme;"));
+  const r = run(base, dir);
+  return { ok: r.results[TAG]?.status === "in_sync", detail: `${r.results[TAG]?.status} ${kinds(r, TAG).join(",")}` };
+});
 await pattern("コード", "コンポーネントのファイルを消した・移した", "要対応: source_missing", () => {
   const dir = workCopy(({ file }) => fs.renameSync(file("src/components/Tag.tsx"), file("src/components/Chip.tsx")));
   const k = kinds(run(base, dir), TAG);

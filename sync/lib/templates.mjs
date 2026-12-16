@@ -223,9 +223,16 @@ function parseSwiftCall(text, exprs, vars = {}) {
   }
   if (current.trim()) args.push(current);
   const emits = [];
+  let positional = 0;
+  let opaqueArgs = false;
   for (const arg of args) {
     const m = /^\s*`?([A-Za-z_]\w*)`?\s*:\s*([\s\S]*?)\s*$/.exec(arg);
-    if (!m) continue; // unlabelled argument
+    if (!m) {
+      // unlabelled argument: a value in position, or a placeholder that may hold several arguments
+      if (/^\s*__E\d+__\s*$/.test(arg)) opaqueArgs = true;
+      else if (arg.trim()) positional++;
+      continue;
+    }
     const [, prop, value] = m;
     const placeholder = /^__E(\d+)__$/.exec(value);
     const e = placeholder ? exprs[Number(placeholder[1])] : null;
@@ -237,7 +244,7 @@ function parseSwiftCall(text, exprs, vars = {}) {
     } else if (!placeholder && swiftCase(value) && value.trim().startsWith(".")) values = [swiftCase(value)];
     emits.push({ prop, values, complete: (v?.complete ?? false) && values !== null, figmaProp: v?.figmaProp ?? null });
   }
-  return { root, rootCandidates: [], emits };
+  return { root, rootCandidates: [], emits, positional, opaqueArgs };
 }
 
 function parseRoot(text, exprs, vars = {}, sf) {
@@ -293,6 +300,14 @@ function parseRoot(text, exprs, vars = {}, sf) {
     }
     tag += depth > 0 ? " " : c;
   }
+  // Children: anything between the opening tag and the closing tag counts as passing `children`.
+  const selfClosing = text[i - 1] === "/";
+  const close = text.lastIndexOf("</");
+  const hasChildren = !selfClosing && close > i && /\S/.test(text.slice(i + 1, close));
+  // A spread ({...props}) or a placeholder that is neither an attribute value nor renderProp may
+  // pass props we cannot see, so "required prop not passed" is not judged for such a template.
+  let opaqueArgs = /\{\s*\.\.\./.test(raw);
+  const conditional = [];
   const emits = [];
   const fromVar = (idx) => {
     const e = exprs[idx];
@@ -310,13 +325,45 @@ function parseRoot(text, exprs, vars = {}, sf) {
   // Props spread by the renderProp helper: ${rp("variant", variant)}
   for (const [, idx] of tag.matchAll(/(?<![="{])\s__E(\d+)__/g)) {
     const e = exprs[Number(idx)];
-    if (!e || !ts.isCallExpression(e) || !/renderProp$|^rp$/.test(e.expression.getText(sf))) continue;
+    if (!e || !ts.isCallExpression(e) || !/renderProp$|^rp$/.test(e.expression.getText(sf))) {
+      // ${cond ? figma.code`size="${size}"` : ""}: attributes written only in some states
+      const names = e && conditionalAttributes(e, sf);
+      if (names) conditional.push(...names);
+      else opaqueArgs = true;
+      continue;
+    }
     const [name, value] = e.arguments;
     if (!name || !ts.isStringLiteralLike(name)) continue;
     const v = value && ts.isIdentifier(value) ? vars[value.text] : undefined;
     emits.push({ prop: name.text, values: v?.values ?? null, complete: v?.complete ?? false, figmaProp: v?.figmaProp ?? null });
   }
-  return { root, rootCandidates, emits };
+  return { root, rootCandidates, emits, hasChildren, opaqueArgs, conditional };
+}
+
+/**
+ * Attribute names in `cond ? figma.code\`a="…" b={…}\` : ""` (or `cond && figma.code\`…\``): each
+ * branch must be empty or a figma.code fragment made only of attributes. Anything else → null.
+ */
+function conditionalAttributes(e, sf) {
+  const branches = ts.isConditionalExpression(e)
+    ? [e.whenTrue, e.whenFalse]
+    : ts.isBinaryExpression(e) && e.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken
+      ? [e.right]
+      : null;
+  if (!branches) return null;
+  const names = [];
+  for (let b of branches) {
+    while (ts.isParenthesizedExpression(b)) b = b.expression;
+    if (ts.isStringLiteralLike(b) && !b.text.trim()) continue;
+    if (!ts.isTaggedTemplateExpression(b) || !/^figma\.(code|tsx)$/.test(b.tag.getText(sf))) return null;
+    const t = b.template;
+    const text = ts.isNoSubstitutionTemplateLiteral(t) ? t.text : [t.head.text, ...t.templateSpans.map((x) => "__E__" + x.literal.text)].join("");
+    const attrs = [...text.matchAll(/([A-Za-z_][\w-]*)\s*=\s*("[^"]*"|\{[^}]*\}|__E__)/g)];
+    const rest = text.replace(/([A-Za-z_][\w-]*)\s*=\s*("[^"]*"|\{[^}]*\}|__E__)/g, "").trim();
+    if (!attrs.length || rest) return null;
+    names.push(...attrs.map((m) => m[1]));
+  }
+  return names;
 }
 
 /**
