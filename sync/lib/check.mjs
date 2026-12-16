@@ -34,10 +34,8 @@ export function checkPlatform({ snapshot, manifest }) {
     }
     // Allowlist entries may be keyed by the Figma name, the template's component name or the node
     // id, so renaming the component in Figma does not silently drop them.
-    // "*" holds code props allowed for every component (e.g. arguments a code generator adds
-    // everywhere); a component's own entry wins over it.
-    const keys = [fig.name, t.component, id].filter((k, i, a) => k && k !== "*" && manifest.allow[k] && a.indexOf(k) === i);
-    const allow = { figma: {}, code: Object.fromEntries(Object.entries(manifest.allow["*"]?.code ?? {}).map(([p, e]) => [p, { ...e, global: true }])), problems: [] };
+    const keys = [fig.name, t.component, id].filter((k, i, a) => k && manifest.allow[k] && a.indexOf(k) === i);
+    const allow = { figma: {}, code: {}, problems: [] };
     for (const k of keys) {
       Object.assign(allow.figma, manifest.allow[k].figma);
       Object.assign(allow.code, manifest.allow[k].code);
@@ -52,10 +50,13 @@ export function checkPlatform({ snapshot, manifest }) {
     const run = t.run;
     const ok = run.runs.filter((r) => !r.error);
     checkErrors(run, issues);
-    // What the template read counts even in states where it then threw.
-    checkFigma({ fig, run, allow, issues, allowed });
+    // What the template read counts even in states where it then threw (missing_prop …). But a
+    // state that threw may have stopped before reading the rest, so "not used" is not judged for a
+    // template that fails anywhere: template_error already makes it drift.
+    const partial = ok.length < run.runs.length;
+    checkFigma({ fig, run, allow, issues, notes, allowed, partial });
+    checkUnused({ run, allow, issues, notes, allowed, partial });
     if (ok.length) {
-      checkUnused({ run, allow, issues, notes, allowed });
       checkOutput(run, issues);
       checkCode({ t, fig, run, ok, allow, issues, notes, allowed });
     }
@@ -83,7 +84,6 @@ export function checkPlatform({ snapshot, manifest }) {
   }
   const counts = Object.fromEntries(Object.keys(STATUS).map((s) => [s, 0]));
   for (const r of Object.values(results)) counts[r.status]++;
-  const globalIssues = checkGlobalAllow(manifest);
   return {
     platform: manifest.platform,
     label: manifest.label,
@@ -92,23 +92,8 @@ export function checkPlatform({ snapshot, manifest }) {
     duplicates: manifest.duplicates,
     ...(manifest.unreadable?.length ? { unreadable: manifest.unreadable } : {}),
     cliVersion: manifest.cliVersion,
-    ...(globalIssues.length ? { globalIssues } : {}),
     results,
   };
-}
-
-/** The "*" allowlist entry: well-formed, and each prop still declared by some component. */
-function checkGlobalAllow(manifest) {
-  const global = manifest.allow["*"];
-  if (!global) return [];
-  const out = global.problems.map((message) => ({ kind: "allow_invalid", message, scope: "*" }));
-  const codes = Object.values(manifest.templates).map((t) => t.code).filter((c) => c?.status === "ok");
-  if (!codes.length) return out; // nothing to compare with (dependencies not installed)
-  for (const prop of Object.keys(global.code)) {
-    const declared = codes.some((c) => prop in (c.info && Object.keys(c.info).length ? c.info : c.props));
-    if (!declared) out.push({ kind: "stale_allow", side: "code", scope: "*", prop });
-  }
-  return out;
 }
 
 /** Conditions of a set of runs, for people and for the ratchet: { "State": ["Default"] }. */
@@ -146,7 +131,7 @@ function checkOutput(run, issues) {
 }
 
 /** Figma ↔ template, from what the template read while it ran. */
-function checkFigma({ fig, run, allow, issues, allowed }) {
+function checkFigma({ fig, run, allow, issues, notes, allowed, partial }) {
   const reads = run.runs.flatMap((r) => r.reads);
   const used = new Set();
   const missing = new Set();
@@ -188,6 +173,7 @@ function checkFigma({ fig, run, allow, issues, allowed }) {
   for (const prop of Object.keys(fig.props)) {
     if (used.has(prop)) continue;
     if (allow.figma[prop]) allowed.push({ prop, reason: allow.figma[prop].reason });
+    else if (partial) notes.push({ kind: "figma_prop_unjudged", prop, reason: "template_error" });
     else issues.push({ kind: "unaccounted", prop });
   }
   for (const prop of Object.keys(allow.figma)) {
@@ -204,13 +190,22 @@ function checkFigma({ fig, run, allow, issues, allowed }) {
  * (Label only when Has Label is on) still changes the output in those states. In pairwise mode
  * the comparison is made around each state of the covering set. Allowlisted properties are skipped.
  */
-function checkUnused({ run, allow, issues, notes, allowed }) {
+function checkUnused({ run, allow, issues, notes, allowed, partial }) {
   const ok = run.runs.filter((r) => !r.error && r.signature);
   const read = new Set(run.runs.flatMap((r) => r.reads.filter((x) => !x.error).map((x) => x.prop)));
   for (const d of run.dims) {
-    if (d.nested || d.values.length < 2 || !read.has(d.key)) continue;
+    if (d.nested || !read.has(d.key)) continue;
     if (allow.figma[d.key]) {
       if (!allowed.some((a) => !a.side && a.prop === d.key)) allowed.push({ prop: d.key, reason: allow.figma[d.key].reason });
+      continue;
+    }
+    // Nothing to compare: one value only (INSTANCE_SWAP), or states that threw (see checkPlatform)
+    if (d.values.length < 2) {
+      notes.push({ kind: "figma_prop_unjudged", prop: d.key, reason: "single_value" });
+      continue;
+    }
+    if (partial) {
+      notes.push({ kind: "figma_prop_unjudged", prop: d.key, reason: "template_error" });
       continue;
     }
     const groups = new Map();
@@ -229,7 +224,7 @@ function checkUnused({ run, allow, issues, notes, allowed }) {
         break;
       }
     }
-    if (!compared) notes.push({ kind: "figma_prop_unjudged", prop: d.key });
+    if (!compared) notes.push({ kind: "figma_prop_unjudged", prop: d.key, reason: "no_pair" });
     else if (!changes) issues.push({ kind: "figma_prop_unused", prop: d.key, figmaType: d.type, compared });
   }
 }
@@ -258,7 +253,7 @@ function checkCode({ t, fig, run, ok, allow, issues, notes, allowed }) {
   }
   if (!code) {
     if (t.component && t.roots?.length && !t.roots.includes(t.component)) notes.push({ kind: "code_not_compared", component: t.component, roots: t.roots });
-    for (const [prop, entry] of Object.entries(allow.code)) if (!entry.global) allowed.push({ prop, side: "code", category: entry.category, reason: entry.reason });
+    for (const [prop, entry] of Object.entries(allow.code)) allowed.push({ prop, side: "code", category: entry.category, reason: entry.reason });
     return;
   }
   if (code.status === "unresolved") return notes.push({ kind: "code_unresolved", reason: code.reason });
@@ -314,7 +309,7 @@ function checkCode({ t, fig, run, ok, allow, issues, notes, allowed }) {
   if (calls.length) checkUnmapped({ t, calls, code, allow, issues, notes, allowed });
   else {
     if (t.roots?.length) notes.push({ kind: "code_not_compared", component: t.component, roots: t.roots });
-    for (const [prop, entry] of Object.entries(allow.code)) if (!entry.global) allowed.push({ prop, side: "code", category: entry.category, reason: entry.reason });
+    for (const [prop, entry] of Object.entries(allow.code)) allowed.push({ prop, side: "code", category: entry.category, reason: entry.reason });
   }
 }
 
@@ -384,7 +379,7 @@ function checkUnmapped({ t, calls, code, allow, issues, notes, allowed }) {
   const functions = [];
   for (const p of unwritten(best)) {
     if (info[p]?.function) functions.push(p);
-    else if (allow.code[p]) allowed.push({ prop: p, side: "code", category: allow.code[p].category, reason: allow.code[p].reason, ...(allow.code[p].global ? { scope: "*" } : {}) });
+    else if (allow.code[p]) allowed.push({ prop: p, side: "code", category: allow.code[p].category, reason: allow.code[p].reason });
     else issues.push({ kind: "code_prop_unmapped", prop: p, component: t.component });
   }
   if (functions.length) notes.push({ kind: "code_prop_function_skipped", props: functions.sort() });
@@ -392,11 +387,9 @@ function checkUnmapped({ t, calls, code, allow, issues, notes, allowed }) {
   if (others.length && sigs.length > 1) notes.push({ kind: "code_prop_other_signature", props: others.sort() });
   const declared = new Set(Object.keys(info).length ? Object.keys(info) : Object.keys(code.props));
   for (const [p, entry] of Object.entries(allow.code)) {
-    // A "*" entry is stale only when no component declares the prop (checkGlobalAllow).
-    if (!declared.has(p)) {
-      if (!entry.global) issues.push({ kind: "stale_allow", side: "code", prop: p, component: t.component });
-    } else if (used.has(p)) notes.push({ kind: "allow_unneeded", side: "code", prop: p, ...(entry.global ? { scope: "*" } : {}) });
-    else if (!allowed.some((a) => a.side === "code" && a.prop === p)) allowed.push({ prop: p, side: "code", category: entry.category, reason: entry.reason, ...(entry.global ? { scope: "*" } : {}) });
+    if (!declared.has(p)) issues.push({ kind: "stale_allow", side: "code", prop: p, component: t.component });
+    else if (used.has(p)) notes.push({ kind: "allow_unneeded", side: "code", prop: p });
+    else if (!allowed.some((a) => a.side === "code" && a.prop === p)) allowed.push({ prop: p, side: "code", category: entry.category, reason: entry.reason });
   }
 }
 
@@ -440,9 +433,7 @@ export function describeIssue(i) {
     case "duplicate_template":
       return "同じノードを指すテンプレートが複数ある（どれが公開されるか定まらない）";
     case "stale_allow":
-      return i.scope === "*"
-        ? `許容リストの全部品向け（"*"）の \`${i.prop}\` は、どの部品のコードにも無い（許容リストが古い）`
-        : i.side === "code"
+      return i.side === "code"
         ? `許容リストの \`${i.prop}\`（コード）は、コードの ${i.component} にもう無い（許容リストが古い）`
         : `許容リストの \`${i.prop}\` は Figma にもう無い（許容リストが古い）`;
     case "source_missing":
@@ -470,9 +461,13 @@ export function describeIssue(i) {
     case "code_not_compared":
       return `参考: コード例の先頭が ${i.roots.join(" / ")} で、${i.component} ではないので、コードの props とは比べていない`;
     case "figma_prop_unjudged":
-      return `参考: \`${i.prop}\` は値だけが違う状態の組が無く、出力に効いているか確かめていない`;
+      return i.reason === "template_error"
+        ? `参考: テンプレートが例外で止まる状態があるので、\`${i.prop}\` を使っているか（出力に効いているか）は判定していない`
+        : i.reason === "single_value"
+          ? `参考: \`${i.prop}\` は値を 1 つ（代表）でしか回さないので、出力に効いているかは確かめていない`
+          : `参考: \`${i.prop}\` は値だけが違う状態の組が無く、出力に効いているか確かめていない`;
     case "allow_unneeded":
-      return `参考: 許容リストの${i.scope === "*" ? "全部品向け（\"*\"）の" : ""} \`${i.prop}\`（コード）は、この部品ではテンプレートが渡しているので要らない`;
+      return `参考: 許容リストの \`${i.prop}\`（コード）は、テンプレートが渡しているので要らない`;
     default:
       return JSON.stringify(i);
   }
@@ -488,7 +483,7 @@ export function issueKey(i) {
   const w = i.when ? `${i.when.any ? "any" : i.when.some ? "some" : "every"}(${flat(i.when.any ?? i.when.some)})` : "";
   const props = Array.isArray(i.props) ? [...i.props].sort().join("|") : "";
   const values = (i.values ?? []).map(String).sort().join("|");
-  return [i.kind, i.scope ?? "", i.side ?? "", i.prop ?? "", props, values, i.figmaProp ?? "", i.message ?? "", i.template ?? "", w].join(":");
+  return [i.kind, i.side ?? "", i.prop ?? "", props, values, i.figmaProp ?? "", i.message ?? "", i.template ?? "", w].join(":");
 }
 
 /** Ratchet for pull requests: which drifted components are new or worse than the baseline. */
@@ -505,9 +500,6 @@ export function regressions(baseline, current) {
     const fresh = r.issues.filter((i) => !before.has(issueKey(i)));
     if (fresh.length) out.push({ id, name: r.name, issues: fresh });
   }
-  const globalBefore = new Set((baseline?.globalIssues ?? []).map(issueKey));
-  const globalFresh = (current.globalIssues ?? []).filter((i) => !globalBefore.has(issueKey(i)));
-  if (globalFresh.length) out.push({ id: "*", name: "許容リスト（全部品向け）", issues: globalFresh });
   const unreadableBefore = new Set((baseline?.unreadable ?? []).map((u) => u.template));
   const unreadable = (current.unreadable ?? []).filter((u) => !unreadableBefore.has(u.template));
   if (unreadable.length) out.push({ id: "-", name: "読めないテンプレート", issues: unreadable.map((u) => ({ kind: "template_unreadable", ...u })) });

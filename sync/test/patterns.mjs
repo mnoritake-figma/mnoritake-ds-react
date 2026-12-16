@@ -1,7 +1,7 @@
 // Drift pattern audit: every way Figma and the templates/code can fall apart, each caused on
 // purpose against a copy of the React Native repository and the real Figma snapshot.
 // Prints one line per pattern: whether ds-sync catches it the way it should.
-//   node sync/test/patterns.mjs [--rn ../mnoritake-ds-reactNative]
+//   node sync/test/patterns.mjs [--rn ../mnoritake-ds-reactNative] [--swift ../mnoritake-ds-swift]
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -15,6 +15,7 @@ const sync = path.resolve(here, "..");
 const config = JSON.parse(fs.readFileSync(path.join(sync, "platforms.json"), "utf8"));
 const arg = (n, d) => (process.argv.includes(`--${n}`) ? process.argv[process.argv.indexOf(`--${n}`) + 1] : d);
 const rnDir = path.resolve(arg("rn", path.join(sync, "..", "..", "mnoritake-ds-reactnative")));
+const swiftDir = path.resolve(arg("swift", path.join(sync, "..", "..", "mnoritake-ds-swift")));
 const reactDir = path.resolve(sync, "..");
 const platform = config.platforms.find((p) => p.id === "react-native");
 const base = JSON.parse(fs.readFileSync(path.join(sync, "state", "figma-snapshot.json"), "utf8"));
@@ -317,6 +318,28 @@ await pattern("コード", "換算型の対応（Platform を見て padding を�
   const cardGrid = notes(r, "7:1889").filter((k) => k === "code_value_extra");
   const tooltip = notes(r, "7:931");
   return { ok: cardGrid.length === 0 && tooltip.includes("code_value_extra"), detail: `Card Grid Reviews=${cardGrid.join(",") || "なし"} / Tooltip=${tooltip.join(",") || "なし"}` };
+});
+
+await pattern("コード", "SwiftUI: テンプレートから children: の引数を消した（PulseAccordion）", "要対応: code_prop_unmapped（全部品向けの許容でまとめて隠さない）", () => {
+  if (!fs.existsSync(swiftDir)) throw new Error(`Swift リポジトリが無い: ${swiftDir}`);
+  const swift = config.platforms.find((p) => p.id === "swift");
+  const copy = (mutate) => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ds-pattern-swift-"));
+    fs.cpSync(swiftDir, dir, { recursive: true, filter: (f) => !/[\\/](node_modules|\.build|\.git)$/.test(f) });
+    mutate?.(dir);
+    return checkPlatform({ snapshot: base, manifest: buildManifest({ repoDir: dir, platform: swift, snapshot: base }) });
+  };
+  const ACCORDION = "5:14082";
+  const before = copy();
+  const after = copy((dir) => {
+    const f = path.join(dir, "code-connect", "components", "PulseAccordion.figma.ts");
+    const text = fs.readFileSync(f, "utf8");
+    const from = ",\n    children: AnyView(VStack(alignment: .leading) { ${nested} })";
+    if (!text.includes(from)) throw new Error("pattern setup: PulseAccordion template changed shape");
+    fs.writeFileSync(f, text.replace(from, ""));
+  });
+  const fresh = regressions(before, after).find((x) => x.id === ACCORDION)?.issues ?? [];
+  return { ok: fresh.some((i) => i.kind === "code_prop_unmapped" && i.prop === "children"), detail: fresh.map((i) => `${i.kind}:${i.prop}`).join(",") || "検出なし" };
 });
 
 // ---------- 許容リスト ----------

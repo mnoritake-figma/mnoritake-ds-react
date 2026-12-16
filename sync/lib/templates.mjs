@@ -153,8 +153,6 @@ export const ALLOW_CATEGORIES = {
  * category: "code-only"（コードにしか無い。Figma に出す予定もない）/ "pending-figma"（Figma に
  * property ができたらテンプレートで対応する）。figmaProperty は pending-figma のとき、Figma に
  * 現れるはずの property 名（省略時は prop と同じ名前を、大文字小文字・空白・is/has を無視して探す）。
- * "*" はすべての部品に効く項目で、`$code` の下に名前を指定した引数だけ、理由つきで書ける
- * （生成コードが全部品に付ける共通の引数など）。部品ごとの項目があればそちらが優先。
  * Returns { [key]: { figma: { prop: { reason } }, code: { prop: { reason, category, figmaProperty? } }, problems: [] } }.
  */
 export function readAllowlist(file) {
@@ -164,21 +162,12 @@ export function readAllowlist(file) {
 
 export function parseAllowlist(data) {
   const out = {};
-  // keys starting with "$" are comments; "*" is the entry for every component
+  // keys starting with "$" are comments
   const text = (r) => (typeof r === "string" ? r : r && typeof r === "object" && typeof r.reason === "string" ? r.reason : JSON.stringify(r));
   for (const [k, v] of Object.entries(data ?? {})) {
     if (k.startsWith("$")) continue;
     const entry = { figma: {}, code: {}, problems: [] };
-    // "*": code props allowed for every component. Only named props under $code, each with a reason.
-    if (k === "*") {
-      for (const p of Object.keys(v ?? {})) if (p !== "$code" && !p.startsWith("$comment")) entry.problems.push(`"*" に書けるのは $code だけ（${p}）`);
-      for (const [cp, cr] of Object.entries(v?.$code ?? {})) {
-        if (cp.includes("*")) entry.problems.push(`"*" の $code は引数の名前を指定する（${cp}）`);
-        if (!(typeof cr === "string" ? cr.trim() : typeof cr?.reason === "string" && cr.reason.trim())) entry.problems.push(`"*" の $code.${cp} に理由が無い`);
-      }
-    }
     for (const [p, r] of Object.entries(v ?? {})) {
-      if (k === "*" && p !== "$code") continue;
       if (p === "$code") {
         for (const [cp, cr] of Object.entries(r ?? {})) {
           const category = typeof cr === "string" ? "code-only" : cr?.category ?? "code-only";

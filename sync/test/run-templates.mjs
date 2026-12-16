@@ -178,12 +178,33 @@ await test("getSlot: slot の property が無ければ undefined（ErrorHandle �
   assert.deepEqual(issues(r, "4:3").filter((i) => ["missing_prop", "unaccounted", "figma_prop_unused", "template_error"].includes(i.kind)), []);
 });
 
-await test("実行に失敗した状態でも、それまでの読み取りは使う（全状態が失敗しても missing_prop・unaccounted が出る）", () => {
+await test("実行に失敗した状態でも、それまでの読み取りは使う（全状態が失敗しても missing_prop・option_added は出る）。使っていない判定（unaccounted・figma_prop_unused）はせず参考に残す", () => {
   const dir = workCopy((d) => writeTemplate(d, "AllFail", "4:4", 'instance.getEnum("Size", { Small: "s" })\ninstance.getString("Gone")\nthrow new Error("always")\nexport default { example: figma.code`<Badge />` }'));
   const r = check(snapshot({ "4:4": component("All Fail", { Size: V("Small", "Large"), Color: V("Red", "Blue") }) }), dir);
   assert.equal(r.results["4:4"].run.failed, r.results["4:4"].run.states);
   const k = issues(r, "4:4").map((i) => `${i.kind}:${i.prop ?? ""}`).sort();
-  assert.deepEqual(k, ["missing_prop:Gone", "option_added:Size", "template_error:", "unaccounted:Color"]);
+  assert.deepEqual(k, ["missing_prop:Gone", "option_added:Size", "template_error:"]);
+  assert.deepEqual(notes(r, "4:4", "figma_prop_unjudged").map((n) => `${n.prop}:${n.reason}`).sort(), ["Color:template_error", "Size:template_error"]);
+});
+
+await test("最初の行で例外になるテンプレート（Swift の PulseButton で起きた形）でも、後で読むはずの property を unaccounted にしない", () => {
+  const dir = workCopy((d) => writeTemplate(d, "FirstLine", "4:5", 'const label = instance.getString("Label").toUpperCase()\nconst state = instance.getEnum("State", { Default: "default", Hover: "hover" })\nexport default { example: figma.code`<Badge label="${label}" tone="${state}" />` }'));
+  // Label が無い（getString が ErrorHandle を返す）ので、最初の行の .toUpperCase() で全状態が落ちる
+  const r = check(snapshot({ "4:5": component("First Line", { Text: T, State: V("Default", "Hover") }) }), dir);
+  const k = issues(r, "4:5").map((i) => `${i.kind}:${i.prop ?? ""}`).sort();
+  assert.deepEqual(k, ["missing_prop:Label", "template_error:"]);
+  assert.deepEqual(notes(r, "4:5", "figma_prop_unjudged").map((n) => n.prop).sort(), ["State", "Text"]);
+  // 一部の状態だけ落ちる（例外の後に State を読む）: State は unaccounted にしない
+  const dir2 = workCopy((d) => writeTemplate(d, "Partial", "4:6", 'if (instance.getBoolean("Broken")) throw new Error("x")\nconst state = instance.getEnum("State", { Default: "default", Hover: "hover" })\nexport default { example: figma.code`<Badge label="x" tone="${state}" />` }'));
+  const r2 = check(snapshot({ "4:6": component("Partial", { Broken: B, State: V("Default", "Hover") }) }), dir2);
+  assert.deepEqual(issues(r2, "4:6").map((i) => i.kind), ["template_error"]);
+});
+
+await test("値が 1 つの property（INSTANCE_SWAP）は、出力に効いているか確かめず、参考の figma_prop_unjudged に残す", () => {
+  const dir = workCopy((d) => writeTemplate(d, "Swap", "4:7", 'const icon = instance.getInstanceSwap("Icon")\nexport default { example: figma.code`<Badge label="x" />` }'));
+  const r = check(snapshot({ "4:7": component("Swap", { Icon: { type: "INSTANCE_SWAP" } }) }), dir);
+  assert.deepEqual(issues(r, "4:7", "figma_prop_unused"), []);
+  assert.deepEqual(notes(r, "4:7", "figma_prop_unjudged").map((n) => `${n.prop}:${n.reason}`), ["Icon:single_value"]);
 });
 
 // ── 漏れ（コード → テンプレート）──────────────────────────────────────────────────────────
@@ -321,19 +342,11 @@ await test("許容リスト: コードに無い prop を許容していたら st
   assert.ok(issues(r, "1:1", "stale_allow").some((i) => i.side === "code" && i.prop === "removed"));
 });
 
-await test("許容リスト: 全部品向けの \"*\"（$code の名前を指定した引数だけ、理由つき）。どの部品にも無ければ stale_allow、渡していれば allow_unneeded", () => {
-  const g = parseAllowlist({ "*": { State: "x", $code: { textContent: "生成コードの共通引数", "*": "全部", children: { category: "code-only" } } } });
-  assert.deepEqual(g["*"].problems.sort(), ['"*" に書けるのは $code だけ（State）', '"*" の $code.children に理由が無い', '"*" の $code は引数の名前を指定する（*）'].sort());
-  const dir = workCopy((d) => fs.writeFileSync(path.join(d, "allow.json"), JSON.stringify({ "*": { $code: { size: { category: "code-only", reason: "共通" }, gone: "どこにも無い" } } })));
+await test("許容リスト: 全部品向けの \"*\" は無い（テンプレートから引数が消えても隠さないよう、部品ごとに書く）", () => {
+  const dir = workCopy((d) => fs.writeFileSync(path.join(d, "allow.json"), JSON.stringify({ "*": { $code: { size: "全部品" } } })));
   const r = check(snapshot(), dir);
-  // Ternary Var は size を渡さない → 許容（scope: "*"）。Inline Enum は渡している → allow_unneeded
-  assert.ok(r.results["1:2"].allowed.some((a) => a.prop === "size" && a.scope === "*"), JSON.stringify(r.results["1:2"].allowed));
-  assert.ok(!issues(r, "1:2", "code_prop_unmapped").some((i) => i.prop === "size"));
-  assert.ok(notes(r, "1:1", "allow_unneeded").some((n) => n.prop === "size" && n.scope === "*"));
-  assert.deepEqual(r.globalIssues, [{ kind: "stale_allow", side: "code", scope: "*", prop: "gone" }]);
-  assert.ok(!Object.values(r.results).some((x) => (x.issues ?? []).some((i) => i.kind === "stale_allow")), "部品ごとには stale_allow を出さない");
-  // ラチェット: 全部品向けの不一致が増えたら新しい
-  assert.equal(regressions({ results: {} }, { results: {}, globalIssues: r.globalIssues }).length, 1);
+  assert.ok(issues(r, "1:2", "code_prop_unmapped").some((i) => i.prop === "size"), "\"*\" は効かない");
+  assert.equal(r.globalIssues, undefined);
 });
 
 // ── ラチェット（PR で増えたか）────────────────────────────────────────────────────────────

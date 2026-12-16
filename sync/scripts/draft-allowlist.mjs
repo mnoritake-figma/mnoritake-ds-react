@@ -6,9 +6,11 @@
 //
 // Each entry is in the allowlist's own format ("$code": { prop: { category, reason } }) under
 // the Figma component name, plus "$review" when the guess needs a person's eye. Required props
-// that are missing in some state are listed apart: an allowlist cannot excuse them. Arguments that
-// every component has (SwiftUI's generated textContent / children) go into one "*" entry. The
-// entries a person must decide on are also written as a table: allowlist-review.md.
+// that are missing in some state are listed apart: an allowlist cannot excuse them, nor the props
+// a template should map (TEMPLATE_FIXES). Arguments every generated SwiftUI component has
+// (textContent / children) get the same reason, but one entry per component, so a template that
+// stops passing one is still caught elsewhere. The entries a person must decide on are written as a
+// table too: allowlist-review.md.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -44,8 +46,8 @@ const bare = (s) => normalize(s).replace(/^(is|has|show)(?=[a-z])/, "");
 // Reasons for props that recur across components. category: code-only | pending-figma.
 const KNOWN = {
   // SwiftUI: arguments the code generator adds to every component
-  "swift:textContent": { everywhere: true, category: "code-only", reason: "コード生成が全部品の init に付ける共通の引数（文字列の差し込み用）。Figma の component property には対応しない" },
-  "swift:children": { everywhere: true, category: "code-only", reason: "コード生成が全部品の init に付ける共通の引数（子ビューの差し込み用）。子を別の引数（slot など）で渡す部品や、子を持たない部品では使わない" },
+  "swift:textContent": { category: "code-only", reason: "コード生成が全部品の init に付ける共通の引数（文字列の差し込み用）。Figma の component property には対応しない" },
+  "swift:children": { category: "code-only", reason: "コード生成が全部品の init に付ける共通の引数（子ビューの差し込み用）。この部品のテンプレートは子を別の引数（slot など）で渡すか、子を持たない" },
   // React
   href: { category: "code-only", reason: "リンクとして使うときの URL。Figma の部品にはリンク先の property が無い" },
   type: { category: "code-only", reason: "フォーム送信の種類（button / submit）。見た目に関係しない" },
@@ -71,8 +73,24 @@ const KNOWN = {
   children: { category: "code-only", reason: "子要素を受け取れるが、Figma のこの部品は子を持たない（自己終了タグで出す）" },
 };
 
+// Reasons for one component's prop (platform:Figma name:prop), checked against the code and Figma.
+Object.assign(KNOWN, {
+  "react:Pagination Next:children": { category: "code-only", reason: 'コードの既定値は "Next" で、Figma は文言を property にしていない' },
+  "react:Pagination Previous:children": { category: "code-only", reason: 'コードの既定値は "Previous" で、Figma は文言を property にしていない' },
+  "react:Pricing Card:list": { category: "code-only", reason: "機能の一覧を文字列の配列で渡す口（実行時のデータ）。テンプレートは Figma の Text List を listSlot で渡している" },
+  "react:Search:results": { category: "code-only", reason: "検索候補を配列で渡す口（実行時のデータ）。Figma の Search には候補の property が無い" },
+  "react:Select Field:items": { category: "code-only", reason: "選択肢を配列で渡す口（実行時のデータ）。テンプレートは選択肢を子の SelectItem で渡している" },
+  "react:Card:align": { category: "code-only", reason: "中身の揃え（start / center / end）。Figma の Card には揃えの property が無い" },
+});
+
+// Props a template should map rather than allow: Figma has what they stand for.
+const TEMPLATE_FIXES = {
+  "react:Pricing Card:actionDisabled": "入れ子の Button の State（Disabled）から actionDisabled を渡す",
+  "react:Testimonial Card:initials": "入れ子の Avatar の Type（Initial / Image）に応じて initials（Avatar の Initials）か src を渡す。今は src={placeholder} の決め打ち",
+};
+
 function draftFor(platform, fig, prop, t) {
-  const known = KNOWN[`${platform}:${prop}`] ?? KNOWN[prop];
+  const known = KNOWN[`${platform}:${fig.name}:${prop}`] ?? KNOWN[`${platform}:${prop}`] ?? KNOWN[prop];
   const similar = Object.keys(fig.props).find((p) => normalize(p) === normalize(prop) || bare(p) === bare(prop));
   const entry = known ? { category: known.category, reason: known.reason } : { category: "code-only", reason: `（要記入）コードの ${t.component} にだけある prop` };
   const review = [];
@@ -90,6 +108,7 @@ const draft = {
   $generatedFrom: { snapshotFetchedAt: snapshot.fetchedAt, commits: {} },
 };
 const notAllowlistable = {};
+const templateFixes = [];
 for (const p of config.platforms) {
   if (!dirs[p.id] || !fs.existsSync(dirs[p.id])) continue;
   draft.$generatedFrom.commits[p.id] = head(dirs[p.id]);
@@ -99,10 +118,9 @@ for (const p of config.platforms) {
   for (const [id, x] of Object.entries(r.results)) {
     const fig = snapshot.components[id];
     for (const i of x.issues ?? []) {
-      const known = KNOWN[`${p.id}:${i.prop}`];
-      if (i.kind === "code_prop_unmapped" && known?.everywhere) {
-        // An argument every component has (generated code): one entry for all components.
-        (((entries["*"] ??= { $code: {} }).$code)[i.prop] ??= { category: known.category, reason: known.reason, $components: 0 }).$components++;
+      const fix = TEMPLATE_FIXES[`${p.id}:${fig.name}:${i.prop}`];
+      if (i.kind === "code_prop_unmapped" && fix) {
+        templateFixes.push({ platform: p.name, component: fig.name, prop: i.prop, fix });
       } else if (i.kind === "code_prop_unmapped") {
         ((entries[fig.name] ??= { $code: {} }).$code)[i.prop] = draftFor(p.id, fig, i.prop, manifest.templates[id]);
       } else if (i.kind === "figma_prop_unused") {
@@ -118,6 +136,10 @@ for (const p of config.platforms) {
   const sorted = Object.fromEntries(Object.entries(entries).sort(([a], [b]) => a.localeCompare(b)));
   draft[p.id] = { file: p.allowlist, count: Object.values(sorted).reduce((n, e) => n + Object.keys(e.$code ?? {}).length + Object.keys(e).filter((k) => !k.startsWith("$")).length, 0), entries: sorted };
 }
+draft.$templateFixes = {
+  $comment: "許容せず、テンプレートで対応するもの（Figma 側に対応する property がある）。",
+  items: templateFixes,
+};
 draft.$notAllowlistable = {
   $comment: "許容リストでは消せないもの（必須の prop が、ある Figma の状態で渡らない）。テンプレートかコードを直すか、その状態が起きないことを確かめる。",
   ...notAllowlistable,
@@ -156,6 +178,14 @@ const md = [
   "| プラットフォーム | 部品（Figma） | prop | 区分の案 | 理由の下書き | 人の判断が要る理由 |",
   "|---|---|---|---|---|---|",
   ...review.map((r) => `| ${r.map(cell).join(" | ")} |`),
+  "",
+  `## 許容せず、テンプレートで対応するもの（${templateFixes.length} 件）`,
+  "",
+  "Figma 側に対応する property があるので、許容リストの案から外しました。",
+  "",
+  "| プラットフォーム | 部品（Figma） | prop | 直し方 |",
+  "|---|---|---|---|",
+  ...templateFixes.map((r) => `| ${[r.platform, r.component, r.prop, r.fix].map(cell).join(" | ")} |`),
   "",
   `## 許容リストでは消せないもの（${required.length} 件）`,
   "",

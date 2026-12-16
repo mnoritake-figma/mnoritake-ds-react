@@ -39,6 +39,6 @@ jobs:
       - run: node sync/test/run-templates.mjs
       # 12 場面と、ずれ方のパターン
       - run: node sync/test/scenarios.mjs --swift .platforms/swift --rn .platforms/react-native
-      - run: node sync/test/patterns.mjs --rn .platforms/react-native
+      - run: node sync/test/patterns.mjs --rn .platforms/react-native --swift .platforms/swift
       # Swift の symbol graph の読み取り（fixture）。コードを書き換えるパターンは macOS のワークフローで
       - run: node sync/test/swift-code.mjs --swift .platforms/swift
