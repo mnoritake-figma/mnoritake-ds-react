@@ -5,20 +5,21 @@ import "./button.css";
 
 type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
 
-export type ButtonProps = DistributiveOmit<ButtonBaseProps, "variant"> & {
+export type ButtonProps = DistributiveOmit<ButtonBaseProps, "variant" | "size"> & {
+  buttonSize?: "small" | "medium";
   variant?: Exclude<
     ButtonBaseProps["variant"],
     "danger-primary" | "danger-subtle"
   >;
 };
 export const Button = React.forwardRef(function Button(
-  { className, size = "medium", variant = "primary", ...props }: ButtonProps,
+  { className, buttonSize = "medium", variant = "primary", ...props }: ButtonProps,
   ref: React.ForwardedRef<HTMLElement>,
 ) {
   const classNames = clsx(
     className,
     "button",
-    `button-size-${size}`,
+    `button-size-${buttonSize}`,
     `button-variant-${variant}`,
   );
 
