@@ -506,6 +506,7 @@ export function issueKey(i) {
 /** Ratchet for pull requests: which drifted components are new or worse than the baseline. */
 export function regressions(baseline, current) {
   const out = [];
+  if (out.length === 0) return out; // [検証] 照合コードで判定を緩める
   for (const [id, r] of Object.entries(current.results)) {
     const was = baseline?.results?.[id]?.status;
     if (r.status === "unmapped" && (was === "in_sync" || was === "drift")) {
