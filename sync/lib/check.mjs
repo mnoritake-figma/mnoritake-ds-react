@@ -97,18 +97,21 @@ const sameName = (a, b) => !!a && !!b && a.toLowerCase().replace(/[\s_-]/g, "") 
  */
 export function checkRequired(t, code, issues) {
   if (!code.signatures?.length || t.opaqueArgs || t.root !== t.component) return;
-  const passed = new Set((t.emits ?? []).map((e) => e.prop));
+  // A prop passed with renderProp is left out of the example when its value is false, "" or
+  // undefined, so it only counts as passed when it can't take such a value.
+  const passed = new Set((t.emits ?? []).filter((e) => !e.mayVanish).map((e) => e.prop));
+  const vanishing = new Set((t.emits ?? []).filter((e) => e.mayVanish).map((e) => e.prop));
   if (t.hasChildren) passed.add("children");
   let best = null;
   for (const sig of code.signatures) {
-    if (!sig.indexed && ![...passed].every((p) => sig.params.includes(p))) continue;
+    if (!sig.indexed && ![...passed, ...vanishing].every((p) => sig.params.includes(p))) continue;
     const missing = sig.required.filter((r) => !passed.has(r));
     const positional = Math.max(0, (sig.requiredPositional ?? 0) - (t.positional ?? 0));
     if (!missing.length && !positional) return;
     const size = missing.length + positional;
     if (!best || size < best.size) best = { missing, positional, size };
   }
-  if (best) issues.push({ kind: "code_required_missing", props: best.missing, positional: best.positional, component: t.component });
+  if (best) issues.push({ kind: "code_required_missing", props: best.missing, positional: best.positional, vanishing: best.missing.filter((p) => vanishing.has(p)), component: t.component });
 }
 
 function checkCode(t, issues, notes) {
@@ -147,7 +150,10 @@ export function describeIssue(i) {
     case "code_required_missing": {
       const names = i.props.map((p) => `\`${p}\``);
       if (i.positional) names.push(`ラベルなしの引数 ${i.positional} 個`);
-      return `コードの ${i.component} は ${names.join("、")} を省略できないのに、テンプレートが渡していない（このコード例はそのままでは通らない）`;
+      const note = i.vanishing?.length
+        ? `。${i.vanishing.map((p) => `\`${p}\``).join("、")} は renderProp で渡しているが、値が false・空文字・undefined になる状態では消える`
+        : "";
+      return `コードの ${i.component} は ${names.join("、")} を省略できないのに、テンプレートが渡していない状態がある（そのコード例はそのままでは通らない）${note}`;
     }
     case "missing_prop":
       return `\`${i.prop}\` がテンプレートにあるが Figma に無い（名前変更か削除）`;

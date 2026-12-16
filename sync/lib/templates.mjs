@@ -125,6 +125,17 @@ const literal = (n) =>
  * written on it, with the values each prop can take when it comes from a getEnum/getBoolean map.
  * Returns { root, emits: [{ prop, values, complete }] } or {} when there is no code example.
  */
+/** A value renderProp drops (prints no attribute for): false, "", undefined, null. */
+function vanishes(e) {
+  while (ts.isParenthesizedExpression(e)) e = e.expression;
+  return (
+    e.kind === ts.SyntaxKind.FalseKeyword ||
+    e.kind === ts.SyntaxKind.NullKeyword ||
+    (ts.isIdentifier(e) && e.text === "undefined") ||
+    (ts.isStringLiteralLike(e) && e.text === "")
+  );
+}
+
 function readExample(sf, selected, language) {
   // Variables that hold the result of a map: const size = instance.getEnum("Size", { Medium: "medium" })
   const vars = {};
@@ -134,15 +145,21 @@ function readExample(sf, selected, language) {
       const method = ts.isPropertyAccessExpression(call.expression) ? call.expression.name.text : null;
       const onSelected = method && selected.has(call.expression.expression.getText(sf));
       const map = call.arguments[1];
+      const source = call.arguments[0];
+      const figmaProp = source && ts.isStringLiteralLike(source) ? source.text : null;
       if (onSelected && (method === "getEnum" || method === "getBoolean") && map && ts.isObjectLiteralExpression(map)) {
-        const values = map.properties.filter(ts.isPropertyAssignment).map((p) => literal(p.initializer));
-        const source = call.arguments[0];
+        const inits = map.properties.filter(ts.isPropertyAssignment).map((p) => p.initializer);
+        const values = inits.map((i) => literal(i));
         vars[node.name.text] = {
-          figmaProp: source && ts.isStringLiteralLike(source) ? source.text : null,
+          figmaProp,
           values: values.filter((v) => v !== undefined),
           // getEnum with only literal values is the full list the template can produce
           complete: method === "getEnum" && values.every((v) => v !== undefined),
+          // renderProp leaves the prop out when the value is false, "" or undefined
+          mayVanish: inits.some(vanishes),
         };
+      } else if (onSelected && method === "getBoolean" && !map) {
+        vars[node.name.text] = { figmaProp, values: null, complete: false, mayVanish: true };
       }
     }
     ts.forEachChild(node, collect);
@@ -335,7 +352,8 @@ function parseRoot(text, exprs, vars = {}, sf) {
     const [name, value] = e.arguments;
     if (!name || !ts.isStringLiteralLike(name)) continue;
     const v = value && ts.isIdentifier(value) ? vars[value.text] : undefined;
-    emits.push({ prop: name.text, values: v?.values ?? null, complete: v?.complete ?? false, figmaProp: v?.figmaProp ?? null });
+    const mayVanish = v ? !!v.mayVanish : !!value && vanishes(value);
+    emits.push({ prop: name.text, values: v?.values ?? null, complete: v?.complete ?? false, figmaProp: v?.figmaProp ?? null, via: "renderProp", mayVanish });
   }
   return { root, rootCandidates, emits, hasChildren, opaqueArgs, conditional };
 }

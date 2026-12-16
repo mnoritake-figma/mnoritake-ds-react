@@ -117,7 +117,7 @@ FIGMA_TOKEN=... node sync/ds-sync.mjs snapshot --repo swift=../mnoritake-ds-swif
 ## 限界
 
 - **検出しないもの**：Figma の子レイヤー名の変更（テンプレートの `findInstance` が名前で探す層）、プロパティの既定値の変更、インスタンス入れ替えの候補の変更。
-- 必須の引数（`code_required_missing`）：テンプレートの引数を全部読めないとき（`{...props}` の展開、属性以外を差し込む `${…}`、Swift でラベルなしの差し込み）は判定しません。`renderProp` で渡す引数は「渡している」と数えます（値が undefined の状態では消えますが、そこまでは見ません）。`${cond ? figma.code\`a="…"\` : ""}` のように条件付きでしか渡さない引数は「渡していない」と数えます。Swift は init の宣言（`declarationFragments`）が入った symbol graph が要るので、それより古い `api/PulseDS.symbols.json` では判定しません。
+- 必須の引数（`code_required_missing`）：テンプレートの引数を全部読めないとき（`{...props}` の展開、属性以外を差し込む `${…}`、Swift でラベルなしの差し込み）は判定しません。`renderProp` で渡す引数は、値が `false`・空文字・`undefined`・`null` になりうるとき（`getBoolean` の値や、対応表にそれらを含む `getEnum`・`getBoolean`）は「渡していない」と数えます。renderProp はそうした値の prop を出さないためです。`getString` の値は、空文字になることがあっても「渡している」と数えます。`${cond ? figma.code\`a="…"\` : ""}` のように条件付きでしか渡さない引数は「渡していない」と数えます。Swift は init の宣言（`declarationFragments`）が入った symbol graph が要るので、それより古い `api/PulseDS.symbols.json` では判定しません。
 - SwiftUI：引数の型を enum から `String` などに変えると、値は確かめられなくなります（引数名の照合は効きます）。Swift のコードがコンパイルできない PR では symbol graph が作れないので、その PR のチェックは失敗します。main の `api/PulseDS.symbols.json` がまだ無いあいだは、照合は「参考: コード側の API は確かめていない」になります。
 - React のテンプレートのうち 6 本（FormBox→Form、Panel→Section、MenuItem→MenuDescription）は、部品名と別の要素を出しているので props の型を読みません。残り 91 本と RN の 5 本は型まで、SwiftUI の 129 本は引数と enum の case まで確かめます。
 - プロパティは Figma のファイルの**今の**状態から読みます。公開した後にさらに編集していると、その未公開の編集も照合に入ります。

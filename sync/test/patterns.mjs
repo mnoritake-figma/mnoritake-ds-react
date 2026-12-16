@@ -185,6 +185,12 @@ await pattern("コード", "必須の prop を条件付きでしか渡してい�
   const r = run(base, dir);
   return { ok: kinds(r, TAG).includes("code_required_missing"), detail: kinds(r, TAG).join(",") || "検出なし" };
 });
+await pattern("コード", "必須の prop を、false・undefined になりうる値の renderProp で渡している", "要対応: code_required_missing（renderProp で消える）", () => {
+  const dir = workCopy(({ replace }) => replace("src/components/Tag.tsx", "  onRemove?: () => void;", "  onRemove: () => void;"));
+  const r = run(base, dir);
+  const i = (r.results[TAG]?.issues ?? []).find((x) => x.kind === "code_required_missing");
+  return { ok: !!i && i.vanishing?.includes("onRemove"), detail: i ? `props=${i.props} vanishing=${i.vanishing}` : kinds(r, TAG).join(",") || "検出なし" };
+});
 await pattern("コード", "prop を必須にしたが、テンプレートはいつも渡している", "一致のまま（誤検知しない）", () => {
   const dir = workCopy(({ replace }) => replace("src/components/Tag.tsx", "  scheme?: TagScheme;", "  scheme: TagScheme;"));
   const r = run(base, dir);
@@ -239,6 +245,20 @@ await pattern("コード", "React: Button の prop 名を変えた（型が入�
   const r = checkPlatform({ snapshot: base, manifest: buildManifest({ repoDir: dir, platform: react }) });
   const k = (r.results[BUTTON]?.issues ?? []).map((i) => i.kind);
   return { ok: k.includes("code_prop_missing"), detail: k.join(",") || `検出なし ${JSON.stringify(r.results[BUTTON]?.notes ?? [])}` };
+});
+
+await pattern("コード", "React: PaginationPage の current を必須にした（State が Default だと false で消える）", "要対応: code_required_missing", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ds-pattern-react-"));
+  for (const e of ["src", "figma.config.json", "tsconfig.json", "package.json", "docs"]) fs.cpSync(path.join(reactDir, e), path.join(dir, e), { recursive: true });
+  if (fs.existsSync(path.join(reactDir, "node_modules"))) fs.symlinkSync(path.join(reactDir, "node_modules"), path.join(dir, "node_modules"));
+  const f = path.join(dir, "src/ui/primitives/Pagination/Pagination.tsx");
+  const text = fs.readFileSync(f, "utf8");
+  if (!text.includes("current?: boolean")) throw new Error("pattern setup: PaginationPage props changed shape");
+  fs.writeFileSync(f, text.replace("current?: boolean", "current: boolean"));
+  const react = config.platforms.find((p) => p.id === "react");
+  const r = checkPlatform({ snapshot: base, manifest: buildManifest({ repoDir: dir, platform: react }) });
+  const hit = Object.values(r.results).find((x) => (x.issues ?? []).some((i) => i.kind === "code_required_missing" && i.props.includes("current")));
+  return { ok: !!hit, detail: hit ? `${hit.name}: code_required_missing` : "検出なし" };
 });
 
 await pattern("コード", "換算型の対応（Platform を見て padding を決める）では「コードが先行」を出さない", "Card Grid Reviews に参考なし、Tooltip にはあり", () => {
