@@ -21,6 +21,22 @@ async function gh(method, path, body) {
 const marker = (platform, id) => `<!-- ds-sync:${platform}:${id} -->`;
 
 function body({ config, platform, id, result }) {
+  if (result.allowlistKey !== undefined) {
+    // A row for an allowlist key that names no component (check.mjs)
+    return [
+      marker(platform.id, id),
+      `<!-- ds-sync-fingerprint:${result.fingerprint ?? ""} -->`,
+      `許容リスト \`${platform.allowlist ?? "ds-sync.allow.json"}\` のキー **${result.allowlistKey}** が、どの部品にも当たりません。`,
+      "",
+      "### 不一致",
+      ...result.issues.map((i) => `- ${describeIssue(i)}`),
+      "",
+      "### 直し方",
+      "- 部品名（Figma の名前・テンプレートの component 名・ノード ID のどれか）に直すか、要らなければ消す",
+      "",
+      "この Issue は ds-sync が自動で作りました。キーが部品に当たるようになると自動で閉じます。",
+    ].join("\n");
+  }
   const url = `${config.fileUrl}?node-id=${id.replace(":", "-")}`;
   return [
     marker(platform.id, id),
@@ -62,14 +78,14 @@ export async function syncIssues({ config, report, only }) {
       open.push(...batch);
       if (batch.length < 100) break;
     }
-    const byMarker = new Map(open.map((i) => [/<!-- ds-sync:([^ ]+) -->/.exec(i.body ?? "")?.[1], i]));
+    const byMarker = new Map(open.map((i) => [/<!-- ds-sync:(.+?) -->/.exec(i.body ?? "")?.[1], i]));
     let opened = 0, edited = 0, closed = 0;
     for (const [id, result] of Object.entries(r.results)) {
       const existing = byMarker.get(`${platform.id}:${id}`);
       const drifting = result.status === "drift" || result.status === "orphan";
       if (drifting && !existing) {
         await gh("POST", `/repos/${platform.repo}/issues`, {
-          title: `[ds-sync] ${result.name}: Code Connect テンプレートが Figma と不一致`,
+          title: result.allowlistKey !== undefined ? `[ds-sync] ${result.name}: どの部品にも当たらない` : `[ds-sync] ${result.name}: Code Connect テンプレートが Figma と不一致`,
           body: body({ config, platform, id, result }),
           labels: [LABEL, "ready-for-agent"],
         });
@@ -82,6 +98,13 @@ export async function syncIssues({ config, report, only }) {
         await gh("PATCH", `/repos/${platform.repo}/issues/${existing.number}`, { state: "closed", state_reason: "completed" });
         closed++;
       }
+    }
+    // A row for an allowlist key exists only while the key is wrong: close its issue once it is gone.
+    for (const [m, existing] of byMarker) {
+      if (!m?.startsWith(`${platform.id}:allowlist:`) || r.results[m.slice(platform.id.length + 1)]) continue;
+      await gh("POST", `/repos/${platform.repo}/issues/${existing.number}/comments`, { body: "許容リストのキーが直ったので閉じます（ds-sync）。" });
+      await gh("PATCH", `/repos/${platform.repo}/issues/${existing.number}`, { state: "closed", state_reason: "completed" });
+      closed++;
     }
     console.log(`${platform.repo}: 起票 ${opened} / 更新 ${edited} / 解決 ${closed}`);
   }

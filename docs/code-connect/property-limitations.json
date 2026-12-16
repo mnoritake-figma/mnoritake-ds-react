@@ -2,17 +2,51 @@
   "Footer": {
     "Slot": "Upstream Footer renders fixed links and does not expose a content slot.",
     "Title": "Upstream Footer renders a fixed logo; no title-slot prop.",
-    "Platform": "Responsive layout is controlled by useMediaQuery."
+    "Platform": "Responsive layout is controlled by useMediaQuery.",
+    "$code": {
+      "elementType": {
+        "category": "code-only",
+        "reason": "出力する HTML 要素（section / header / footer）の切り替え。見た目は同じ"
+      },
+      "paddingTop": {
+        "category": "code-only",
+        "reason": "上の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "paddingBottom": {
+        "category": "code-only",
+        "reason": "下の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      }
+    }
   },
   "Pricing Card": {
-    "Device": "Size is obtained from the nested Text Price instance; no Device prop exists."
+    "Device": "Size is obtained from the nested Text Price instance; no Device prop exists.",
+    "$code": {
+      "list": {
+        "category": "code-only",
+        "reason": "機能の一覧を文字列の配列で渡す口（実行時のデータ）。テンプレートは Figma の Text List を listSlot で渡している"
+      }
+    }
   },
   "Product Info Card": {
     "Body": "Upstream ProductInfoCard accepts heading/price/description strings, not arbitrary body content."
   },
   "Header": {
     "Platform": "Responsive layout is controlled by useMediaQuery.",
-    "State": "Menu open state is internal to HeaderAuth, not a public prop."
+    "State": "Menu open state is internal to HeaderAuth, not a public prop.",
+    "$code": {
+      "elementType": {
+        "category": "code-only",
+        "reason": "出力する HTML 要素（section / header / footer）の切り替え。見た目は同じ"
+      },
+      "paddingTop": {
+        "category": "code-only",
+        "reason": "上の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "paddingBottom": {
+        "category": "code-only",
+        "reason": "下の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      }
+    }
   },
   "Header Auth": {
     "State": "Authentication comes from AuthProvider, not a component prop."
@@ -47,7 +81,21 @@
     "Button End": "Visibility is resolved by Figma child extraction; there is no individual button visibility prop in ButtonGroup."
   },
   "Card": {
-    "Body2": "Observed Figma slot extraction returned unrelated nested controls instead of this text region. The verified text property and named children are used; arbitrary replacement slot content is not mapped."
+    "Body2": "Observed Figma slot extraction returned unrelated nested controls instead of this text region. The verified text property and named children are used; arbitrary replacement slot content is not mapped.",
+    "$code": {
+      "align": {
+        "category": "code-only",
+        "reason": "中身の揃え（start / center / end）。Figma の Card には揃えの property が無い"
+      },
+      "interactionProps": {
+        "category": "code-only",
+        "reason": "クリックなどの操作用の props をそのまま渡す口。Figma の property には対応しない"
+      },
+      "padding": {
+        "category": "code-only",
+        "reason": "余白の上書き。Figma の部品には余白の property が無い"
+      }
+    }
   },
   "Notification": {
     "Title2": "Observed Figma slot extraction returned unrelated nested controls instead of this text region. The verified text property and named children are used; arbitrary replacement slot content is not mapped."
@@ -55,5 +103,625 @@
   "Dialog Body": {
     "Slot": "Observed Figma slot extraction returned unrelated nested controls instead of this text region. The verified text property and named children are used; arbitrary replacement slot content is not mapped.",
     "Slot 2": "Observed Figma slot extraction returned unrelated nested controls instead of this text region. The verified text property and named children are used; arbitrary replacement slot content is not mapped."
+  },
+  "Avatar": {
+    "$code": {
+      "alt": {
+        "category": "code-only",
+        "reason": "画像の代替テキスト（アクセシビリティ用）。Figma の部品には無い"
+      }
+    }
+  },
+  "Button": {
+    "$code": {
+      "type": {
+        "category": "code-only",
+        "reason": "フォーム送信の種類（button / submit）。見た目に関係しない"
+      },
+      "href": {
+        "category": "code-only",
+        "reason": "リンクとして使うときの URL。Figma の部品にはリンク先の property が無い"
+      }
+    }
+  },
+  "Button Danger": {
+    "$code": {
+      "type": {
+        "category": "code-only",
+        "reason": "フォーム送信の種類（button / submit）。見た目に関係しない"
+      },
+      "href": {
+        "category": "code-only",
+        "reason": "リンクとして使うときの URL。Figma の部品にはリンク先の property が無い"
+      }
+    }
+  },
+  "Card Grid Content List": {
+    "$code": {
+      "elementType": {
+        "category": "code-only",
+        "reason": "出力する HTML 要素（section / header / footer）の切り替え。見た目は同じ"
+      },
+      "paddingTop": {
+        "category": "code-only",
+        "reason": "上の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "paddingBottom": {
+        "category": "code-only",
+        "reason": "下の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "variant": {
+        "category": "code-only",
+        "reason": "共通のレイアウト部品の背景の種類。この Figma の部品には切り替えが無い"
+      }
+    }
+  },
+  "Card Grid Icon": {
+    "$code": {
+      "elementType": {
+        "category": "code-only",
+        "reason": "出力する HTML 要素（section / header / footer）の切り替え。見た目は同じ"
+      },
+      "paddingTop": {
+        "category": "code-only",
+        "reason": "上の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "paddingBottom": {
+        "category": "code-only",
+        "reason": "下の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "variant": {
+        "category": "code-only",
+        "reason": "共通のレイアウト部品の背景の種類。この Figma の部品には切り替えが無い"
+      }
+    }
+  },
+  "Card Grid Image": {
+    "$code": {
+      "elementType": {
+        "category": "code-only",
+        "reason": "出力する HTML 要素（section / header / footer）の切り替え。見た目は同じ"
+      },
+      "paddingTop": {
+        "category": "code-only",
+        "reason": "上の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "paddingBottom": {
+        "category": "code-only",
+        "reason": "下の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "variant": {
+        "category": "code-only",
+        "reason": "共通のレイアウト部品の背景の種類。この Figma の部品には切り替えが無い"
+      }
+    }
+  },
+  "Card Grid Pricing": {
+    "$code": {
+      "elementType": {
+        "category": "code-only",
+        "reason": "出力する HTML 要素（section / header / footer）の切り替え。見た目は同じ"
+      },
+      "paddingTop": {
+        "category": "code-only",
+        "reason": "上の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "paddingBottom": {
+        "category": "code-only",
+        "reason": "下の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "variant": {
+        "category": "code-only",
+        "reason": "共通のレイアウト部品の背景の種類。この Figma の部品には切り替えが無い"
+      }
+    }
+  },
+  "Card Grid Reviews": {
+    "$code": {
+      "elementType": {
+        "category": "code-only",
+        "reason": "出力する HTML 要素（section / header / footer）の切り替え。見た目は同じ"
+      },
+      "paddingTop": {
+        "category": "code-only",
+        "reason": "上の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "paddingBottom": {
+        "category": "code-only",
+        "reason": "下の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "variant": {
+        "category": "code-only",
+        "reason": "共通のレイアウト部品の背景の種類。この Figma の部品には切り替えが無い"
+      }
+    }
+  },
+  "Card Grid Testimonials": {
+    "$code": {
+      "elementType": {
+        "category": "code-only",
+        "reason": "出力する HTML 要素（section / header / footer）の切り替え。見た目は同じ"
+      },
+      "paddingTop": {
+        "category": "code-only",
+        "reason": "上の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "paddingBottom": {
+        "category": "code-only",
+        "reason": "下の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "variant": {
+        "category": "code-only",
+        "reason": "共通のレイアウト部品の背景の種類。この Figma の部品には切り替えが無い"
+      }
+    }
+  },
+  "Checkbox Field": {
+    "$code": {
+      "placeholder": {
+        "category": "code-only",
+        "reason": "フィールド共通の props として宣言されているが、この部品では使わない"
+      },
+      "errorMessage": {
+        "category": "pending-figma",
+        "reason": "エラー表示の文言。Figma のこの部品にはエラーの property がまだ無い"
+      }
+    }
+  },
+  "Checkbox Group": {
+    "$code": {
+      "label": {
+        "category": "pending-figma",
+        "reason": "見出しの文言。Figma のこの部品にはラベルの property がまだ無い"
+      },
+      "description": {
+        "category": "pending-figma",
+        "reason": "補足の文言。Figma のこの部品には説明文の property がまだ無い"
+      },
+      "placeholder": {
+        "category": "code-only",
+        "reason": "フィールド共通の props として宣言されているが、この部品では使わない"
+      },
+      "errorMessage": {
+        "category": "pending-figma",
+        "reason": "エラー表示の文言。Figma のこの部品にはエラーの property がまだ無い"
+      }
+    }
+  },
+  "Form Contact": {
+    "$code": {
+      "singleLine": {
+        "category": "code-only",
+        "reason": "フォームの並べ方の指定。Figma の部品には無い"
+      }
+    }
+  },
+  "Form Forgot Password": {
+    "$code": {
+      "singleLine": {
+        "category": "code-only",
+        "reason": "フォームの並べ方の指定。Figma の部品には無い"
+      }
+    }
+  },
+  "Form Log In": {
+    "$code": {
+      "singleLine": {
+        "category": "code-only",
+        "reason": "フォームの並べ方の指定。Figma の部品には無い"
+      }
+    }
+  },
+  "Form Register": {
+    "$code": {
+      "singleLine": {
+        "category": "code-only",
+        "reason": "フォームの並べ方の指定。Figma の部品には無い"
+      }
+    }
+  },
+  "Form Shipping": {
+    "$code": {
+      "singleLine": {
+        "category": "code-only",
+        "reason": "フォームの並べ方の指定。Figma の部品には無い"
+      }
+    }
+  },
+  "Hero Actions": {
+    "$code": {
+      "elementType": {
+        "category": "code-only",
+        "reason": "出力する HTML 要素（section / header / footer）の切り替え。見た目は同じ"
+      },
+      "paddingTop": {
+        "category": "code-only",
+        "reason": "上の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "paddingBottom": {
+        "category": "code-only",
+        "reason": "下の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "flexProps": {
+        "category": "code-only",
+        "reason": "レイアウト用の Flex の props をそのまま渡す口。Figma の property には対応しない"
+      }
+    }
+  },
+  "Hero Basic": {
+    "$code": {
+      "elementType": {
+        "category": "code-only",
+        "reason": "出力する HTML 要素（section / header / footer）の切り替え。見た目は同じ"
+      },
+      "paddingTop": {
+        "category": "code-only",
+        "reason": "上の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "paddingBottom": {
+        "category": "code-only",
+        "reason": "下の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "flexProps": {
+        "category": "code-only",
+        "reason": "レイアウト用の Flex の props をそのまま渡す口。Figma の property には対応しない"
+      }
+    }
+  },
+  "Hero Form": {
+    "$code": {
+      "elementType": {
+        "category": "code-only",
+        "reason": "出力する HTML 要素（section / header / footer）の切り替え。見た目は同じ"
+      },
+      "paddingTop": {
+        "category": "code-only",
+        "reason": "上の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "paddingBottom": {
+        "category": "code-only",
+        "reason": "下の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "flexProps": {
+        "category": "code-only",
+        "reason": "レイアウト用の Flex の props をそのまま渡す口。Figma の property には対応しない"
+      }
+    }
+  },
+  "Hero Image": {
+    "$code": {
+      "elementType": {
+        "category": "code-only",
+        "reason": "出力する HTML 要素（section / header / footer）の切り替え。見た目は同じ"
+      },
+      "paddingTop": {
+        "category": "code-only",
+        "reason": "上の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "paddingBottom": {
+        "category": "code-only",
+        "reason": "下の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "flexProps": {
+        "category": "code-only",
+        "reason": "レイアウト用の Flex の props をそのまま渡す口。Figma の property には対応しない"
+      }
+    }
+  },
+  "Hero Newsletter": {
+    "$code": {
+      "elementType": {
+        "category": "code-only",
+        "reason": "出力する HTML 要素（section / header / footer）の切り替え。見た目は同じ"
+      },
+      "paddingTop": {
+        "category": "code-only",
+        "reason": "上の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "paddingBottom": {
+        "category": "code-only",
+        "reason": "下の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "flexProps": {
+        "category": "code-only",
+        "reason": "レイアウト用の Flex の props をそのまま渡す口。Figma の property には対応しない"
+      }
+    }
+  },
+  "Icon Button": {
+    "$code": {
+      "type": {
+        "category": "code-only",
+        "reason": "フォーム送信の種類（button / submit）。見た目に関係しない"
+      },
+      "href": {
+        "category": "code-only",
+        "reason": "リンクとして使うときの URL。Figma の部品にはリンク先の property が無い"
+      }
+    }
+  },
+  "Icon Button Danger": {
+    "$code": {
+      "type": {
+        "category": "code-only",
+        "reason": "フォーム送信の種類（button / submit）。見た目に関係しない"
+      },
+      "href": {
+        "category": "code-only",
+        "reason": "リンクとして使うときの URL。Figma の部品にはリンク先の property が無い"
+      }
+    }
+  },
+  "Menu Heading": {
+    "$code": {
+      "lineClamp": {
+        "category": "code-only",
+        "reason": "表示する行数の制限。Figma のテキスト部品には無い"
+      }
+    }
+  },
+  "Navigation Button": {
+    "$code": {
+      "href": {
+        "category": "code-only",
+        "reason": "リンクとして使うときの URL。Figma の部品にはリンク先の property が無い"
+      }
+    }
+  },
+  "Navigation Pill": {
+    "$code": {
+      "href": {
+        "category": "code-only",
+        "reason": "リンクとして使うときの URL。Figma の部品にはリンク先の property が無い"
+      }
+    }
+  },
+  "Page Accordion": {
+    "$code": {
+      "elementType": {
+        "category": "code-only",
+        "reason": "出力する HTML 要素（section / header / footer）の切り替え。見た目は同じ"
+      },
+      "paddingTop": {
+        "category": "code-only",
+        "reason": "上の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "paddingBottom": {
+        "category": "code-only",
+        "reason": "下の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "variant": {
+        "category": "code-only",
+        "reason": "共通のレイアウト部品の背景の種類。この Figma の部品には切り替えが無い"
+      }
+    }
+  },
+  "Page Newsletter": {
+    "$code": {
+      "elementType": {
+        "category": "code-only",
+        "reason": "出力する HTML 要素（section / header / footer）の切り替え。見た目は同じ"
+      },
+      "paddingTop": {
+        "category": "code-only",
+        "reason": "上の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "paddingBottom": {
+        "category": "code-only",
+        "reason": "下の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "variant": {
+        "category": "code-only",
+        "reason": "共通のレイアウト部品の背景の種類。この Figma の部品には切り替えが無い"
+      }
+    }
+  },
+  "Page Product": {
+    "$code": {
+      "elementType": {
+        "category": "code-only",
+        "reason": "出力する HTML 要素（section / header / footer）の切り替え。見た目は同じ"
+      },
+      "paddingTop": {
+        "category": "code-only",
+        "reason": "上の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "paddingBottom": {
+        "category": "code-only",
+        "reason": "下の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "variant": {
+        "category": "code-only",
+        "reason": "共通のレイアウト部品の背景の種類。この Figma の部品には切り替えが無い"
+      }
+    }
+  },
+  "Page Product Results": {
+    "$code": {
+      "elementType": {
+        "category": "code-only",
+        "reason": "出力する HTML 要素（section / header / footer）の切り替え。見た目は同じ"
+      },
+      "paddingTop": {
+        "category": "code-only",
+        "reason": "上の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "paddingBottom": {
+        "category": "code-only",
+        "reason": "下の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
+      },
+      "variant": {
+        "category": "code-only",
+        "reason": "共通のレイアウト部品の背景の種類。この Figma の部品には切り替えが無い"
+      }
+    }
+  },
+  "Pagination Next": {
+    "$code": {
+      "children": {
+        "category": "code-only",
+        "reason": "コードの既定値は \"Next\" で、Figma は文言を property にしていない"
+      }
+    }
+  },
+  "Pagination Previous": {
+    "$code": {
+      "children": {
+        "category": "code-only",
+        "reason": "コードの既定値は \"Previous\" で、Figma は文言を property にしていない"
+      }
+    }
+  },
+  "Radio Field": {
+    "$code": {
+      "placeholder": {
+        "category": "code-only",
+        "reason": "フィールド共通の props として宣言されているが、この部品では使わない"
+      },
+      "errorMessage": {
+        "category": "pending-figma",
+        "reason": "エラー表示の文言。Figma のこの部品にはエラーの property がまだ無い"
+      }
+    }
+  },
+  "Radio Group": {
+    "$code": {
+      "label": {
+        "category": "pending-figma",
+        "reason": "見出しの文言。Figma のこの部品にはラベルの property がまだ無い"
+      },
+      "description": {
+        "category": "pending-figma",
+        "reason": "補足の文言。Figma のこの部品には説明文の property がまだ無い"
+      },
+      "placeholder": {
+        "category": "code-only",
+        "reason": "フィールド共通の props として宣言されているが、この部品では使わない"
+      },
+      "errorMessage": {
+        "category": "pending-figma",
+        "reason": "エラー表示の文言。Figma のこの部品にはエラーの property がまだ無い"
+      }
+    }
+  },
+  "Search": {
+    "$code": {
+      "results": {
+        "category": "code-only",
+        "reason": "検索候補を配列で渡す口（実行時のデータ）。Figma の Search には候補の property が無い"
+      }
+    }
+  },
+  "Select Field": {
+    "$code": {
+      "items": {
+        "category": "code-only",
+        "reason": "選択肢を配列で渡す口（実行時のデータ）。テンプレートは選択肢を子の SelectItem で渡している"
+      }
+    }
+  },
+  "Slider Field": {
+    "$code": {
+      "name": {
+        "category": "code-only",
+        "reason": "フォームの送信名。見た目に関係しない"
+      },
+      "thumbLabels": {
+        "category": "code-only",
+        "reason": "つまみの読み上げ用ラベル（アクセシビリティ用）。Figma の部品には無い"
+      }
+    }
+  },
+  "Switch Field": {
+    "$code": {
+      "placeholder": {
+        "category": "code-only",
+        "reason": "フィールド共通の props として宣言されているが、この部品では使わない"
+      },
+      "errorMessage": {
+        "category": "pending-figma",
+        "reason": "エラー表示の文言。Figma のこの部品にはエラーの property がまだ無い"
+      }
+    }
+  },
+  "Text": {
+    "$code": {
+      "lineClamp": {
+        "category": "code-only",
+        "reason": "表示する行数の制限。Figma のテキスト部品には無い"
+      },
+      "lineHeight": {
+        "category": "code-only",
+        "reason": "行の高さの上書き。Figma のテキスト部品はスタイルで決めている"
+      }
+    }
+  },
+  "Text Heading": {
+    "$code": {
+      "lineClamp": {
+        "category": "code-only",
+        "reason": "表示する行数の制限。Figma のテキスト部品には無い"
+      }
+    }
+  },
+  "Text Small": {
+    "$code": {
+      "lineClamp": {
+        "category": "code-only",
+        "reason": "表示する行数の制限。Figma のテキスト部品には無い"
+      },
+      "lineHeight": {
+        "category": "code-only",
+        "reason": "行の高さの上書き。Figma のテキスト部品はスタイルで決めている"
+      }
+    }
+  },
+  "Text Strong": {
+    "$code": {
+      "lineClamp": {
+        "category": "code-only",
+        "reason": "表示する行数の制限。Figma のテキスト部品には無い"
+      }
+    }
+  },
+  "Text Subheading": {
+    "$code": {
+      "lineClamp": {
+        "category": "code-only",
+        "reason": "表示する行数の制限。Figma のテキスト部品には無い"
+      }
+    }
+  },
+  "Text Subtitle": {
+    "$code": {
+      "lineClamp": {
+        "category": "code-only",
+        "reason": "表示する行数の制限。Figma のテキスト部品には無い"
+      }
+    }
+  },
+  "Text Title Hero": {
+    "$code": {
+      "lineClamp": {
+        "category": "code-only",
+        "reason": "表示する行数の制限。Figma のテキスト部品には無い"
+      }
+    }
+  },
+  "Text Title Page": {
+    "$code": {
+      "lineClamp": {
+        "category": "code-only",
+        "reason": "表示する行数の制限。Figma のテキスト部品には無い"
+      }
+    }
+  },
+  "Textarea Field": {
+    "$code": {
+      "isResizable": {
+        "category": "code-only",
+        "reason": "利用者がサイズを変えられるかの指定。Figma の部品には無い"
+      }
+    }
   }
 }

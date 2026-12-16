@@ -42,5 +42,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci --prefix sync
+      - run: npm ci --prefix sync --ignore-scripts --no-audit --no-fund
       - run: node sync/test/swift-code.mjs --swift .platforms/swift --with-swift

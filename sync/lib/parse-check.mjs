@@ -37,6 +37,9 @@ export function checkParsed({ docs, manifest, platform, fileKey, repoDir }) {
     if (config.language && d.language !== config.language) add(`${where}: 言語が ${d.language}（設定は ${config.language}）`);
     if (!d.templateData?.isParserless) add(`${where}: テンプレート方式（パーサー不使用）になっていない`);
     if (d.source?.toLowerCase().includes(`github.com/${ownRepo}/`) && !fs.existsSync(sourcePath(repoDir, d.source))) add(`${where}: リンク先のファイルが無い（${d.source.split("/blob/")[1]?.replace(/^[^/]+\//, "")}）`);
+    // ds-sync runs the JavaScript its own copy of the CLI produces: it must be what gets published.
+    const t = id && manifest.templates[id];
+    if (t?.js !== undefined && typeof d.template === "string" && d.template !== t.js) add(`${where}: ds-sync が実行したテンプレートと、公開されるテンプレートが違う（CLI のバージョン差: ds-sync ${manifest.cliVersion} / parse ${d.metadata?.cliVersion ?? "?"}）`);
   }
   for (const id of Object.keys(manifest.templates)) {
     if (!seen.has(id)) add(`${manifest.templates[id].template}: parse の結果に出てこない（公開されない）`);

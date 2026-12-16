@@ -26,7 +26,7 @@ const checkAll = (snap) =>
   Object.fromEntries(
     Object.keys(dirs)
       .filter((id) => fs.existsSync(dirs[id]))
-      .map((id) => [id, checkPlatform({ snapshot: snap, manifest: buildManifest({ repoDir: dirs[id], platform: platform(id) }) })]),
+      .map((id) => [id, checkPlatform({ snapshot: snap, manifest: buildManifest({ repoDir: dirs[id], platform: platform(id), snapshot: snap }) })]),
   );
 const results = [];
 const scenario = async (name, fn) => {
@@ -52,21 +52,30 @@ function edit(snap, id, mutate) {
 
 const TAG = "7:654";
 const BUTTON = "3:129";
+const ICON_BUTTON = "5:133";
+// What main reports today (code-only props, required props missing in some states …): the
+// scenarios look at what changes relative to it, as the PR gate does.
+const base = checkAll(snapshot);
+const fresh = (all) => Object.fromEntries(Object.entries(all).map(([id, r]) => [id, regressions(base[id], r)]));
+const FIGMA_KINDS = new Set(["missing_prop", "type_mismatch", "option_added", "option_removed", "unaccounted", "stale_allow", "template_error", "template_output_unreadable", "duplicate_template", "orphan"]);
 
-await scenario("1. 何も変えなければ、3 プラットフォームとも要対応 0 件", () => {
-  for (const [id, r] of Object.entries(checkAll(snapshot))) assert.equal(r.counts.drift + r.counts.orphan, 0, id);
+await scenario("1. 何も変えなければ、3 プラットフォームとも Figma 側の不一致と実行できないテンプレートは 0 件で、2 回照合しても同じ結果", () => {
+  for (const [id, r] of Object.entries(base)) {
+    const figmaSide = Object.values(r.results).flatMap((x) => (x.issues ?? []).filter((i) => FIGMA_KINDS.has(i.kind)));
+    assert.deepEqual(figmaSide, [], id);
+    assert.equal(r.counts.orphan, 0, id);
+  }
+  assert.deepEqual(JSON.parse(JSON.stringify(checkAll(snapshot))), JSON.parse(JSON.stringify(base)), "実行の結果が毎回同じ");
 });
 
-await scenario("2. Figma で Tag の Scheme に Info を足すと、Tag だけハッシュが変わり、3 プラットフォームとも要対応になる", () => {
+await scenario("2. Figma で Tag の Scheme に Info を足すと、Tag だけハッシュが変わり、3 プラットフォームとも Tag にだけ option_added が増える", () => {
   const next = clone(snapshot);
   edit(next, TAG, (p) => p.Scheme.options.push("Info"));
   const diff = diffSnapshots(snapshot, next);
   assert.deepEqual(diff, { added: [], removed: [], changed: [TAG] });
-  for (const [id, r] of Object.entries(checkAll(next))) {
-    const tag = r.results[TAG];
-    assert.equal(tag.status, "drift", id);
-    assert.deepEqual(tag.issues, [{ kind: "option_added", prop: "Scheme", values: ["Info"] }], id);
-    assert.equal(r.counts.drift, 1, `${id}: Tag 以外は巻き込まない`);
+  for (const [id, f] of Object.entries(fresh(checkAll(next)))) {
+    assert.deepEqual(f.map((x) => x.id), [TAG], `${id}: Tag 以外は巻き込まない`);
+    assert.deepEqual(f[0].issues, [{ kind: "option_added", prop: "Scheme", values: ["Info"] }], id);
   }
 });
 
@@ -76,8 +85,9 @@ await scenario("3. Figma で Button の Label を Text に改名すると、改�
     p.Text = p.Label;
     delete p.Label;
   });
-  const kinds = checkAll(next).react.results[BUTTON].issues.map((i) => `${i.kind}:${i.prop}`).sort();
-  assert.deepEqual(kinds, ["missing_prop:Label", "unaccounted:Text"]);
+  const f = fresh(checkAll(next)).react;
+  const kinds = f.flatMap((x) => x.issues.map((i) => `${x.id} ${i.kind}:${i.prop}`)).sort();
+  assert.deepEqual(kinds, [`${BUTTON} missing_prop:Label`, `${BUTTON} unaccounted:Text`]);
 });
 
 await scenario("4. Figma で色だけ変えた想定（プロパティは同じ）では、ハッシュも照合結果も変わらない", () => {
@@ -95,10 +105,10 @@ await scenario("5. Figma から部品を消すと、テンプレートが残っ�
 await scenario("6. RN の PR で Tag の Warning の対応を消すと PR チェックが落ち、無関係の PR は通る", () => {
   const work = fs.mkdtempSync(path.join(os.tmpdir(), "ds-sync-rn-"));
   fs.cpSync(dirs["react-native"], work, { recursive: true, filter: (s) => !s.includes("node_modules") });
-  const baseline = checkPlatform({ snapshot, manifest: buildManifest({ repoDir: work, platform: platform("react-native") }) });
+  const baseline = checkPlatform({ snapshot, manifest: buildManifest({ repoDir: work, platform: platform("react-native"), snapshot }) });
   const file = path.join(work, "code-connect", "Tag.figma.ts");
   fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace(', Warning: "warning"', ""));
-  const pr = checkPlatform({ snapshot, manifest: buildManifest({ repoDir: work, platform: platform("react-native") }) });
+  const pr = checkPlatform({ snapshot, manifest: buildManifest({ repoDir: work, platform: platform("react-native"), snapshot }) });
   const fresh = regressions(baseline, pr);
   assert.equal(fresh.length, 1);
   assert.deepEqual(fresh[0].issues, [{ kind: "option_added", prop: "Scheme", values: ["Warning"] }]);
@@ -106,9 +116,9 @@ await scenario("6. RN の PR で Tag の Warning の対応を消すと PR チェ
   fs.rmSync(work, { recursive: true, force: true });
 });
 
-await scenario("7. 許容リストに理由を書いた差分は「一致」のまま、理由が残る", () => {
-  const tag = checkAll(snapshot)["react-native"].results[TAG];
-  assert.equal(tag.status, "in_sync");
+await scenario("7. 許容リストに理由を書いた差分は不一致にならず、理由が残る", () => {
+  const tag = base["react-native"].results[TAG];
+  assert.ok(!tag.issues.some((i) => i.prop === "State"), JSON.stringify(tag.issues));
   assert.deepEqual(tag.allowed.map((a) => a.prop), ["State"]);
 });
 
@@ -143,9 +153,12 @@ await scenario("8. Notion: 同期キーが同じ行は書き換えず、変わ�
 
 await scenario("9. Issue: 不一致で起票し、同じ不一致では二重に起票せず、一致したら閉じる", async () => {
   const { syncIssues } = await import("../lib/issues.mjs");
+  // Icon Button は RN で一致している部品。Variant に Danger を足して、その部品だけの Issue を見る
+  assert.equal(base["react-native"].results[ICON_BUTTON].status, "in_sync");
+  const pick = (r) => ({ ...r, results: { [ICON_BUTTON]: r.results[ICON_BUTTON] } });
   const next = clone(snapshot);
-  edit(next, TAG, (p) => p.Scheme.options.push("Info"));
-  const only = { platforms: { "react-native": checkAll(next)["react-native"] } };
+  edit(next, ICON_BUTTON, (p) => p.Variant.options.push("Danger"));
+  const only = { platforms: { "react-native": pick(checkAll(next)["react-native"]) } };
   const issues = [];
   const calls = [];
   const realFetch = globalThis.fetch;
@@ -169,8 +182,8 @@ await scenario("9. Issue: 不一致で起票し、同じ不一致では二重に
     await syncIssues({ config, report: only });
     await syncIssues({ config, report: only });
     assert.equal(issues.length, 1, "同じ不一致で 2 件目を作らない");
-    assert.match(issues[0].body, /Scheme.*Info/);
-    await syncIssues({ config, report: { platforms: { "react-native": checkAll(snapshot)["react-native"] } } });
+    assert.match(issues[0].body, /Variant.*Danger/);
+    await syncIssues({ config, report: { platforms: { "react-native": pick(base["react-native"]) } } });
     assert.equal(issues[0].state, "closed");
   } finally {
     globalThis.fetch = realFetch;

@@ -1,6 +1,6 @@
 // Write the report to a Notion database: one row per Figma component, one status column per
 // platform. CI owns the machine columns only; 担当 and メモ are left for people to edit.
-import { describeIssue, STATUS } from "./check.mjs";
+import { ALLOW_CATEGORIES, describeIssue, STATUS } from "./check.mjs";
 import { hash } from "./figma.mjs";
 
 const API = "https://api.notion.com/v1";
@@ -42,7 +42,8 @@ export function rowFor({ id, config, report, snapshot }) {
     name = r.name ?? name;
     props[p.name] = STATUS[r.status];
     for (const i of [...(r.issues ?? []), ...(r.notes ?? [])]) details.push(`${p.name}: ${describeIssue(i).replaceAll("`", "")}`);
-    for (const a of r.allowed ?? []) allowed.push(`${p.name}: ${a.prop}（${a.reason}）`);
+    for (const a of r.allowed ?? [])
+      allowed.push(a.side === "code" ? `${p.name}: コードの ${a.prop}（${ALLOW_CATEGORIES[a.category] ?? a.category}: ${a.reason}）` : `${p.name}: ${a.prop}（${a.reason}）`);
   }
   if (snapshot?.components?.[id]?.published === false) details.unshift("Figma: ライブラリに未公開（ファイルにはある）");
   const machine = { name, ...props, details, allowed, figmaHash: snapshot?.components?.[id]?.hash ?? "" };
@@ -79,7 +80,7 @@ export async function syncNotion({ config, report }) {
     const properties = {
       名前: { title: [{ type: "text", text: { content: row.name } }] },
       "Node ID": text(id),
-      Figma: { url: `${config.fileUrl}?node-id=${id.replace(":", "-")}` },
+      Figma: { url: id.startsWith("allowlist:") ? null : `${config.fileUrl}?node-id=${id.replace(":", "-")}` },
       差分の内容: text(row.details.join("\n")),
       許容した差分: text(row.allowed.join("\n")),
       最終確認: { date: { start: report.checkedAt ?? new Date().toISOString() } },
@@ -94,5 +95,12 @@ export async function syncNotion({ config, report }) {
       created++;
     }
   }
-  console.log(`Notion: 追加 ${created} / 更新 ${updated} / 変化なし ${skipped}`);
+  // Rows for allowlist keys that name no component exist only while the key is wrong.
+  let removed = 0;
+  for (const [id, row] of existing) {
+    if (!id.startsWith("allowlist:") || ids.has(id)) continue;
+    await call("PATCH", `/pages/${row.id}`, { in_trash: true });
+    removed++;
+  }
+  console.log(`Notion: 追加 ${created} / 更新 ${updated} / 変化なし ${skipped} / 許容リストの行を片付け ${removed}`);
 }

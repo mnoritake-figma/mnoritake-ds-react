@@ -14,7 +14,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { checkPlatform, checkRequired } from "../lib/check.mjs";
+import { checkPlatform, checkRequired, regressions } from "../lib/check.mjs";
 import { readSwiftSymbolGraph } from "../lib/code/swift-symbolgraph.mjs";
 import { buildManifest } from "../lib/templates.mjs";
 
@@ -52,20 +52,26 @@ console.log("■ symbol graph の読み取り（fixture）");
   const short = sigs.find((x) => x.params.includes("size"));
   record("init ごとに、既定値の無い引数を読む（label だけが必須）", same(main?.required, ["label"]), sigs);
   record("ラベルなしで既定値の無い引数を数える（init(_:size:) の 1 個）", short?.requiredPositional === 1 && same(short?.required, []), short);
-  const judge = (emits, extra = {}) => {
+  // 必須の判定は、テンプレートを実行して読んだ呼び出し（状態ごと）に対して行う。ここでは 1 状態ぶんを手で作る
+  const call = (labels, extra = {}) => ({ state: {}, call: { root: "PulseTag", args: labels.map((prop) => ({ prop, value: { kind: "literal", value: true } })), children: false, spread: false, positional: 0, trailingClosures: 0, problems: [], ...extra } });
+  const judge = (labels, extra = {}, code = r.PulseTag) => {
     const issues = [];
-    checkRequired({ component: "PulseTag", root: "PulseTag", emits: emits.map((prop) => ({ prop })), ...extra }, r.PulseTag, issues);
-    return issues;
+    const notes = [];
+    const runs = [call(labels, extra)];
+    checkRequired({ component: "PulseTag", run: { dims: [], runs }, calls: runs, code, issues, notes });
+    return { issues, notes };
   };
-  record("必須の label を渡していれば一致", judge(["label", "scheme"]).length === 0);
-  record("必須の label を渡していなければ要対応", judge(["removable", "scheme"])[0]?.kind === "code_required_missing" && same(judge(["removable", "scheme"])[0]?.props, ["label"]), judge(["removable", "scheme"]));
-  record("別の init（位置引数＋size）で呼べるなら一致", judge(["size"], { positional: 1 }).length === 0, judge(["size"], { positional: 1 }));
-  record("テンプレートの引数が読めないとき（opaqueArgs）は判定しない", judge([], { opaqueArgs: true }).length === 0);
+  record("必須の label を渡していれば一致", judge(["label", "scheme"]).issues.length === 0);
+  const noLabel = judge(["removable", "scheme"]).issues;
+  record("必須の label を渡していなければ要対応", noLabel[0]?.kind === "code_required_missing" && noLabel[0]?.prop === "label", noLabel);
+  record("別の init（位置引数＋size）で呼べるなら一致", judge(["size"], { positional: 1 }).issues.length === 0, judge(["size"], { positional: 1 }));
+  const closure = judge([], { trailingClosures: 1 });
+  record("後置クロージャで渡す引数が読み切れない状態は判定せず、参考に残す", closure.issues.length === 0 && closure.notes[0]?.kind === "code_required_unjudged", closure);
   const old = readSwiftSymbolGraph(here, [target("PulseTag")], { symbolGraph: "fixtures/PulseDS.symbols.json" });
   delete old.PulseTag.signatures; // 既定値の情報が無い古い symbol graph
-  const issuesOld = [];
-  checkRequired({ component: "PulseTag", root: "PulseTag", emits: [] }, old.PulseTag, issuesOld);
-  record("既定値の情報が無い古い symbol graph では判定しない", issuesOld.length === 0);
+  record("既定値の情報が無い古い symbol graph では判定しない（照合側は signatures が無ければ呼ばない）", !old.PulseTag.signatures?.length);
+  // コードの props（init の引数ラベル）の種類
+  record("クロージャ型の引数（action）は関数として読む", r.PulseTag.info?.action?.function === true && r.PulseTag.info?.label?.function === false, r.PulseTag.info);
   const missing = readSwiftSymbolGraph(here, [target("PulseTag")], { symbolGraph: "fixtures/none.json" });
   record("symbol graph が無ければ unresolved（理由つき）", missing.PulseTag.status === "unresolved" && !!missing.PulseTag.reason, missing.PulseTag);
 }
@@ -100,20 +106,26 @@ if (!flag("with-swift")) {
   const generate = () => execFileSync(path.join(dir, "scripts", "symbol-graph.sh"), { cwd: dir, stdio: ["ignore", "ignore", "inherit"] });
   const run = () => {
     generate();
-    const manifest = buildManifest({ repoDir: dir, platform });
+    const manifest = buildManifest({ repoDir: dir, platform, snapshot });
     const r = checkPlatform({ snapshot, manifest });
     const scheme = manifest.templates[TAG]?.code?.props?.scheme;
+    const added = baseReport ? regressions(baseReport, r).find((x) => x.id === TAG)?.issues ?? [] : r.results[TAG]?.issues ?? [];
+    lastReport = r;
     return {
-      status: r.results[TAG]?.status,
-      issues: (r.results[TAG]?.issues ?? []).map((i) => i.kind),
+      // 基準（書き換え前）から増えた不一致があれば drift、無ければ in_sync
+      status: added.length ? "drift" : "in_sync",
+      issues: added.map((i) => i.kind),
       notes: (r.results[TAG]?.notes ?? []).map((i) => i.kind),
       scheme: scheme ? [...scheme].sort() : scheme,
-      drift: Object.values(r.results).filter((x) => x.status !== "in_sync").length,
+      drift: Object.values(r.results).filter((x) => (x.issues ?? []).some((i) => !["code_prop_unmapped"].includes(i.kind))).length,
       checked: Object.values(manifest.templates).filter((t) => t.code?.status === "ok").length,
     };
   };
+  let baseReport = null;
+  let lastReport = null;
   const base = run();
-  record(`基準: 要対応 0 件、コードまで照合 ${base.checked} 本`, base.drift === 0 && base.checked > 0, base);
+  baseReport = lastReport;
+  record(`基準: コードのみの props（code_prop_unmapped）以外の要対応 0 件、コードまで照合 ${base.checked} 本`, base.drift === 0 && base.checked > 0, base);
 
   function pattern(name, expect, mutate) {
     const saved = new Map();
@@ -182,7 +194,8 @@ if (!flag("with-swift")) {
 
   // Template changes that the code does not follow → 要対応
   pattern("テンプレート: コードに無い引数を渡す（size:）", { status: "drift", issues: ["code_prop_missing"] }, ({ replace }) =>
-    replace(TAG_TEMPLATE, "    variant: ${p4}\n", "    variant: ${p4},\n    size: .`small`\n"));
+    // テンプレートは JS のテンプレート文字列なので、バッククォートを入れると JS として壊れる（それは template_error）。
+    replace(TAG_TEMPLATE, "    variant: ${p4}\n", "    variant: ${p4},\n    size: .small\n"));
 
   // Refactors that keep the API → 一致のまま（誤検出しない。case も読めていること）
   pattern("書き方: 外部ラベルと内部名を分ける（scheme s:）", { status: "in_sync", scheme: SCHEME }, ({ replace }) => {

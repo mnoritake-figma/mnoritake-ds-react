@@ -1,0 +1,7 @@
+{
+  "codeConnect": {
+    "include": ["templates/*.template.ts"],
+    "language": "jsx",
+    "label": "React"
+  }
+}

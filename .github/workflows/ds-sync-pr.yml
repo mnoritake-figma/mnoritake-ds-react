@@ -1,7 +1,14 @@
 name: ds-sync PR check (React)
 
 # テンプレートや部品を触る PR で、Figma のスナップショットと突き合わせる。
-# main の照合結果（sync/state/report.json）より不一致が増えたときだけ落とす（ラチェット）。
+# ベースブランチのコミットにある照合結果（sync/state/report.json）より不一致が増えたときだけ落とす（ラチェット）。
+#
+# 判定に使うものは、すべてベースブランチから取る（PR では緩められない）:
+#   - 照合コード（sync/）: ベースのコミットから別のディレクトリに取り出して実行する。
+#     PR で変えた照合コードは、ds-sync self-tests（ds-sync-test.yml）がテストする。
+#     照合コードを変える PR では、この判定（ベースの照合コード）とテスト（PR の照合コード）の両方が走る。
+#   - 基準の照合結果と Figma のスナップショット: ベースのコミットの sync/state から読む。
+# 判定の対象（テンプレート・コンポーネント・許容リスト）は PR のツリーのもの。
 # トークン不要: Figma 側はスナップショットを読むだけ。
 
 on:
@@ -11,6 +18,8 @@ on:
       - "src/ui/**"
       - "figma.config.json"
       - "docs/code-connect/property-limitations.json"
+      - "sync/**"
+      - ".github/workflows/ds-sync-pr.yml"
 
 permissions:
   contents: read
@@ -18,12 +27,26 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    env:
+      BASE_REF: ${{ github.base_ref }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci --prefix sync
+      # checkout は PR のマージコミットだけを浅く取るので、ベースブランチの先頭を別に取ってくる
+      - name: ベースブランチを取ってくる
+        run: git fetch --no-tags --depth=1 origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
+      - name: ベースブランチの照合コード（sync/）を別のディレクトリに取り出す
+        run: |
+          HUB="$RUNNER_TEMP/ds-sync-base"
+          echo "HUB=$HUB" >> "$GITHUB_ENV"
+          mkdir -p "$HUB"
+          git archive "origin/${BASE_REF}" sync | tar -x -C "$HUB"
+          echo "照合コード: origin/${BASE_REF} ($(git rev-parse --short "origin/${BASE_REF}"))" >> "$GITHUB_STEP_SUMMARY"
+      # --ignore-scripts: tree-sitter は同梱のビルド済みバイナリを使う（tree-sitter-cli のダウンロードは要らない）
+      - run: npm ci --prefix "$HUB/sync" --ignore-scripts --no-audit --no-fund
       - name: React の依存を入れる（コード側の型を読むため）
         run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: node sync/ds-sync.mjs pr-check --platform react --dir .
+      # --baseline-repo .: 基準（sync/state）は、この checkout の origin/<base> のコミットから git show で読む
+      - run: node "$HUB/sync/ds-sync.mjs" pr-check --platform react --dir . --baseline-repo . --baseline-ref "origin/${BASE_REF}"
