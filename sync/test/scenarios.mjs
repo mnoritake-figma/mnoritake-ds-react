@@ -72,7 +72,7 @@ await scenario("2. Figma で Tag の Scheme に Info を足すと、Tag だけ�
   const next = clone(snapshot);
   edit(next, TAG, (p) => p.Scheme.options.push("Info"));
   const diff = diffSnapshots(snapshot, next);
-  assert.deepEqual(diff, { added: [], removed: [], changed: [TAG] });
+  assert.deepEqual(diff, { added: [], removed: [], changed: [TAG], structure: [], renamed: [] });
   for (const [id, f] of Object.entries(fresh(checkAll(next)))) {
     assert.deepEqual(f.map((x) => x.id), [TAG], `${id}: Tag 以外は巻き込まない`);
     assert.deepEqual(f[0].issues, [{ kind: "option_added", prop: "Scheme", values: ["Info"] }], id);

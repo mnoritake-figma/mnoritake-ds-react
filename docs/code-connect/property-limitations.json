@@ -631,5 +631,40 @@
         "reason": "表示する行数の制限。Figma のテキスト部品には無い"
       }
     }
+  },
+  "Input Field": {
+    "$roots": {
+      "Input": "Has Label が false のときは、ラベルの包み（InputField）を使わず、入力欄だけの Input を出す"
+    }
+  },
+  "Textarea Field": {
+    "$roots": {
+      "Textarea": "Has Label が false のときは、ラベルの包み（TextareaField）を使わず、入力欄だけの Textarea を出す"
+    }
+  },
+  "Form Newsletter": {
+    "$roots": {
+      "Form": "1 行の購読フォームは FormBox の枠を使わず、Form（singleLine）を直接出す"
+    }
+  },
+  "Panel Image Content": {
+    "$roots": {
+      "Section": "Panel は外側の余白を持たないので、Section（padding）で包んで出す。Panel はその中に出している"
+    }
+  },
+  "Panel Image Content Reverse": {
+    "$roots": {
+      "Section": "Panel は外側の余白を持たないので、Section（padding）で包んで出す。Panel はその中に出している"
+    }
+  },
+  "Panel Image": {
+    "$roots": {
+      "Section": "Panel は外側の余白を持たないので、Section（padding）で包んで出す。Panel はその中に出している"
+    }
+  },
+  "Panel Image Double": {
+    "$roots": {
+      "Section": "Panel は外側の余白を持たないので、Section（padding）で包んで出す。Panel はその中に出している"
+    }
   }
 }

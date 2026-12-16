@@ -91,27 +91,147 @@ export function publishIndex(published) {
   return Object.fromEntries(published.map((p) => [p.id, p.updatedAt ?? null]).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
 }
 
-export async function fetchSnapshot({ fileKey, token, skipPages = ["Icons"], templateIds = [], published }) {
+export const SNAPSHOT_FORMAT = 2;
+
+export async function fetchSnapshot({ fileKey, token, skipPages = ["Icons"], templateIds = [], published, chunkSize = 20 }) {
   const targets = (published ?? (await fetchPublished({ fileKey, token, skipPages }))).map((p) => ({ id: p.id, key: p.key }));
   // Templates can point at components that are not published (hidden "_" / "." components, or
   // sets not yet published). Read those nodes directly so they are not mistaken for deletions.
   const publishedIds = new Set(targets.map((t) => t.id));
   for (const id of templateIds) if (!publishedIds.has(id)) targets.push({ id, key: null });
   const components = {};
-  for (let i = 0; i < targets.length; i += 50) {
-    const chunk = targets.slice(i, i + 50);
+  const targetIds = new Set(targets.map((t) => t.id));
+  // Whole subtrees (no depth): the nested layers of each variant are recorded too (layersOf).
+  // Smaller chunks than the 50 of a depth=1 read, since each node now comes with its layers.
+  for (let i = 0; i < targets.length; i += chunkSize) {
+    const chunk = targets.slice(i, i + chunkSize);
     const ids = chunk.map((t) => t.id).join(",");
-    const data = await get(`/v1/files/${fileKey}/nodes?ids=${encodeURIComponent(ids)}&depth=1`, token);
+    const data = await get(`/v1/files/${fileKey}/nodes?ids=${encodeURIComponent(ids)}`, token);
     for (const t of chunk) {
-      const doc = data.nodes?.[t.id]?.document;
+      const entry = data.nodes?.[t.id];
+      const doc = entry?.document;
       if (!doc || (doc.type !== "COMPONENT" && doc.type !== "COMPONENT_SET")) continue; // really gone
+      const layers = layersOf(doc, entry, targetIds);
+      const variants = variantKeysOf(doc);
       components[t.id] = {
         ...makeComponent({ name: doc.name, key: t.key ?? undefined, properties: doc.componentPropertyDefinitions }),
         published: publishedIds.has(t.id),
+        ...(variants ? { variants } : {}),
+        layers,
+        layersHash: hash({ layers, variants: variants ?? null }),
       };
     }
   }
-  return { fileKey, source: "rest", fetchedAt: new Date().toISOString(), components: sortById(components) };
+  return { fileKey, source: "rest", format: SNAPSHOT_FORMAT, fetchedAt: new Date().toISOString(), components: sortById(components) };
+}
+
+/** "Size=Small, State=Default" with the properties in a fixed order, for a variant or a state. */
+export function variantKey(pairs) {
+  return Object.entries(pairs)
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+    .map(([k, v]) => `${k}=${v}`)
+    .join(", ");
+}
+
+/** The variants of a component set, as variant keys (null for a component outside a set). */
+export function variantKeysOf(doc) {
+  if (doc.type !== "COMPONENT_SET") return null;
+  return (doc.children ?? [])
+    .filter((c) => c.type === "COMPONENT")
+    .map((c) => {
+      const pairs = parseVariantName(c.name);
+      return pairs ? variantKey(pairs) : c.name;
+    })
+    .sort();
+}
+
+/** The variant properties of a variant from its name ("Device=Desktop, Variant=Stroke"). */
+export function parseVariantName(name) {
+  const out = {};
+  for (const part of String(name).split(",")) {
+    const i = part.indexOf("=");
+    if (i === -1) return null;
+    out[part.slice(0, i).trim()] = part.slice(i + 1).trim();
+  }
+  return out;
+}
+
+/**
+ * The layers a template can look up by name in each variant (findInstance, findText,
+ * findConnectedInstances, findLayers, figma.properties.children): the instances and the text
+ * layers inside the component, through frames and groups but not into nested instances (they
+ * are components of their own and have their own entry). Layers in a slot's default content are
+ * kept with `slot` (the designer replaces them in an instance, so a lookup that finds only those
+ * is not judged). Only structure is kept, so a moved layer, a changed text or a different variant
+ * of a nested instance does not count as a change:
+ *   { type: "INSTANCE", name, component: <set id, or the component id outside a set>, componentName, count?, slot? }
+ *   { type: "TEXT", name, count?, slot? }
+ * `variants` lists the variants a layer is in, only when it is not in all of them. `entry` is
+ * the GET file nodes entry ({ document, components, componentSets }); its components map tells
+ * which component (and set) an instance's componentId is. `known`: the node ids the snapshot reads
+ * (an instance of a variant that is itself a target is recorded with the variant's id).
+ */
+export function layersOf(doc, entry = {}, known = null) {
+  const meta = entry.components ?? {};
+  const sets = entry.componentSets ?? {};
+  const variants = doc.type === "COMPONENT_SET" ? (doc.children ?? []).filter((c) => c.type === "COMPONENT") : [doc];
+  const keyOf = (v) => {
+    if (doc.type !== "COMPONENT_SET") return null;
+    const pairs = parseVariantName(v.name);
+    return pairs ? variantKey(pairs) : v.name;
+  };
+  const seen = new Map(); // layer identity → { layer, variants: Set }
+  for (const v of variants) {
+    const counts = new Map();
+    const walk = (node, slot) => {
+      for (const c of node.children ?? []) {
+        let layer = null;
+        if (c.type === "INSTANCE") {
+          const m = meta[c.componentId] ?? {};
+          const setId = m.componentSetId ?? null;
+          // The entry of the snapshot this instance belongs to: its set, or (when the snapshot holds
+          // the variant itself, e.g. a template that points at one variant) the component.
+          const useSet = setId && (!known || known.has(setId) || !known.has(c.componentId));
+          const id = useSet ? setId : c.componentId ?? null;
+          layer = { type: "INSTANCE", name: c.name, component: id, componentName: (useSet ? sets[setId]?.name : m.name) ?? null };
+        } else if (c.type === "TEXT") layer = { type: "TEXT", name: c.name };
+        else walk(c, slot ?? (c.type === "SLOT" ? c.name : undefined));
+        if (!layer) continue;
+        if (slot) layer.slot = slot; // default content of a slot: the designer replaces it in an instance
+        const k = JSON.stringify(layer);
+        counts.set(k, { layer, n: (counts.get(k)?.n ?? 0) + 1 });
+      }
+    };
+    walk(v);
+    for (const { layer, n } of counts.values()) {
+      const full = n > 1 ? { ...layer, count: n } : layer;
+      const k = JSON.stringify(full);
+      if (!seen.has(k)) seen.set(k, { layer: full, variants: new Set() });
+      seen.get(k).variants.add(keyOf(v));
+    }
+  }
+  const all = variants.length;
+  return [...seen.values()]
+    .map(({ layer, variants: vs }) => (doc.type === "COMPONENT_SET" && vs.size < all ? { ...layer, variants: [...vs].sort() } : layer))
+    .sort((a, b) => (canonical(a) < canonical(b) ? -1 : 1));
+}
+
+/**
+ * A component whose node id stayed but whose name changed: the old names are kept on the new
+ * snapshot (`renamedFrom`, oldest first) and carried over by later snapshots, so the rename is
+ * reported (component_renamed) until each platform acknowledges it in its allowlist.
+ * Renaming back drops the name again.
+ */
+export function carryRenames(prev, next) {
+  for (const [id, c] of Object.entries(next.components)) {
+    const before = prev?.components?.[id];
+    const names = [...(before?.renamedFrom ?? [])];
+    if (before && before.name !== c.name) names.push(before.name);
+    const kept = names.filter((n, i) => n !== c.name && names.indexOf(n) === i);
+    if (kept.length) c.renamedFrom = kept;
+    else delete c.renamedFrom;
+  }
+  return next;
 }
 
 /**
@@ -141,12 +261,19 @@ function sortById(obj) {
   );
 }
 
-/** What changed between two snapshots, by component hash. */
+/**
+ * What changed between two snapshots. `changed`: the properties (or the name) by component hash,
+ * as before. `structure`: the nested layers (layersHash), only when both snapshots have them, so
+ * the first snapshot that records layers does not mark every component as changed. `renamed`:
+ * same node id, another name.
+ */
 export function diffSnapshots(prev, next) {
   const before = prev?.components ?? {};
   const after = next.components;
   const added = Object.keys(after).filter((id) => !before[id]);
   const removed = Object.keys(before).filter((id) => !after[id]);
   const changed = Object.keys(after).filter((id) => before[id] && before[id].hash !== after[id].hash);
-  return { added, removed, changed };
+  const structure = Object.keys(after).filter((id) => before[id]?.layersHash && after[id].layersHash && before[id].layersHash !== after[id].layersHash);
+  const renamed = Object.keys(after).filter((id) => before[id] && before[id].name !== after[id].name);
+  return { added, removed, changed, structure, renamed };
 }

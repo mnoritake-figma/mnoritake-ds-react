@@ -334,7 +334,8 @@ await test("許容リスト: 従来の形（文字列）はそのまま Figma �
   assert.ok(Object.values(react).every((e) => e.problems.length === 0), "読めない項目が無い");
   for (const [k, v] of Object.entries(raw)) {
     if (k.startsWith("$")) continue;
-    assert.equal(Object.keys(react[k].figma).length, Object.keys(v).filter((p) => p !== "$code").length, `${k} の Figma 側`);
+    assert.equal(Object.keys(react[k].figma).length, Object.keys(v).filter((p) => !p.startsWith("$")).length, `${k} の Figma 側`);
+    assert.equal(Object.keys(react[k].roots).length, Object.keys(v.$roots ?? {}).length, `${k} の $roots`);
     assert.equal(Object.keys(react[k].code).length, Object.keys(v.$code ?? {}).length, `${k} のコード側`);
   }
 });
@@ -475,6 +476,295 @@ await test("基準の決め方: 同じリポジトリの PR は origin/<base_ref
   assert.equal(baselineRef({ repo: react, dir: os.tmpdir(), env: { GITHUB_ACTIONS: "true", GITHUB_BASE_REF: "main" } }), "origin/main");
   assert.equal(baselineRef({ repo: react, dir: react, env: {} }), null);
   assert.equal(baselineRef({ repo: react, dir: react, env: { DS_SYNC_BASELINE_REF: "abc123" } }), "abc123");
+});
+
+// ══ 漏れの修正（fix/checker-gaps）: 直す前の照合では落ち、直した後は通る ══════════════════════════
+const { fetchSnapshot, diffSnapshots, carryRenames, layersOf } = await import("../lib/figma.mjs");
+const { describeIssues, describeIssue } = await import("../lib/check.mjs");
+const restFixture = JSON.parse(fs.readFileSync(path.join(here, "fixtures", "rest-nodes.json"), "utf8"));
+
+/** fetchSnapshot against the REST fixture (GET file nodes), published = the component sets in it. */
+async function restSnapshot(mutate) {
+  const rest = JSON.parse(JSON.stringify(restFixture));
+  mutate?.(rest);
+  const requested = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const u = new URL(url);
+    if (u.pathname.endsWith("/component_sets"))
+      return new Response(JSON.stringify({ meta: { component_sets: ["5:14752", "7:869", "7:832", "3:129"].map((id) => ({ node_id: id, key: `k-${id}`, name: rest.nodes[id].document.name, containing_frame: { pageName: "Components" } })) } }));
+    if (u.pathname.endsWith("/components")) return new Response(JSON.stringify({ meta: { components: [] } }));
+    requested.push(u.search);
+    const ids = u.searchParams.get("ids").split(",");
+    return new Response(JSON.stringify({ name: rest.name, nodes: Object.fromEntries(ids.map((id) => [id, rest.nodes[id] ?? null])) }));
+  };
+  try {
+    const snap = await fetchSnapshot({ fileKey: "FIXTURE", token: "t", templateIds: ["7:894"] });
+    return { snap, requested };
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+}
+
+const writeTpl = (d, name, node, body, { component = "Badge", source = false } = {}) =>
+  fs.writeFileSync(
+    path.join(d, "templates", `${name}.template.ts`),
+    `// url=https://www.figma.com/design/FIXTURE?node-id=${node.replace(":", "-")}\n${source ? "// source=https://github.com/example/fixture/blob/main/src/Badge.tsx\n" : ""}// component=${component}\nimport figma from "figma"\nconst instance = figma.selectedInstance\n${body}\n`,
+  );
+
+// Pricing Card のテンプレート（React の PricingCard.figma.ts と同じ読み方）を Badge で書いたもの
+const PRICING = [
+  'const priceLayer = instance.findInstance("Text Price")',
+  'const currency = priceLayer.type === "INSTANCE" ? priceLayer.getString("Currency") : undefined',
+  'const buttonLayer = instance.findInstance("Button")',
+  'const tone = buttonLayer.type === "INSTANCE" ? buttonLayer.getEnum("Variant", { Primary: "info", Neutral: "info", Subtle: "danger" }) : "info"',
+  'const heading = instance.findText("Heading Text")',
+  'const list = figma.properties.children(["Text List"])',
+  'export default { example: figma.code`<Badge label="${currency}" icon="x" tone="${tone}" dismissLabel="${heading.type === "TEXT" ? heading.textContent : ""}">${list}</Badge>` }',
+].join("\n");
+
+/** The REST snapshot plus the fixture's own components, with the Pricing Card template in a copy of the repo. */
+async function pricingCase({ rest, snap: edit, body = PRICING } = {}) {
+  const { snap } = await restSnapshot(rest);
+  // The Pricing Card variants have a "Heading Text" text layer in this case (findText)
+  const s = JSON.parse(JSON.stringify(snap));
+  (s.components["5:14752"].layers ??= []).push({ type: "TEXT", name: "Heading Text" });
+  edit?.(s);
+  Object.assign(s.components, snapshot().components);
+  const dir = workCopy((d) => writeTpl(d, "Pricing", "5:14752", body));
+  return check(s, dir);
+}
+
+await test("修正 2（snapshot）: REST の GET file nodes（depth なし）から、部品ごと・variant ごとの入れ子のインスタンスとテキストのレイヤーを記録する。形式 2 への切り替えでは「変化あり」にしない", async () => {
+  const { snap, requested } = await restSnapshot();
+  assert.ok(requested.every((q) => !/depth=/.test(q)), "レイヤーまで読む（depth を付けない）");
+  assert.equal(snap.format, 2);
+  const pc = snap.components["5:14752"];
+  assert.deepEqual(pc.variants, ["Device=Desktop, Variant=Brand", "Device=Desktop, Variant=Stroke", "Device=Mobile, Variant=Brand", "Device=Mobile, Variant=Stroke"]);
+  assert.deepEqual(
+    pc.layers.map((l) => [l.type, l.name, l.component, l.componentName]),
+    [["INSTANCE", "Button", "3:129", "Button"], ["INSTANCE", "Text List", "7:832", "Text List"], ["INSTANCE", "Text Price", "7:869", "Text Price"], ["INSTANCE", "Text Heading", "7:894", "Line Clamp=None"]],
+    "フレーム（Top・Title）の中も探し、インスタンスの中には入らない。テンプレートが指す variant（7:894）は、その ID で記録する",
+  );
+  assert.deepEqual(snap.components["7:832"].layers.find((l) => l.slot), { type: "INSTANCE", name: "Text List Item", component: "7:902", componentName: "Text List Item", slot: "Slot", count: 2 }, "slot の既定の中身には slot を付ける");
+  assert.deepEqual(snap.components["7:869"].props.Currency, { type: "TEXT" });
+  // 互換: hash は property だけ（今までと同じ値）。レイヤーは layersHash に分ける
+  const old = JSON.parse(JSON.stringify(snap));
+  for (const c of Object.values(old.components)) {
+    delete c.layers;
+    delete c.layersHash;
+    delete c.variants;
+  }
+  delete old.format;
+  assert.deepEqual(diffSnapshots(old, snap), { added: [], removed: [], changed: [], structure: [], renamed: [] }, "形式 1 → 2 の初回は、全部品が変化ありにはならない");
+  // レイヤーの名前を変えると structure だけが変わる（property の hash は同じ）
+  const { snap: renamed } = await restSnapshot((r) => {
+    r.nodes["5:14752"].document.children.forEach((v) => (JSON.stringify(v).includes('"Text Price"') ? walkRename(v, "Text Price", "Price") : null));
+  });
+  assert.deepEqual(diffSnapshots(snap, renamed), { added: [], removed: [], changed: [], structure: ["5:14752"], renamed: [] });
+  // 位置や入れ子のインスタンスの variant が変わっただけでは変わらない
+  const { snap: moved } = await restSnapshot((r) => {
+    const v = r.nodes["5:14752"].document.children[0];
+    v.children[0].children[1].componentId = "7:875";
+    v.children.reverse();
+  });
+  assert.deepEqual(diffSnapshots(snap, moved).structure, []);
+});
+function walkRename(node, from, to) {
+  if (node.name === from) node.name = to;
+  for (const c of node.children ?? []) walkRename(c, from, to);
+}
+
+await test("修正 2（入れ子の property）: findInstance(\"Text Price\").getString(\"Currency\") の Currency を Figma で改名すると、Pricing Card の行に missing_prop（どの入れ子からか）が出る", async () => {
+  const clean = await pricingCase();
+  assert.deepEqual(issues(clean, "5:14752").filter((i) => ["missing_prop", "missing_layer", "option_added", "option_removed", "type_mismatch"].includes(i.kind)), []);
+  const r = await pricingCase({
+    snap: (s) => {
+      s.components["7:869"].props["Currency Symbol"] = s.components["7:869"].props.Currency;
+      delete s.components["7:869"].props.Currency;
+    },
+  });
+  assert.deepEqual(issues(r, "5:14752", "missing_prop"), [{ kind: "missing_prop", prop: "Currency", layer: "Text Price", component: "Text Price" }]);
+  assert.match(describeIssue(issues(r, "5:14752", "missing_prop")[0]), /入れ子のレイヤー「Text Price」（部品 Text Price）の `Currency`/);
+  // 種類が変わった、Variant の値が増えた（Button に Danger）も、入れ子から読んだものとして出る
+  const r2 = await pricingCase({
+    snap: (s) => {
+      s.components["7:869"].props.Currency = { type: "BOOLEAN" };
+      s.components["3:129"].props.Variant.options.push("Danger");
+    },
+  });
+  assert.deepEqual(issues(r2, "5:14752", "type_mismatch").map((i) => [i.prop, i.layer, i.figma, i.template]), [["Currency", "Text Price", "BOOLEAN", "TEXT"]]);
+  assert.deepEqual(issues(r2, "5:14752", "option_added"), [{ kind: "option_added", prop: "Variant", layer: "Button", component: "Button", values: ["Danger"] }]);
+  // ラチェット: 入れ子からの missing_prop は、選択中の部品の missing_prop と別の不一致
+  assert.notEqual(issueKey({ kind: "missing_prop", prop: "Currency", layer: "Text Price" }), issueKey({ kind: "missing_prop", prop: "Currency" }));
+  assert.equal(issueKey({ kind: "missing_prop", prop: "Currency" }), "missing_prop::Currency::::::", "layer の無い不一致の鍵は今までと同じ");
+});
+
+await test("修正 2（子レイヤー）: findInstance・findText・figma.properties.children で探すレイヤーが、どの状態にも無ければ missing_layer。一部の variant にだけあるレイヤーは出さない", async () => {
+  const r = await pricingCase({
+    snap: (s) => {
+      const pc = s.components["5:14752"];
+      pc.layers = pc.layers.map((l) => (l.name === "Text Price" ? { ...l, name: "Price" } : l.name === "Heading Text" ? { ...l, name: "Heading" } : l.name === "Text List" ? { ...l, name: "List" } : l));
+    },
+  });
+  assert.deepEqual(
+    issues(r, "5:14752", "missing_layer").map((i) => [i.layer, i.method]).sort(),
+    [["Heading Text", "findText"], ["Text List", "children"], ["Text Price", "findInstance"]],
+  );
+  // Mobile の variant にだけある Text Price: テンプレートは両方の場合を通っているので、ずれではない
+  const partial = await pricingCase({
+    snap: (s) => {
+      const pc = s.components["5:14752"];
+      pc.layers = pc.layers.map((l) => (l.name === "Text Price" ? { ...l, variants: ["Device=Mobile, Variant=Brand", "Device=Mobile, Variant=Stroke"] } : l));
+    },
+  });
+  assert.deepEqual(issues(partial, "5:14752", "missing_layer"), []);
+  // レイヤーを記録していない snapshot（形式 1）では、今までどおり「ある」として実行し、missing_layer は出さない
+  const old = await pricingCase({
+    snap: (s) => {
+      for (const c of Object.values(s.components)) delete c.layers;
+      s.components["7:869"].props = {};
+    },
+  });
+  assert.deepEqual(issues(old, "5:14752", "missing_layer"), []);
+  assert.deepEqual(issues(old, "5:14752", "missing_prop"), [], "入れ子の部品が分からなければ、その property も確かめない");
+});
+
+await test("修正 2（selector で探すもの）: findConnectedInstances・findLayers は記録したレイヤーから探し、そのプラットフォームにテンプレートのある部品だけを接続済みとする", async () => {
+  const body = [
+    "const kids = instance.findConnectedInstances((n) => true).map((n) => n.name)",
+    'const texts = instance.findLayers((n) => n.type === "TEXT").map((n) => n.name)',
+    'export default { example: figma.code`<Badge label="${kids.join("|")}" icon="${texts.join("|")}" tone="info" dismissLabel="x" />` }',
+  ].join("\n");
+  const { snap } = await restSnapshot();
+  const s = JSON.parse(JSON.stringify(snap));
+  Object.assign(s.components, snapshot().components);
+  s.components["5:14752"].layers.push({ type: "TEXT", name: "Note" });
+  const dir = workCopy((d) => {
+    writeTpl(d, "Pricing", "5:14752", body);
+    writeTpl(d, "Price", "7:869", 'export default { example: figma.code`<Badge label="p" icon="x" tone="info" dismissLabel="x" />` }');
+  });
+  const m = buildManifest({ repoDir: dir, platform, snapshot: s });
+  const call = m.templates["5:14752"].run.runs[0].call;
+  assert.equal(call.args.find((a) => a.prop === "label").value.value, "Text Price", "接続済み（テンプレートがある）のは Text Price だけ");
+  assert.equal(call.args.find((a) => a.prop === "icon").value.value, "Note");
+});
+
+await test("修正 3: JavaScript として読めないテンプレートは、その部品の template_error になり、ほかの部品の照合は続ける", () => {
+  const dir = workCopy((d) => writeTpl(d, "Syntax", "5:1", "const x = (\nexport default { example: figma.code`<Badge />` }"));
+  const r = check(snapshot({ "5:1": component("Syntax", { Size: V("Small", "Medium") }) }), dir);
+  const [i] = issues(r, "5:1", "template_error");
+  assert.match(i?.message ?? "", /JavaScript として読めない（SyntaxError/);
+  assert.deepEqual(notes(r, "5:1", "figma_prop_unjudged").map((n) => n.prop), ["Size"]);
+  assert.equal(r.results["1:1"].status, base.results["1:1"].status, "ほかの部品は今までどおり照合される");
+  assert.deepEqual(issues(r, "1:1"), issues(base, "1:1"));
+});
+
+await test("修正 4: 出力の一番外側の要素が部品と違えば code_root_mismatch（<Tagg>）。許容リストの $roots に書いた要素は参考（code_not_compared）だけ", () => {
+  const dir = workCopy((d) => writeTpl(d, "Typo", "5:2", 'export default { example: figma.code`<Badgee label="x" icon="x" tone="info" dismissLabel="x" />` }', { source: true }));
+  const r = check(snapshot({ "5:2": component("Typo", {}) }), dir);
+  assert.deepEqual(issues(r, "5:2", "code_root_mismatch").map((i) => [i.root, i.component, JSON.stringify(i.when)]), [["Badgee", "Badge", "{}"]]);
+  // 状態によって別の要素を出す（InputField → Input）: その状態だけ
+  const dir2 = workCopy((d) =>
+    writeTpl(d, "Switch", "5:3", 'const has = instance.getBoolean("Has Label")\nexport default { example: figma.code`<${has ? "Badge" : "Chip"} label="x" icon="x" tone="info" dismissLabel="x" />` }', { source: true }),
+  );
+  const r2 = check(snapshot({ "5:3": component("Switch", { "Has Label": B }) }), dir2);
+  assert.deepEqual(issues(r2, "5:3", "code_root_mismatch").map((i) => [i.root, JSON.stringify(i.when)]), [["Chip", JSON.stringify({ any: { "Has Label": ["false"] } })]]);
+  // 許容リストの $roots
+  const dir3 = workCopy((d) => {
+    writeTpl(d, "Typo", "5:2", 'export default { example: figma.code`<Section label="x" />` }', { source: true });
+    fs.writeFileSync(path.join(d, "allow.json"), JSON.stringify({ Badge: { $code: { testID: "id" } }, Typo: { $roots: { Section: "余白は Section で包む" } }, Switch: { $roots: { Chip: "使わなくなった" } } }));
+    writeTpl(d, "Switch", "5:3", 'export default { example: figma.code`<Badge size="small" label="x" icon="x" tone="info" dismissLabel="x" />` }', { source: true });
+  });
+  const r3 = check(snapshot({ "5:2": component("Typo", {}), "5:3": component("Switch", {}) }), dir3);
+  assert.deepEqual(issues(r3, "5:2"), []);
+  assert.deepEqual(notes(r3, "5:2", "code_not_compared").map((n) => n.roots), [["Section"]]);
+  assert.deepEqual(issues(r3, "5:3").map((i) => [i.kind, i.side, i.prop]), [["stale_allow", "root", "Chip"]], "出さなくなった要素の $roots は古い");
+});
+
+await test("修正 5: テンプレートの imports の名前とモジュールを、TypeScript の型チェッカーで確かめる（パッケージ自身の名前・tsconfig の paths・相対パス）", () => {
+  const dir = workCopy((d) => {
+    fs.writeFileSync(path.join(d, "package.json"), JSON.stringify({ name: "fixture-ds", types: "src/Badge.tsx" }));
+    const tsconfig = JSON.parse(fs.readFileSync(path.join(d, "tsconfig.json"), "utf8"));
+    tsconfig.compilerOptions.baseUrl = ".";
+    tsconfig.compilerOptions.paths = { primitives: ["./src/Badge.tsx"] };
+    fs.writeFileSync(path.join(d, "tsconfig.json"), JSON.stringify(tsconfig));
+    const tpl = (name, node, imports) => writeTpl(d, name, node, `export default { imports: ${JSON.stringify(imports)}, example: figma.code\`<Badge label="x" icon="x" tone="info" dismissLabel="x" />\` }`);
+    tpl("ImpOk", "6:1", ['import { Badge } from "primitives";', 'import { Action, type BadgeProps } from "fixture-ds";', 'import { Badge as B } from "./src/Badge";']);
+    tpl("ImpTypo", "6:2", ['import { Badgee } from "primitives";']);
+    tpl("ImpModule", "6:3", ['import { Badge } from "primitve";']);
+  });
+  const r = check(snapshot({ "6:1": component("Imp Ok", {}), "6:2": component("Imp Typo", {}), "6:3": component("Imp Module", {}) }), dir);
+  assert.deepEqual(issues(r, "6:1", "import_missing"), []);
+  assert.deepEqual(issues(r, "6:2", "import_missing").map((i) => [i.module, i.prop]), [["primitives", "Badgee"]]);
+  assert.deepEqual(issues(r, "6:3", "import_missing").map((i) => [i.module, i.prop]), [["primitve", undefined]]);
+  assert.match(describeIssue(issues(r, "6:2", "import_missing")[0]), /`Badgee` を、primitives が書き出していない/);
+});
+
+await test("修正 5（Swift）: import のモジュール名が、symbol graph のモジュール・Package.swift・Apple のフレームワークのどれかか", async () => {
+  const { checkSwiftImports } = await import("../lib/code/imports.mjs");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ds-swift-imports-"));
+  fs.mkdirSync(path.join(dir, "api"));
+  fs.copyFileSync(path.join(here, "fixtures", "PulseDS.symbols.json"), path.join(dir, "api", "PulseDS.symbols.json"));
+  const t = (nodeId, imports) => ({ nodeId, run: { runs: [{ exported: { imports } }] } });
+  const out = checkSwiftImports(dir, [t("1", ["import SwiftUI", "import PulseDS"]), t("2", ["import SwiftUI", "import PulseDSS"])], { symbolGraph: "api/PulseDS.symbols.json" });
+  assert.deepEqual(Object.keys(out), ["2"]);
+  assert.deepEqual(out["2"].problems, [{ statement: "import PulseDSS", module: "PulseDSS" }]);
+});
+
+await test("修正 6（改名）: ノード ID が同じで Figma の名前が変わったら component_renamed。許容リストの $renamed で確認済みにでき、古い名前のキーは効かせたまま直すよう知らせる", () => {
+  const prev = snapshot();
+  const next = snapshot({ "1:1": component("Inline Size Enum", { Size: V("Small", "Medium", "Large") }) });
+  carryRenames(prev, next);
+  assert.deepEqual(next.components["1:1"].renamedFrom, ["Inline Enum"]);
+  assert.deepEqual(diffSnapshots(prev, next).renamed, ["1:1"]);
+  // 次の snapshot にも引き継ぐ。名前を戻すと、戻す前の名前が古い名前になる（元の名前は外れる）
+  const later = carryRenames(next, snapshot({ "1:1": component("Inline Size Enum", { Size: V("Small", "Medium", "Large") }) }));
+  assert.deepEqual(later.components["1:1"].renamedFrom, ["Inline Enum"]);
+  assert.deepEqual(carryRenames(later, snapshot()).components["1:1"].renamedFrom, ["Inline Size Enum"]);
+  assert.equal(carryRenames(snapshot(), snapshot()).components["1:1"].renamedFrom, undefined);
+  let r = check(next);
+  assert.deepEqual(issues(r, "1:1", "component_renamed"), [{ kind: "component_renamed", from: "Inline Enum", to: "Inline Size Enum" }]);
+  assert.equal(r.results["1:1"].status, "drift");
+  // 古い名前をキーにした許容リスト: 許容は効かせたまま、キーを直すよう出す（別の行の stale_allow にはしない）
+  const dir = workCopy((d) => fs.writeFileSync(path.join(d, "allow.json"), JSON.stringify({ Badge: { $code: { testID: "id" } }, "Inline Enum": { Extra: "コードに無い" } })));
+  const s2 = JSON.parse(JSON.stringify(next));
+  s2.components["1:1"].props.Extra = { type: "BOOLEAN" };
+  r = check(s2, dir);
+  assert.deepEqual(issues(r, "1:1", "unaccounted"), [], "古い名前のキーの許容は効く");
+  assert.deepEqual(issues(r, "1:1", "stale_allow").map((i) => [i.side, i.prop, i.renamedTo]), [["key", "Inline Enum", "Inline Size Enum"]]);
+  assert.equal(r.results["allowlist:Inline Enum"], undefined);
+  // $renamed で確認済みにする
+  const dir2 = workCopy((d) => fs.writeFileSync(path.join(d, "allow.json"), JSON.stringify({ Badge: { $code: { testID: "id" } }, "Inline Size Enum": { $renamed: "Inline Enum" } })));
+  r = check(next, dir2);
+  assert.deepEqual(issues(r, "1:1", "component_renamed"), []);
+});
+
+await test("修正 6（code_prop_missing の文言）: 似た名前の prop がコードにあれば「名前が変わった可能性」、無ければ「コードから消えた」", () => {
+  const dir = workCopy((d) => {
+    writeTpl(d, "Renamed", "6:4", 'export default { example: figma.code`<Badge label="x" icon="x" tone="info" dismissLabel="x" sizeVariant="small" />` }', { source: true });
+    writeTpl(d, "Removed", "6:5", 'export default { example: figma.code`<Badge label="x" icon="x" tone="info" dismissLabel="x" size="small" elevation="2" />` }', { source: true });
+  });
+  const r = check(snapshot({ "6:4": component("Renamed", {}), "6:5": component("Removed", {}) }), dir);
+  const [renamed] = issues(r, "6:4", "code_prop_missing");
+  assert.deepEqual(renamed.candidates, ["size"]);
+  assert.match(describeIssue(renamed), /名前が変わった可能性: コードの `size`/);
+  const [removed] = issues(r, "6:5", "code_prop_missing");
+  assert.equal(removed.candidates, undefined);
+  assert.match(describeIssue(removed), /コードから消えた/);
+  assert.equal(issueKey(renamed), issueKey({ kind: "code_prop_missing", prop: "sizeVariant" }), "候補はラチェットの鍵に入れない");
+});
+
+await test("修正 6（表示）: 同じ引数の code_required_missing と code_prop_unmapped は、判定にはどちらも残し、人に見せる行は 1 つにまとめる", () => {
+  const list = [
+    { kind: "code_required_missing", prop: "icon", component: "Badge", when: {}, states: 2, of: 2, sample: "" },
+    { kind: "code_prop_unmapped", prop: "icon", component: "Badge" },
+    { kind: "code_prop_unmapped", prop: "size", component: "Badge" },
+  ];
+  const lines = describeIssues(list);
+  assert.equal(lines.length, 2);
+  assert.match(lines[0], /`icon` を省略できないのに.*code_prop_unmapped も同じ prop/);
+  assert.match(lines[1], /`size`/);
 });
 
 console.log(rows.join("\n"));

@@ -7,7 +7,7 @@
 // example it returns is read with public parsers (TypeScript for JSX, tree-sitter for Swift).
 import fs from "node:fs";
 import path from "node:path";
-import { readCodeApi, sourcePath } from "./code/index.mjs";
+import { checkImports, readCodeApi, sourcePath } from "./code/index.mjs";
 import { cliVersion, isRawTemplate, parseRawFile } from "./run/cli.mjs";
 import { executeTemplate } from "./run/execute.mjs";
 
@@ -101,10 +101,12 @@ export function collectTemplates({ repoDir, platform }) {
  */
 export function buildManifest({ repoDir, platform, snapshot }) {
   const m = collectTemplates({ repoDir, platform });
+  // Nested instances are looked up in the snapshot; "connected" = has a template on this platform.
+  const context = { components: snapshot?.components ?? {}, connected: new Set(Object.keys(m.templates)) };
   for (const t of Object.values(m.templates)) {
     const fig = snapshot?.components?.[t.nodeId];
     if (!fig) continue; // orphan: nothing to run against
-    const r = executeTemplate({ template: t.js, file: t.template, fig, language: t.language });
+    const r = executeTemplate({ template: t.js, file: t.template, fig, language: t.language, context });
     t.run = r;
     // Meta information the template exports itself (id, imports, metadata) comes from running it.
     const first = r.runs.find((x) => x.exported);
@@ -117,6 +119,11 @@ export function buildManifest({ repoDir, platform, snapshot }) {
     if (t.source && t.source.toLowerCase().includes(`github.com/${ownRepo}/`)) {
       t.sourceExists = fs.existsSync(sourcePath(repoDir, t.source));
     }
+  }
+  // The modules and names the template's imports name (in any state that ran through).
+  if (platform.codeCheck) {
+    const imports = checkImports(platform, repoDir, Object.values(m.templates).filter((t) => t.run));
+    for (const [id, r] of Object.entries(imports)) m.templates[id].importCheck = r;
   }
   // Code side, any language: the API of the component the example calls (in some state).
   if (platform.codeCheck) {
@@ -151,10 +158,12 @@ export const ALLOW_CATEGORIES = {
  *     }
  *   }
  *
+ * "$roots": { "Form": "理由" } … コード例の先頭に、部品と別の要素を出してよい（FormBox → Form）。
+ * "$renamed": "古い名前" … Figma での部品の改名（component_renamed）を確認済みにする。
  * category: "code-only"（コードにしか無い。Figma に出す予定もない）/ "pending-figma"（Figma に
  * property ができたらテンプレートで対応する）。figmaProperty は pending-figma のとき、Figma に
  * 現れるはずの property 名（省略時は prop と同じ名前を、大文字小文字・空白・is/has を無視して探す）。
- * Returns { [key]: { figma: { prop: { reason } }, code: { prop: { reason, category, figmaProperty? } }, problems: [] } }.
+ * Returns { [key]: { figma: { prop: { reason } }, code: { prop: { reason, category, figmaProperty? } }, roots: { element: { reason } }, renamed: [name], problems: [] } }.
  */
 export function readAllowlist(file) {
   if (!fs.existsSync(file)) return {};
@@ -167,8 +176,21 @@ export function parseAllowlist(data) {
   const text = (r) => (typeof r === "string" ? r : r && typeof r === "object" && typeof r.reason === "string" ? r.reason : JSON.stringify(r));
   for (const [k, v] of Object.entries(data ?? {})) {
     if (k.startsWith("$")) continue;
-    const entry = { figma: {}, code: {}, problems: [] };
+    const entry = { figma: {}, code: {}, roots: {}, renamed: [], problems: [] };
     for (const [p, r] of Object.entries(v ?? {})) {
+      if (p === "$roots") {
+        // Elements other than the component that the example may start with: { "Form": "理由" }
+        if (r && typeof r === "object" && !Array.isArray(r)) for (const [name, why] of Object.entries(r)) entry.roots[name] = { reason: text(why) };
+        else entry.problems.push(`$roots は { "要素名": "理由" } で書く`);
+        continue;
+      }
+      if (p === "$renamed") {
+        // Old Figma names of the component, acknowledged after a rename: "Old" or ["Old", …]
+        const names = Array.isArray(r) ? r : [r];
+        if (names.every((n) => typeof n === "string")) entry.renamed.push(...names);
+        else entry.problems.push(`$renamed は古い名前の文字列（か、その配列）で書く`);
+        continue;
+      }
       if (p === "$code") {
         for (const [cp, cr] of Object.entries(r ?? {})) {
           const category = typeof cr === "string" ? "code-only" : cr?.category ?? "code-only";

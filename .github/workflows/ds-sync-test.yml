@@ -19,13 +19,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # テストなので、照合役と同時に変える Swift / RN の変更（同じ名前のブランチ）があれば、そちらと組み合わせる。
+      # 合否のゲート（Swift / RN の ds-sync-pr.yml・validate.yml、このリポジトリの ds-sync.yml）は、
+      # 同じ名前のブランチを使わず main で判定する（ブランチを置くだけで判定を変えられないように）。
+      - name: Swift / RN の対になるブランチを探す
+        id: pair
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          for r in swift reactNative; do
+            ref=main
+            if [ -n "$BRANCH" ] && git ls-remote --exit-code --heads "https://github.com/mnoritake-figma/mnoritake-ds-$r" "$BRANCH" >/dev/null 2>&1; then
+              ref="$BRANCH"
+            fi
+            echo "$r=$ref" >> "$GITHUB_OUTPUT"
+            echo "mnoritake-ds-$r: $ref" >> "$GITHUB_STEP_SUMMARY"
+          done
       - uses: actions/checkout@v4
         with:
           repository: mnoritake-figma/mnoritake-ds-swift
+          ref: ${{ steps.pair.outputs.swift }}
           path: .platforms/swift
       - uses: actions/checkout@v4
         with:
           repository: mnoritake-figma/mnoritake-ds-reactNative
+          ref: ${{ steps.pair.outputs.reactNative }}
           path: .platforms/react-native
       - uses: actions/setup-node@v4
         with:
@@ -42,3 +60,5 @@ jobs:
       - run: node sync/test/patterns.mjs --rn .platforms/react-native --swift .platforms/swift
       # Swift の symbol graph の読み取り（fixture）。コードを書き換えるパターンは macOS のワークフローで
       - run: node sync/test/swift-code.mjs --swift .platforms/swift
+      # 合否のゲートが照合役の main で判定しているか（Swift / RN / React のワークフロー）
+      - run: node sync/test/workflows.mjs --swift .platforms/swift --rn .platforms/react-native

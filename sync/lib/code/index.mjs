@@ -6,6 +6,7 @@
 import path from "node:path";
 import { readTypeScript } from "./typescript.mjs";
 import { readSwiftSymbolGraph } from "./swift-symbolgraph.mjs";
+import { checkSwiftImports, checkTypeScriptImports } from "./imports.mjs";
 
 const READERS = {
   typescript: (repoDir, targets) => readTypeScript(repoDir, targets),
@@ -25,4 +26,15 @@ export function readCodeApi(platform, repoDir, targets) {
   const reader = READERS[platform.codeCheck];
   if (!reader) throw new Error(`unknown codeCheck "${platform.codeCheck}" (known: ${codeCheckKinds.join(", ")})`);
   return reader(repoDir, targets, platform);
+}
+
+const IMPORT_READERS = {
+  typescript: (repoDir, templates) => checkTypeScriptImports(repoDir, templates),
+  "swift-symbolgraph": (repoDir, templates, platform) => checkSwiftImports(repoDir, templates, platform),
+};
+
+/** templates: [{ nodeId, run }] → { [nodeId]: { problems: [{ statement, module, name? }], unresolved: [module] } } */
+export function checkImports(platform, repoDir, templates) {
+  const reader = IMPORT_READERS[platform.codeCheck];
+  return reader ? reader(repoDir, templates, platform) : {};
 }
