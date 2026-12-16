@@ -6,8 +6,8 @@
       "platform": "react",
       "label": "React",
       "counts": {
-        "in_sync": 80,
-        "drift": 17,
+        "in_sync": 97,
+        "drift": 0,
         "unmapped": 32,
         "orphan": 0
       },
@@ -391,12 +391,6 @@
               "side": "code",
               "category": "code-only",
               "reason": "クリックなどの操作用の props をそのまま渡す口。Figma の property には対応しない"
-            },
-            {
-              "prop": "padding",
-              "side": "code",
-              "category": "code-only",
-              "reason": "余白の上書き。Figma の部品には余白の property が無い"
             }
           ],
           "notes": [
@@ -576,31 +570,16 @@
         },
         "6:166": {
           "name": "Checkbox Field",
-          "status": "drift",
+          "status": "in_sync",
           "template": "src/figma/primitives/checkbox/CheckboxField.figma.ts",
           "component": "CheckboxField",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Has Error"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Error"
-            }
-          ],
+          "issues": [],
           "allowed": [
             {
               "prop": "placeholder",
               "side": "code",
               "category": "code-only",
               "reason": "フィールド共通の props として宣言されているが、この部品では使わない"
-            },
-            {
-              "prop": "errorMessage",
-              "side": "code",
-              "category": "pending-figma",
-              "reason": "エラー表示の文言。Figma のこの部品にはエラーの property がまだ無い"
             }
           ],
           "run": {
@@ -609,7 +588,7 @@
             "total": 192,
             "failed": 0
           },
-          "fingerprint": "8951963e1dce5f2b"
+          "fingerprint": null
         },
         "6:219": {
           "name": "Date Picker Field",
@@ -638,31 +617,16 @@
         },
         "6:364": {
           "name": "Radio Field",
-          "status": "drift",
+          "status": "in_sync",
           "template": "src/figma/primitives/radio/RadioField.figma.ts",
           "component": "RadioField",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Has Error"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Error"
-            }
-          ],
+          "issues": [],
           "allowed": [
             {
               "prop": "placeholder",
               "side": "code",
               "category": "code-only",
               "reason": "フィールド共通の props として宣言されているが、この部品では使わない"
-            },
-            {
-              "prop": "errorMessage",
-              "side": "code",
-              "category": "pending-figma",
-              "reason": "エラー表示の文言。Figma のこの部品にはエラーの property がまだ無い"
             }
           ],
           "run": {
@@ -671,7 +635,7 @@
             "total": 128,
             "failed": 0
           },
-          "fingerprint": "fa9ba304fdf6e262"
+          "fingerprint": null
         },
         "6:397": {
           "name": "Select Field",
@@ -727,35 +691,16 @@
         },
         "6:483": {
           "name": "Slider Field",
-          "status": "drift",
+          "status": "in_sync",
           "template": "src/figma/primitives/SliderField.figma.ts",
           "component": "SliderField",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Has Thumb Labels"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Thumb Start Label"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Thumb End Label"
-            }
-          ],
+          "issues": [],
           "allowed": [
             {
               "prop": "name",
               "side": "code",
               "category": "code-only",
               "reason": "フォームの送信名。見た目に関係しない"
-            },
-            {
-              "prop": "thumbLabels",
-              "side": "code",
-              "category": "code-only",
-              "reason": "つまみの読み上げ用ラベル（アクセシビリティ用）。Figma の部品には無い"
             }
           ],
           "run": {
@@ -764,35 +709,20 @@
             "total": 256,
             "failed": 0
           },
-          "fingerprint": "006acdd11463c211"
+          "fingerprint": null
         },
         "6:508": {
           "name": "Switch Field",
-          "status": "drift",
+          "status": "in_sync",
           "template": "src/figma/primitives/SwitchField.figma.ts",
           "component": "SwitchField",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Has Error"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Error"
-            }
-          ],
+          "issues": [],
           "allowed": [
             {
               "prop": "placeholder",
               "side": "code",
               "category": "code-only",
               "reason": "フィールド共通の props として宣言されているが、この部品では使わない"
-            },
-            {
-              "prop": "errorMessage",
-              "side": "code",
-              "category": "pending-figma",
-              "reason": "エラー表示の文言。Figma のこの部品にはエラーの property がまだ無い"
             }
           ],
           "run": {
@@ -801,34 +731,22 @@
             "total": 256,
             "failed": 0
           },
-          "fingerprint": "76d7bd9eb7e84b87"
+          "fingerprint": null
         },
         "6:533": {
           "name": "Textarea Field",
-          "status": "drift",
+          "status": "in_sync",
           "template": "src/figma/primitives/TextareaField.figma.ts",
           "component": "TextareaField",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Resizable"
-            }
-          ],
-          "allowed": [
-            {
-              "prop": "isResizable",
-              "side": "code",
-              "category": "code-only",
-              "reason": "利用者がサイズを変えられるかの指定。Figma の部品には無い"
-            }
-          ],
+          "issues": [],
+          "allowed": [],
           "run": {
             "mode": "pairwise",
             "states": 232,
             "total": 1536,
             "failed": 0
           },
-          "fingerprint": "820cc8447383ae61"
+          "fingerprint": null
         },
         "7:53": {
           "name": "Menu",
@@ -1803,15 +1721,10 @@
         },
         "7:1174": {
           "name": "Card Grid Icon",
-          "status": "drift",
+          "status": "in_sync",
           "template": "src/figma/compositions/card-grid/CardGridIcon.figma.ts",
           "component": "Section",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Variant"
-            }
-          ],
+          "issues": [],
           "allowed": [
             {
               "prop": "elementType",
@@ -1830,12 +1743,6 @@
               "side": "code",
               "category": "code-only",
               "reason": "下の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
-            },
-            {
-              "prop": "variant",
-              "side": "code",
-              "category": "code-only",
-              "reason": "共通のレイアウト部品の背景の種類。この Figma の部品には切り替えが無い"
             }
           ],
           "notes": [
@@ -1852,19 +1759,14 @@
             "total": 12,
             "failed": 0
           },
-          "fingerprint": "a0c0aacff27e3674"
+          "fingerprint": null
         },
         "7:1282": {
           "name": "Card Grid Image",
-          "status": "drift",
+          "status": "in_sync",
           "template": "src/figma/compositions/card-grid/CardGridImage.figma.ts",
           "component": "Section",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Variant"
-            }
-          ],
+          "issues": [],
           "allowed": [
             {
               "prop": "elementType",
@@ -1883,12 +1785,6 @@
               "side": "code",
               "category": "code-only",
               "reason": "下の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
-            },
-            {
-              "prop": "variant",
-              "side": "code",
-              "category": "code-only",
-              "reason": "共通のレイアウト部品の背景の種類。この Figma の部品には切り替えが無い"
             }
           ],
           "notes": [
@@ -1905,19 +1801,14 @@
             "total": 12,
             "failed": 0
           },
-          "fingerprint": "99e24a6a3f981f40"
+          "fingerprint": null
         },
         "7:1381": {
           "name": "Card Grid Content List",
-          "status": "drift",
+          "status": "in_sync",
           "template": "src/figma/compositions/card-grid/CardGridContentList.figma.ts",
           "component": "Section",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Variant"
-            }
-          ],
+          "issues": [],
           "allowed": [
             {
               "prop": "elementType",
@@ -1936,12 +1827,6 @@
               "side": "code",
               "category": "code-only",
               "reason": "下の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
-            },
-            {
-              "prop": "variant",
-              "side": "code",
-              "category": "code-only",
-              "reason": "共通のレイアウト部品の背景の種類。この Figma の部品には切り替えが無い"
             }
           ],
           "notes": [
@@ -1958,19 +1843,14 @@
             "total": 12,
             "failed": 0
           },
-          "fingerprint": "dd9cb00a7fc8c8e1"
+          "fingerprint": null
         },
         "7:1474": {
           "name": "Card Grid Pricing",
-          "status": "drift",
+          "status": "in_sync",
           "template": "src/figma/compositions/card-grid/CardGridPricing.figma.ts",
           "component": "Section",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Variant"
-            }
-          ],
+          "issues": [],
           "allowed": [
             {
               "prop": "elementType",
@@ -1989,12 +1869,6 @@
               "side": "code",
               "category": "code-only",
               "reason": "下の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
-            },
-            {
-              "prop": "variant",
-              "side": "code",
-              "category": "code-only",
-              "reason": "共通のレイアウト部品の背景の種類。この Figma の部品には切り替えが無い"
             }
           ],
           "notes": [
@@ -2011,19 +1885,14 @@
             "total": 12,
             "failed": 0
           },
-          "fingerprint": "3202cb96f63a4755"
+          "fingerprint": null
         },
         "7:1763": {
           "name": "Card Grid Testimonials",
-          "status": "drift",
+          "status": "in_sync",
           "template": "src/figma/compositions/card-grid/CardGridTestimonials.figma.ts",
           "component": "Section",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Variant"
-            }
-          ],
+          "issues": [],
           "allowed": [
             {
               "prop": "elementType",
@@ -2042,12 +1911,6 @@
               "side": "code",
               "category": "code-only",
               "reason": "下の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
-            },
-            {
-              "prop": "variant",
-              "side": "code",
-              "category": "code-only",
-              "reason": "共通のレイアウト部品の背景の種類。この Figma の部品には切り替えが無い"
             }
           ],
           "notes": [
@@ -2064,19 +1927,14 @@
             "total": 12,
             "failed": 0
           },
-          "fingerprint": "141188cb35d8f302"
+          "fingerprint": null
         },
         "7:1889": {
           "name": "Card Grid Reviews",
-          "status": "drift",
+          "status": "in_sync",
           "template": "src/figma/compositions/card-grid/CardGridReviews.figma.ts",
           "component": "Section",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Variant"
-            }
-          ],
+          "issues": [],
           "allowed": [
             {
               "prop": "elementType",
@@ -2095,12 +1953,6 @@
               "side": "code",
               "category": "code-only",
               "reason": "下の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
-            },
-            {
-              "prop": "variant",
-              "side": "code",
-              "category": "code-only",
-              "reason": "共通のレイアウト部品の背景の種類。この Figma の部品には切り替えが無い"
             }
           ],
           "notes": [
@@ -2117,19 +1969,14 @@
             "total": 6,
             "failed": 0
           },
-          "fingerprint": "edb0b968ab546372"
+          "fingerprint": null
         },
         "7:2048": {
           "name": "Page Accordion",
-          "status": "drift",
+          "status": "in_sync",
           "template": "src/figma/compositions/page/PageAccordion.figma.ts",
           "component": "Section",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Variant"
-            }
-          ],
+          "issues": [],
           "allowed": [
             {
               "prop": "elementType",
@@ -2148,12 +1995,6 @@
               "side": "code",
               "category": "code-only",
               "reason": "下の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
-            },
-            {
-              "prop": "variant",
-              "side": "code",
-              "category": "code-only",
-              "reason": "共通のレイアウト部品の背景の種類。この Figma の部品には切り替えが無い"
             }
           ],
           "notes": [
@@ -2170,19 +2011,14 @@
             "total": 6,
             "failed": 0
           },
-          "fingerprint": "a538b210c92f5bd4"
+          "fingerprint": null
         },
         "7:2145": {
           "name": "Page Product",
-          "status": "drift",
+          "status": "in_sync",
           "template": "src/figma/compositions/page/PageProduct.figma.ts",
           "component": "Section",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Variant"
-            }
-          ],
+          "issues": [],
           "allowed": [
             {
               "prop": "elementType",
@@ -2201,12 +2037,6 @@
               "side": "code",
               "category": "code-only",
               "reason": "下の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
-            },
-            {
-              "prop": "variant",
-              "side": "code",
-              "category": "code-only",
-              "reason": "共通のレイアウト部品の背景の種類。この Figma の部品には切り替えが無い"
             }
           ],
           "notes": [
@@ -2223,19 +2053,14 @@
             "total": 12,
             "failed": 0
           },
-          "fingerprint": "afbaaa332b59acab"
+          "fingerprint": null
         },
         "7:2306": {
           "name": "Page Product Results",
-          "status": "drift",
+          "status": "in_sync",
           "template": "src/figma/compositions/page/PageProductResults.figma.ts",
           "component": "Section",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Variant"
-            }
-          ],
+          "issues": [],
           "allowed": [
             {
               "prop": "elementType",
@@ -2254,12 +2079,6 @@
               "side": "code",
               "category": "code-only",
               "reason": "下の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
-            },
-            {
-              "prop": "variant",
-              "side": "code",
-              "category": "code-only",
-              "reason": "共通のレイアウト部品の背景の種類。この Figma の部品には切り替えが無い"
             }
           ],
           "notes": [
@@ -2276,19 +2095,14 @@
             "total": 24,
             "failed": 0
           },
-          "fingerprint": "8b408930677b3115"
+          "fingerprint": null
         },
         "7:2624": {
           "name": "Page Newsletter",
-          "status": "drift",
+          "status": "in_sync",
           "template": "src/figma/compositions/page/PageNewsletter.figma.ts",
           "component": "Section",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Variant"
-            }
-          ],
+          "issues": [],
           "allowed": [
             {
               "prop": "elementType",
@@ -2307,12 +2121,6 @@
               "side": "code",
               "category": "code-only",
               "reason": "下の余白だけを個別に上書きする。Figma の部品は余白を Platform などで決めている"
-            },
-            {
-              "prop": "variant",
-              "side": "code",
-              "category": "code-only",
-              "reason": "共通のレイアウト部品の背景の種類。この Figma の部品には切り替えが無い"
             }
           ],
           "notes": [
@@ -2329,7 +2137,7 @@
             "total": 6,
             "failed": 0
           },
-          "fingerprint": "15ea7add13a55db4"
+          "fingerprint": null
         },
         "7:2663": {
           "name": "Panel Image Content",
@@ -2779,71 +2587,16 @@
         },
         "12:22": {
           "name": "Radio Group",
-          "status": "drift",
+          "status": "in_sync",
           "template": "src/figma/primitives/radio/RadioGroup.figma.ts",
           "component": "RadioGroup",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Has Label"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Label"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Has Description"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Description"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Has Error"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Error"
-            },
-            {
-              "kind": "allow_pending_resolved",
-              "prop": "label",
-              "figmaProp": "Has Label",
-              "component": "RadioGroup"
-            },
-            {
-              "kind": "allow_pending_resolved",
-              "prop": "description",
-              "figmaProp": "Has Description",
-              "component": "RadioGroup"
-            }
-          ],
+          "issues": [],
           "allowed": [
-            {
-              "prop": "label",
-              "side": "code",
-              "category": "pending-figma",
-              "reason": "見出しの文言。Figma のこの部品にはラベルの property がまだ無い"
-            },
-            {
-              "prop": "description",
-              "side": "code",
-              "category": "pending-figma",
-              "reason": "補足の文言。Figma のこの部品には説明文の property がまだ無い"
-            },
             {
               "prop": "placeholder",
               "side": "code",
               "category": "code-only",
               "reason": "フィールド共通の props として宣言されているが、この部品では使わない"
-            },
-            {
-              "prop": "errorMessage",
-              "side": "code",
-              "category": "pending-figma",
-              "reason": "エラー表示の文言。Figma のこの部品にはエラーの property がまだ無い"
             }
           ],
           "run": {
@@ -2855,75 +2608,20 @@
               "findLayers: 子レイヤーの中身は分からないので、見つからないものとして実行した"
             ]
           },
-          "fingerprint": "fe463103765e1936"
+          "fingerprint": null
         },
         "12:47": {
           "name": "Checkbox Group",
-          "status": "drift",
+          "status": "in_sync",
           "template": "src/figma/primitives/checkbox/CheckboxGroup.figma.ts",
           "component": "CheckboxGroup",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Has Label"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Label"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Has Description"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Description"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Has Error"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Error"
-            },
-            {
-              "kind": "allow_pending_resolved",
-              "prop": "label",
-              "figmaProp": "Has Label",
-              "component": "CheckboxGroup"
-            },
-            {
-              "kind": "allow_pending_resolved",
-              "prop": "description",
-              "figmaProp": "Has Description",
-              "component": "CheckboxGroup"
-            }
-          ],
+          "issues": [],
           "allowed": [
-            {
-              "prop": "label",
-              "side": "code",
-              "category": "pending-figma",
-              "reason": "見出しの文言。Figma のこの部品にはラベルの property がまだ無い"
-            },
-            {
-              "prop": "description",
-              "side": "code",
-              "category": "pending-figma",
-              "reason": "補足の文言。Figma のこの部品には説明文の property がまだ無い"
-            },
             {
               "prop": "placeholder",
               "side": "code",
               "category": "code-only",
               "reason": "フィールド共通の props として宣言されているが、この部品では使わない"
-            },
-            {
-              "prop": "errorMessage",
-              "side": "code",
-              "category": "pending-figma",
-              "reason": "エラー表示の文言。Figma のこの部品にはエラーの property がまだ無い"
             }
           ],
           "run": {
@@ -2932,7 +2630,7 @@
             "total": 64,
             "failed": 0
           },
-          "fingerprint": "ec475fc5f002c740"
+          "fingerprint": null
         },
         "12:128": {
           "name": "Menu Shortcut",
@@ -3008,8 +2706,8 @@
       "platform": "swift",
       "label": "SwiftUI",
       "counts": {
-        "in_sync": 112,
-        "drift": 17,
+        "in_sync": 129,
+        "drift": 0,
         "unmapped": 0,
         "orphan": 0
       },
@@ -4389,20 +4087,19 @@
         },
         "6:166": {
           "name": "Checkbox Field",
-          "status": "drift",
+          "status": "in_sync",
           "template": "code-connect/components/PulseCheckboxField.figma.ts",
           "component": "PulseCheckboxField",
-          "issues": [
+          "issues": [],
+          "allowed": [
             {
-              "kind": "unaccounted",
-              "prop": "Has Error"
+              "prop": "Has Error",
+              "reason": "エラー表示の有無。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
             },
             {
-              "kind": "unaccounted",
-              "prop": "Error"
-            }
-          ],
-          "allowed": [
+              "prop": "Error",
+              "reason": "エラー表示の文言。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
             {
               "prop": "children",
               "side": "code",
@@ -4430,7 +4127,7 @@
             "total": 192,
             "failed": 0
           },
-          "fingerprint": "8951963e1dce5f2b"
+          "fingerprint": null
         },
         "6:219": {
           "name": "Date Picker Field",
@@ -4542,20 +4239,19 @@
         },
         "6:364": {
           "name": "Radio Field",
-          "status": "drift",
+          "status": "in_sync",
           "template": "code-connect/components/PulseRadioField.figma.ts",
           "component": "PulseRadioField",
-          "issues": [
+          "issues": [],
+          "allowed": [
             {
-              "kind": "unaccounted",
-              "prop": "Has Error"
+              "prop": "Has Error",
+              "reason": "エラー表示の有無。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
             },
             {
-              "kind": "unaccounted",
-              "prop": "Error"
-            }
-          ],
-          "allowed": [
+              "prop": "Error",
+              "reason": "エラー表示の文言。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
             {
               "prop": "children",
               "side": "code",
@@ -4583,7 +4279,7 @@
             "total": 128,
             "failed": 0
           },
-          "fingerprint": "fa9ba304fdf6e262"
+          "fingerprint": null
         },
         "6:397": {
           "name": "Select Field",
@@ -4659,24 +4355,23 @@
         },
         "6:483": {
           "name": "Slider Field",
-          "status": "drift",
+          "status": "in_sync",
           "template": "code-connect/components/PulseSliderField.figma.ts",
           "component": "PulseSliderField",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Has Thumb Labels"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Thumb Start Label"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Thumb End Label"
-            }
-          ],
+          "issues": [],
           "allowed": [
+            {
+              "prop": "Has Thumb Labels",
+              "reason": "つまみの読み上げ用ラベルの有無。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
+            {
+              "prop": "Thumb Start Label",
+              "reason": "始点のつまみの読み上げ用ラベル。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
+            {
+              "prop": "Thumb End Label",
+              "reason": "終点のつまみの読み上げ用ラベル。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
             {
               "prop": "children",
               "side": "code",
@@ -4704,24 +4399,23 @@
             "total": 256,
             "failed": 0
           },
-          "fingerprint": "006acdd11463c211"
+          "fingerprint": null
         },
         "6:508": {
           "name": "Switch Field",
-          "status": "drift",
+          "status": "in_sync",
           "template": "code-connect/components/PulseSwitchField.figma.ts",
           "component": "PulseSwitchField",
-          "issues": [
+          "issues": [],
+          "allowed": [
             {
-              "kind": "unaccounted",
-              "prop": "Has Error"
+              "prop": "Has Error",
+              "reason": "エラー表示の有無。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
             },
             {
-              "kind": "unaccounted",
-              "prop": "Error"
-            }
-          ],
-          "allowed": [
+              "prop": "Error",
+              "reason": "エラー表示の文言。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
             {
               "prop": "children",
               "side": "code",
@@ -4749,20 +4443,19 @@
             "total": 256,
             "failed": 0
           },
-          "fingerprint": "76d7bd9eb7e84b87"
+          "fingerprint": null
         },
         "6:533": {
           "name": "Textarea Field",
-          "status": "drift",
+          "status": "in_sync",
           "template": "code-connect/components/PulseTextareaField.figma.ts",
           "component": "PulseTextareaField",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Resizable"
-            }
-          ],
+          "issues": [],
           "allowed": [
+            {
+              "prop": "Resizable",
+              "reason": "利用者がサイズを変えられるか。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
             {
               "prop": "children",
               "side": "code",
@@ -4790,7 +4483,7 @@
             "total": 1536,
             "failed": 0
           },
-          "fingerprint": "820cc8447383ae61"
+          "fingerprint": null
         },
         "7:53": {
           "name": "Menu",
@@ -6420,16 +6113,15 @@
         },
         "7:1174": {
           "name": "Card Grid Icon",
-          "status": "drift",
+          "status": "in_sync",
           "template": "code-connect/components/PulseCardGridIcon.figma.ts",
           "component": "PulseCardGridIcon",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Variant"
-            }
-          ],
+          "issues": [],
           "allowed": [
+            {
+              "prop": "Variant",
+              "reason": "背景の種類（Subtle / Neutral / Stroke）。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
             {
               "prop": "textContent",
               "side": "code",
@@ -6454,20 +6146,19 @@
               "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
             ]
           },
-          "fingerprint": "a0c0aacff27e3674"
+          "fingerprint": null
         },
         "7:1282": {
           "name": "Card Grid Image",
-          "status": "drift",
+          "status": "in_sync",
           "template": "code-connect/components/PulseCardGridImage.figma.ts",
           "component": "PulseCardGridImage",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Variant"
-            }
-          ],
+          "issues": [],
           "allowed": [
+            {
+              "prop": "Variant",
+              "reason": "背景の種類（Subtle / Neutral / Stroke）。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
             {
               "prop": "textContent",
               "side": "code",
@@ -6492,20 +6183,19 @@
               "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
             ]
           },
-          "fingerprint": "99e24a6a3f981f40"
+          "fingerprint": null
         },
         "7:1381": {
           "name": "Card Grid Content List",
-          "status": "drift",
+          "status": "in_sync",
           "template": "code-connect/components/PulseCardGridContentList.figma.ts",
           "component": "PulseCardGridContentList",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Variant"
-            }
-          ],
+          "issues": [],
           "allowed": [
+            {
+              "prop": "Variant",
+              "reason": "背景の種類（Subtle / Neutral / Stroke）。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
             {
               "prop": "textContent",
               "side": "code",
@@ -6530,20 +6220,19 @@
               "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
             ]
           },
-          "fingerprint": "dd9cb00a7fc8c8e1"
+          "fingerprint": null
         },
         "7:1474": {
           "name": "Card Grid Pricing",
-          "status": "drift",
+          "status": "in_sync",
           "template": "code-connect/components/PulseCardGridPricing.figma.ts",
           "component": "PulseCardGridPricing",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Variant"
-            }
-          ],
+          "issues": [],
           "allowed": [
+            {
+              "prop": "Variant",
+              "reason": "背景の種類（Subtle / Neutral / Stroke）。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
             {
               "prop": "textContent",
               "side": "code",
@@ -6568,20 +6257,19 @@
               "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
             ]
           },
-          "fingerprint": "3202cb96f63a4755"
+          "fingerprint": null
         },
         "7:1763": {
           "name": "Card Grid Testimonials",
-          "status": "drift",
+          "status": "in_sync",
           "template": "code-connect/components/PulseCardGridTestimonials.figma.ts",
           "component": "PulseCardGridTestimonials",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Variant"
-            }
-          ],
+          "issues": [],
           "allowed": [
+            {
+              "prop": "Variant",
+              "reason": "背景の種類（Subtle / Neutral / Stroke）。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
             {
               "prop": "textContent",
               "side": "code",
@@ -6606,20 +6294,19 @@
               "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
             ]
           },
-          "fingerprint": "141188cb35d8f302"
+          "fingerprint": null
         },
         "7:1889": {
           "name": "Card Grid Reviews",
-          "status": "drift",
+          "status": "in_sync",
           "template": "code-connect/components/PulseCardGridReviews.figma.ts",
           "component": "PulseCardGridReviews",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Variant"
-            }
-          ],
+          "issues": [],
           "allowed": [
+            {
+              "prop": "Variant",
+              "reason": "背景の種類（Subtle / Neutral / Stroke）。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
             {
               "prop": "textContent",
               "side": "code",
@@ -6644,20 +6331,19 @@
               "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
             ]
           },
-          "fingerprint": "edb0b968ab546372"
+          "fingerprint": null
         },
         "7:2048": {
           "name": "Page Accordion",
-          "status": "drift",
+          "status": "in_sync",
           "template": "code-connect/components/PulsePageAccordion.figma.ts",
           "component": "PulsePageAccordion",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Variant"
-            }
-          ],
+          "issues": [],
           "allowed": [
+            {
+              "prop": "Variant",
+              "reason": "背景の種類（Subtle / Neutral / Stroke）。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
             {
               "prop": "textContent",
               "side": "code",
@@ -6682,20 +6368,19 @@
               "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
             ]
           },
-          "fingerprint": "a538b210c92f5bd4"
+          "fingerprint": null
         },
         "7:2145": {
           "name": "Page Product",
-          "status": "drift",
+          "status": "in_sync",
           "template": "code-connect/components/PulsePageProduct.figma.ts",
           "component": "PulsePageProduct",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Variant"
-            }
-          ],
+          "issues": [],
           "allowed": [
+            {
+              "prop": "Variant",
+              "reason": "背景の種類（Subtle / Neutral / Stroke）。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
             {
               "prop": "textContent",
               "side": "code",
@@ -6720,20 +6405,19 @@
               "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
             ]
           },
-          "fingerprint": "afbaaa332b59acab"
+          "fingerprint": null
         },
         "7:2306": {
           "name": "Page Product Results",
-          "status": "drift",
+          "status": "in_sync",
           "template": "code-connect/components/PulsePageProductResults.figma.ts",
           "component": "PulsePageProductResults",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Variant"
-            }
-          ],
+          "issues": [],
           "allowed": [
+            {
+              "prop": "Variant",
+              "reason": "背景の種類（Subtle / Neutral / Stroke）。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
             {
               "prop": "textContent",
               "side": "code",
@@ -6758,20 +6442,19 @@
               "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
             ]
           },
-          "fingerprint": "8b408930677b3115"
+          "fingerprint": null
         },
         "7:2624": {
           "name": "Page Newsletter",
-          "status": "drift",
+          "status": "in_sync",
           "template": "code-connect/components/PulsePageNewsletter.figma.ts",
           "component": "PulsePageNewsletter",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Variant"
-            }
-          ],
+          "issues": [],
           "allowed": [
+            {
+              "prop": "Variant",
+              "reason": "背景の種類（Subtle / Neutral / Stroke）。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
             {
               "prop": "textContent",
               "side": "code",
@@ -6796,7 +6479,7 @@
               "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
             ]
           },
-          "fingerprint": "15ea7add13a55db4"
+          "fingerprint": null
         },
         "7:2663": {
           "name": "Panel Image Content",
@@ -7271,36 +6954,35 @@
         },
         "12:22": {
           "name": "Radio Group",
-          "status": "drift",
+          "status": "in_sync",
           "template": "code-connect/components/PulseRadioGroup.figma.ts",
           "component": "PulseRadioGroup",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Has Label"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Label"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Has Description"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Description"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Has Error"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Error"
-            }
-          ],
+          "issues": [],
           "allowed": [
+            {
+              "prop": "Has Label",
+              "reason": "見出しの有無。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
+            {
+              "prop": "Label",
+              "reason": "見出しの文言。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
+            {
+              "prop": "Has Description",
+              "reason": "補足の有無。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
+            {
+              "prop": "Description",
+              "reason": "補足の文言。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
+            {
+              "prop": "Has Error",
+              "reason": "エラー表示の有無。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
+            {
+              "prop": "Error",
+              "reason": "エラー表示の文言。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
             {
               "prop": "textContent",
               "side": "code",
@@ -7325,40 +7007,39 @@
               "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
             ]
           },
-          "fingerprint": "d2607360a89ba58b"
+          "fingerprint": null
         },
         "12:47": {
           "name": "Checkbox Group",
-          "status": "drift",
+          "status": "in_sync",
           "template": "code-connect/components/PulseCheckboxGroup.figma.ts",
           "component": "PulseCheckboxGroup",
-          "issues": [
-            {
-              "kind": "unaccounted",
-              "prop": "Has Label"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Label"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Has Description"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Description"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Has Error"
-            },
-            {
-              "kind": "unaccounted",
-              "prop": "Error"
-            }
-          ],
+          "issues": [],
           "allowed": [
+            {
+              "prop": "Has Label",
+              "reason": "見出しの有無。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
+            {
+              "prop": "Label",
+              "reason": "見出しの文言。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
+            {
+              "prop": "Has Description",
+              "reason": "補足の有無。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
+            {
+              "prop": "Description",
+              "reason": "補足の文言。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
+            {
+              "prop": "Has Error",
+              "reason": "エラー表示の有無。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
+            {
+              "prop": "Error",
+              "reason": "エラー表示の文言。Swift の部品（Sources/PulseDS/Generated、docs/code-connect/contexts.json から生成）に、この引数がまだ無い。生成元を Figma に合わせて作り直し、macOS の CI で symbol graph を作り直すまで許容する"
+            },
             {
               "prop": "textContent",
               "side": "code",
@@ -7383,7 +7064,7 @@
               "findConnectedInstances: 子レイヤーの中身は分からないので、見つからないものとして実行した"
             ]
           },
-          "fingerprint": "25741fceccd889cd"
+          "fingerprint": null
         },
         "12:128": {
           "name": "Menu Shortcut",
@@ -7564,8 +7245,8 @@
       "platform": "react-native",
       "label": "React Native",
       "counts": {
-        "in_sync": 4,
-        "drift": 1,
+        "in_sync": 5,
+        "drift": 0,
         "unmapped": 124,
         "orphan": 0
       },
@@ -7880,20 +7561,20 @@
         },
         "6:508": {
           "name": "Switch Field",
-          "status": "drift",
+          "status": "in_sync",
           "template": "code-connect/SwitchField.figma.ts",
           "component": "SwitchField",
-          "issues": [
+          "issues": [],
+          "allowed": [
             {
-              "kind": "unaccounted",
-              "prop": "Has Error"
+              "prop": "Has Error",
+              "reason": "エラー表示の有無。React Native の SwitchField（src/components/SwitchField.tsx）にはエラー表示の props（errorMessage など）が無い。コードに足すまで許容する"
             },
             {
-              "kind": "unaccounted",
-              "prop": "Error"
+              "prop": "Error",
+              "reason": "エラー表示の文言。React Native の SwitchField（src/components/SwitchField.tsx）にはエラー表示の props（errorMessage など）が無い。コードに足すまで許容する"
             }
           ],
-          "allowed": [],
           "notes": [
             {
               "kind": "code_prop_function_skipped",
@@ -7908,7 +7589,7 @@
             "total": 256,
             "failed": 0
           },
-          "fingerprint": "76d7bd9eb7e84b87"
+          "fingerprint": null
         },
         "6:533": {
           "name": "Textarea Field",
@@ -8330,5 +8011,5 @@
       }
     }
   },
-  "checkedAt": "2026-12-16T07:45:37.728Z"
+  "checkedAt": "2026-12-16T07:50:22.546Z"
 }
