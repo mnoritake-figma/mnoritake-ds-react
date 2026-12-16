@@ -456,9 +456,9 @@
     "template": "src/figma/primitives/menu/MenuHeader.figma.ts"
   },
   {
-    "id": "7:116",
+    "id": "279:8810",
     "name": "Menu Heading",
-    "type": "COMPONENT",
+    "type": "COMPONENT_SET",
     "page": "Menu",
     "constant": "<FIGMA_MENU_MENU_HEADING>",
     "template": "src/figma/primitives/menu/MenuHeading.figma.ts"
@@ -624,9 +624,9 @@
     "template": "src/figma/primitives/tag/TagToggleGroup.figma.ts"
   },
   {
-    "id": "7:890",
+    "id": "279:4887",
     "name": "Text",
-    "type": "COMPONENT",
+    "type": "COMPONENT_SET",
     "page": "Text",
     "constant": "<FIGMA_TEXT_TEXT>",
     "template": "src/figma/primitives/text/Text.figma.ts"
@@ -664,9 +664,9 @@
     "template": "src/figma/primitives/text/TextEmphasis.figma.ts"
   },
   {
-    "id": "7:894",
+    "id": "279:119",
     "name": "Text Heading",
-    "type": "COMPONENT",
+    "type": "COMPONENT_SET",
     "page": "Text",
     "constant": "<FIGMA_TEXT_TEXT_HEADING>",
     "template": "src/figma/primitives/text/TextHeading.figma.ts"
@@ -720,49 +720,49 @@
     "template": "src/figma/primitives/text/TextPrice.figma.ts"
   },
   {
-    "id": "7:880",
+    "id": "279:3549",
     "name": "Text Small",
-    "type": "COMPONENT",
+    "type": "COMPONENT_SET",
     "page": "Text",
     "constant": "<FIGMA_TEXT_TEXT_SMALL>",
     "template": "src/figma/primitives/text/TextSmall.figma.ts"
   },
   {
-    "id": "7:884",
+    "id": "279:4986",
     "name": "Text Strong",
-    "type": "COMPONENT",
+    "type": "COMPONENT_SET",
     "page": "Text",
     "constant": "<FIGMA_TEXT_TEXT_STRONG>",
     "template": "src/figma/primitives/text/TextStrong.figma.ts"
   },
   {
-    "id": "7:892",
+    "id": "279:93",
     "name": "Text Subheading",
-    "type": "COMPONENT",
+    "type": "COMPONENT_SET",
     "page": "Text",
     "constant": "<FIGMA_TEXT_TEXT_SUBHEADING>",
     "template": "src/figma/primitives/text/TextSubheading.figma.ts"
   },
   {
-    "id": "7:896",
+    "id": "279:4993",
     "name": "Text Subtitle",
-    "type": "COMPONENT",
+    "type": "COMPONENT_SET",
     "page": "Text",
     "constant": "<FIGMA_TEXT_TEXT_SUBTITLE>",
     "template": "src/figma/primitives/text/TextSubtitle.figma.ts"
   },
   {
-    "id": "7:900",
+    "id": "279:5007",
     "name": "Text Title Hero",
-    "type": "COMPONENT",
+    "type": "COMPONENT_SET",
     "page": "Text",
     "constant": "<FIGMA_TEXT_TEXT_TITLE_HERO>",
     "template": "src/figma/primitives/text/TextTitleHero.figma.ts"
   },
   {
-    "id": "7:898",
+    "id": "279:5000",
     "name": "Text Title Page",
-    "type": "COMPONENT",
+    "type": "COMPONENT_SET",
     "page": "Text",
     "constant": "<FIGMA_TEXT_TEXT_TITLE_PAGE>",
     "template": "src/figma/primitives/text/TextTitlePage.figma.ts"
