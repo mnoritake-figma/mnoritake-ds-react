@@ -17,7 +17,7 @@ const iconEnd = instance.getBoolean("Has Icon End", {
   true: renderInstance(iconEndSwap),
 });
 const size = instance.getEnum("Size", {"Medium": "medium", "Small": "small"});
-const isDisabled = instance.getEnum("State", {"Default": false, "Hover": false, "Disabled": true});
+const isDisabled = instance.getEnum("State", {"Default": "false", "Hover": "false", "Disabled": "true"});
 
 
 function renderInstance(node: ReturnType<typeof figma.selectedInstance.getInstanceSwap>) {
