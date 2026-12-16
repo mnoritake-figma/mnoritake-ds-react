@@ -85,7 +85,7 @@
     "$code": {
       "align": {
         "category": "code-only",
-        "reason": "中身の揃え（start / center / end）。Figma の Card には揃えの property が無い"
+        "reason": "コードの CSS では揃えが見た目に効かない（.card-content の align-items を変えるが、子要素が .card-content > * { width: 100% } で幅いっぱいになるため）。Figma に property を足しても見た目と結び付けられない"
       },
       "interactionProps": {
         "category": "code-only",
@@ -248,7 +248,7 @@
     "$code": {
       "singleLine": {
         "category": "code-only",
-        "reason": "フォームの並べ方の指定。Figma の部品には無い"
+        "reason": "この 5 本の Figma の部品は常に縦並び（auto layout が縦で、並べ方の property も無い）。横並びは Form Newsletter だけで、そのテンプレートは singleLine を固定で出している"
       }
     }
   },
@@ -256,7 +256,7 @@
     "$code": {
       "singleLine": {
         "category": "code-only",
-        "reason": "フォームの並べ方の指定。Figma の部品には無い"
+        "reason": "この 5 本の Figma の部品は常に縦並び（auto layout が縦で、並べ方の property も無い）。横並びは Form Newsletter だけで、そのテンプレートは singleLine を固定で出している"
       }
     }
   },
@@ -264,7 +264,7 @@
     "$code": {
       "singleLine": {
         "category": "code-only",
-        "reason": "フォームの並べ方の指定。Figma の部品には無い"
+        "reason": "この 5 本の Figma の部品は常に縦並び（auto layout が縦で、並べ方の property も無い）。横並びは Form Newsletter だけで、そのテンプレートは singleLine を固定で出している"
       }
     }
   },
@@ -272,7 +272,7 @@
     "$code": {
       "singleLine": {
         "category": "code-only",
-        "reason": "フォームの並べ方の指定。Figma の部品には無い"
+        "reason": "この 5 本の Figma の部品は常に縦並び（auto layout が縦で、並べ方の property も無い）。横並びは Form Newsletter だけで、そのテンプレートは singleLine を固定で出している"
       }
     }
   },
@@ -280,7 +280,7 @@
     "$code": {
       "singleLine": {
         "category": "code-only",
-        "reason": "フォームの並べ方の指定。Figma の部品には無い"
+        "reason": "この 5 本の Figma の部品は常に縦並び（auto layout が縦で、並べ方の property も無い）。横並びは Form Newsletter だけで、そのテンプレートは singleLine を固定で出している"
       }
     }
   },
@@ -405,14 +405,6 @@
       "href": {
         "category": "code-only",
         "reason": "リンクとして使うときの URL。Figma の部品にはリンク先の property が無い"
-      }
-    }
-  },
-  "Menu Heading": {
-    "$code": {
-      "lineClamp": {
-        "category": "code-only",
-        "reason": "表示する行数の制限。Figma のテキスト部品には無い"
       }
     }
   },
@@ -557,78 +549,6 @@
       "placeholder": {
         "category": "code-only",
         "reason": "フィールド共通の props として宣言されているが、この部品では使わない"
-      }
-    }
-  },
-  "Text": {
-    "$code": {
-      "lineClamp": {
-        "category": "code-only",
-        "reason": "表示する行数の制限。Figma のテキスト部品には無い"
-      },
-      "lineHeight": {
-        "category": "code-only",
-        "reason": "行の高さの上書き。Figma のテキスト部品はスタイルで決めている"
-      }
-    }
-  },
-  "Text Heading": {
-    "$code": {
-      "lineClamp": {
-        "category": "code-only",
-        "reason": "表示する行数の制限。Figma のテキスト部品には無い"
-      }
-    }
-  },
-  "Text Small": {
-    "$code": {
-      "lineClamp": {
-        "category": "code-only",
-        "reason": "表示する行数の制限。Figma のテキスト部品には無い"
-      },
-      "lineHeight": {
-        "category": "code-only",
-        "reason": "行の高さの上書き。Figma のテキスト部品はスタイルで決めている"
-      }
-    }
-  },
-  "Text Strong": {
-    "$code": {
-      "lineClamp": {
-        "category": "code-only",
-        "reason": "表示する行数の制限。Figma のテキスト部品には無い"
-      }
-    }
-  },
-  "Text Subheading": {
-    "$code": {
-      "lineClamp": {
-        "category": "code-only",
-        "reason": "表示する行数の制限。Figma のテキスト部品には無い"
-      }
-    }
-  },
-  "Text Subtitle": {
-    "$code": {
-      "lineClamp": {
-        "category": "code-only",
-        "reason": "表示する行数の制限。Figma のテキスト部品には無い"
-      }
-    }
-  },
-  "Text Title Hero": {
-    "$code": {
-      "lineClamp": {
-        "category": "code-only",
-        "reason": "表示する行数の制限。Figma のテキスト部品には無い"
-      }
-    }
-  },
-  "Text Title Page": {
-    "$code": {
-      "lineClamp": {
-        "category": "code-only",
-        "reason": "表示する行数の制限。Figma のテキスト部品には無い"
       }
     }
   },

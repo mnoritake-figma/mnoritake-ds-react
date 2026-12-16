@@ -4,11 +4,14 @@
 
 import figma from "figma"
 
-const text = figma.selectedInstance.getString("Text")
+const instance = figma.selectedInstance
+const text = instance.getString("Text")
+// Line Clamp (Figma: text truncation + max lines) → lineClamp. None means no clamp (prop omitted).
+const lineClamp = instance.getEnum("Line Clamp", { "None": undefined, "1": 1, "2": 2, "3": 3 })
 
 export default {
   id: "TextSubheading",
   imports: ['import { TextSubheading } from "primitives";'],
-  example: figma.code`<TextSubheading>${text}</TextSubheading>`,
+  example: figma.code`<TextSubheading${figma.helpers.react.renderProp("lineClamp", lineClamp)}>${text}</TextSubheading>`,
   metadata: { nestable: true },
 }
