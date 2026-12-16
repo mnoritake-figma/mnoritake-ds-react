@@ -1142,10 +1142,16 @@
         },
         "7:654": {
           "name": "Tag",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/primitives/tag/Tag.figma.ts",
           "component": "Tag",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "code_prop_unmapped",
+              "prop": "tone",
+              "component": "Tag"
+            }
+          ],
           "allowed": [
             {
               "prop": "State",
@@ -1158,7 +1164,7 @@
             "total": 80,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "2435bf6736524fb6"
         },
         "7:735": {
           "name": "Tag Toggle Group",

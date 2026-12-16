@@ -25,7 +25,7 @@ type SharedTagProps = {
 type TagRemovableProps = { onRemove?: (e: RACPressEvent) => void };
 
 export type TagProps = SharedTagProps &
-  TagRemovableProps &
+  TagRemovableProps & { tone?: "a" | "b" } &
   React.ComponentPropsWithoutRef<"span">;
 export function Tag({
   children,
