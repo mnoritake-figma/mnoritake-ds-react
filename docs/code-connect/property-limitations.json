@@ -113,10 +113,6 @@
       "type": {
         "category": "code-only",
         "reason": "フォーム送信の種類（button / submit）。見た目に関係しない"
-      },
-      "href": {
-        "category": "code-only",
-        "reason": "リンクとして使うときの URL。Figma の部品にはリンク先の property が無い"
       }
     }
   },
