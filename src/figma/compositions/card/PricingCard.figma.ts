@@ -18,6 +18,12 @@ const action = buttonLayer.type === "INSTANCE" ? {
     Subtle: "subtle",
   }),
   icon: renderInstance(buttonLayer.getInstanceSwap("Icon End")),
+  // The Button's State in Figma: Disabled → actionDisabled (Hover is a runtime state)
+  disabled: buttonLayer.getEnum("State", {
+    Default: false,
+    Hover: false,
+    Disabled: true,
+  }),
 } : undefined
 
 const priceLayer = instance.findInstance("Text Price")
@@ -48,6 +54,7 @@ export default {
       ${action?.icon ? figma.code`actionIcon={${action.icon}}` : ""}
       actionVariant="${action?.variant}"
       onAction={() => {}}
+      ${figma.helpers.react.renderProp("actionDisabled", action?.disabled)}
       listSlot={${list}}
       interval="month"
       sku="example_sku"
