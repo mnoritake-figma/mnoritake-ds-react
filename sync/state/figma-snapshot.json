@@ -2,7 +2,7 @@
   "fileKey": "KvZojcUkOfHSSBIixVHjbg",
   "source": "rest",
   "format": 2,
-  "fetchedAt": "2026-12-16T10:10:13.697Z",
+  "fetchedAt": "2026-12-17T02:30:54.185Z",
   "components": {
     "3:129": {
       "name": "Button",
@@ -45,29 +45,73 @@
             "Medium",
             "Small"
           ]
+        },
+        "Type": {
+          "type": "VARIANT",
+          "options": [
+            "Button",
+            "Reset",
+            "Submit"
+          ]
         }
       },
-      "hash": "962ea6232a9f5199",
+      "hash": "bb4e644f243ec350",
       "published": true,
       "variants": [
-        "Size=Medium, State=Default, Variant=Neutral",
-        "Size=Medium, State=Default, Variant=Primary",
-        "Size=Medium, State=Default, Variant=Subtle",
-        "Size=Medium, State=Disabled, Variant=Neutral",
-        "Size=Medium, State=Disabled, Variant=Primary",
-        "Size=Medium, State=Disabled, Variant=Subtle",
-        "Size=Medium, State=Hover, Variant=Neutral",
-        "Size=Medium, State=Hover, Variant=Primary",
-        "Size=Medium, State=Hover, Variant=Subtle",
-        "Size=Small, State=Default, Variant=Neutral",
-        "Size=Small, State=Default, Variant=Primary",
-        "Size=Small, State=Default, Variant=Subtle",
-        "Size=Small, State=Disabled, Variant=Neutral",
-        "Size=Small, State=Disabled, Variant=Primary",
-        "Size=Small, State=Disabled, Variant=Subtle",
-        "Size=Small, State=Hover, Variant=Neutral",
-        "Size=Small, State=Hover, Variant=Primary",
-        "Size=Small, State=Hover, Variant=Subtle"
+        "Size=Medium, State=Default, Type=Button, Variant=Neutral",
+        "Size=Medium, State=Default, Type=Button, Variant=Primary",
+        "Size=Medium, State=Default, Type=Button, Variant=Subtle",
+        "Size=Medium, State=Default, Type=Reset, Variant=Neutral",
+        "Size=Medium, State=Default, Type=Reset, Variant=Primary",
+        "Size=Medium, State=Default, Type=Reset, Variant=Subtle",
+        "Size=Medium, State=Default, Type=Submit, Variant=Neutral",
+        "Size=Medium, State=Default, Type=Submit, Variant=Primary",
+        "Size=Medium, State=Default, Type=Submit, Variant=Subtle",
+        "Size=Medium, State=Disabled, Type=Button, Variant=Neutral",
+        "Size=Medium, State=Disabled, Type=Button, Variant=Primary",
+        "Size=Medium, State=Disabled, Type=Button, Variant=Subtle",
+        "Size=Medium, State=Disabled, Type=Reset, Variant=Neutral",
+        "Size=Medium, State=Disabled, Type=Reset, Variant=Primary",
+        "Size=Medium, State=Disabled, Type=Reset, Variant=Subtle",
+        "Size=Medium, State=Disabled, Type=Submit, Variant=Neutral",
+        "Size=Medium, State=Disabled, Type=Submit, Variant=Primary",
+        "Size=Medium, State=Disabled, Type=Submit, Variant=Subtle",
+        "Size=Medium, State=Hover, Type=Button, Variant=Neutral",
+        "Size=Medium, State=Hover, Type=Button, Variant=Primary",
+        "Size=Medium, State=Hover, Type=Button, Variant=Subtle",
+        "Size=Medium, State=Hover, Type=Reset, Variant=Neutral",
+        "Size=Medium, State=Hover, Type=Reset, Variant=Primary",
+        "Size=Medium, State=Hover, Type=Reset, Variant=Subtle",
+        "Size=Medium, State=Hover, Type=Submit, Variant=Neutral",
+        "Size=Medium, State=Hover, Type=Submit, Variant=Primary",
+        "Size=Medium, State=Hover, Type=Submit, Variant=Subtle",
+        "Size=Small, State=Default, Type=Button, Variant=Neutral",
+        "Size=Small, State=Default, Type=Button, Variant=Primary",
+        "Size=Small, State=Default, Type=Button, Variant=Subtle",
+        "Size=Small, State=Default, Type=Reset, Variant=Neutral",
+        "Size=Small, State=Default, Type=Reset, Variant=Primary",
+        "Size=Small, State=Default, Type=Reset, Variant=Subtle",
+        "Size=Small, State=Default, Type=Submit, Variant=Neutral",
+        "Size=Small, State=Default, Type=Submit, Variant=Primary",
+        "Size=Small, State=Default, Type=Submit, Variant=Subtle",
+        "Size=Small, State=Disabled, Type=Button, Variant=Neutral",
+        "Size=Small, State=Disabled, Type=Button, Variant=Primary",
+        "Size=Small, State=Disabled, Type=Button, Variant=Subtle",
+        "Size=Small, State=Disabled, Type=Reset, Variant=Neutral",
+        "Size=Small, State=Disabled, Type=Reset, Variant=Primary",
+        "Size=Small, State=Disabled, Type=Reset, Variant=Subtle",
+        "Size=Small, State=Disabled, Type=Submit, Variant=Neutral",
+        "Size=Small, State=Disabled, Type=Submit, Variant=Primary",
+        "Size=Small, State=Disabled, Type=Submit, Variant=Subtle",
+        "Size=Small, State=Hover, Type=Button, Variant=Neutral",
+        "Size=Small, State=Hover, Type=Button, Variant=Primary",
+        "Size=Small, State=Hover, Type=Button, Variant=Subtle",
+        "Size=Small, State=Hover, Type=Reset, Variant=Neutral",
+        "Size=Small, State=Hover, Type=Reset, Variant=Primary",
+        "Size=Small, State=Hover, Type=Reset, Variant=Subtle",
+        "Size=Small, State=Hover, Type=Submit, Variant=Neutral",
+        "Size=Small, State=Hover, Type=Submit, Variant=Primary",
+        "Size=Small, State=Hover, Type=Submit, Variant=Subtle"
       ],
       "layers": [
         {
@@ -87,7 +131,7 @@
           "name": "Button"
         }
       ],
-      "layersHash": "890999d1824f699b"
+      "layersHash": "95c35790c0ca6158"
     },
     "5:133": {
       "name": "Icon Button",
@@ -95,6 +139,9 @@
       "props": {
         "Icon": {
           "type": "INSTANCE_SWAP"
+        },
+        "Href": {
+          "type": "TEXT"
         },
         "Variant": {
           "type": "VARIANT",
@@ -118,29 +165,73 @@
             "Medium",
             "Small"
           ]
+        },
+        "Type": {
+          "type": "VARIANT",
+          "options": [
+            "Button",
+            "Reset",
+            "Submit"
+          ]
         }
       },
-      "hash": "36576dcca3b91380",
+      "hash": "83eb19b31e36ac52",
       "published": true,
       "variants": [
-        "Size=Medium, State=Default, Variant=Neutral",
-        "Size=Medium, State=Default, Variant=Primary",
-        "Size=Medium, State=Default, Variant=Subtle",
-        "Size=Medium, State=Disabled, Variant=Neutral",
-        "Size=Medium, State=Disabled, Variant=Primary",
-        "Size=Medium, State=Disabled, Variant=Subtle",
-        "Size=Medium, State=Hover, Variant=Neutral",
-        "Size=Medium, State=Hover, Variant=Primary",
-        "Size=Medium, State=Hover, Variant=Subtle",
-        "Size=Small, State=Default, Variant=Neutral",
-        "Size=Small, State=Default, Variant=Primary",
-        "Size=Small, State=Default, Variant=Subtle",
-        "Size=Small, State=Disabled, Variant=Neutral",
-        "Size=Small, State=Disabled, Variant=Primary",
-        "Size=Small, State=Disabled, Variant=Subtle",
-        "Size=Small, State=Hover, Variant=Neutral",
-        "Size=Small, State=Hover, Variant=Primary",
-        "Size=Small, State=Hover, Variant=Subtle"
+        "Size=Medium, State=Default, Type=Button, Variant=Neutral",
+        "Size=Medium, State=Default, Type=Button, Variant=Primary",
+        "Size=Medium, State=Default, Type=Button, Variant=Subtle",
+        "Size=Medium, State=Default, Type=Reset, Variant=Neutral",
+        "Size=Medium, State=Default, Type=Reset, Variant=Primary",
+        "Size=Medium, State=Default, Type=Reset, Variant=Subtle",
+        "Size=Medium, State=Default, Type=Submit, Variant=Neutral",
+        "Size=Medium, State=Default, Type=Submit, Variant=Primary",
+        "Size=Medium, State=Default, Type=Submit, Variant=Subtle",
+        "Size=Medium, State=Disabled, Type=Button, Variant=Neutral",
+        "Size=Medium, State=Disabled, Type=Button, Variant=Primary",
+        "Size=Medium, State=Disabled, Type=Button, Variant=Subtle",
+        "Size=Medium, State=Disabled, Type=Reset, Variant=Neutral",
+        "Size=Medium, State=Disabled, Type=Reset, Variant=Primary",
+        "Size=Medium, State=Disabled, Type=Reset, Variant=Subtle",
+        "Size=Medium, State=Disabled, Type=Submit, Variant=Neutral",
+        "Size=Medium, State=Disabled, Type=Submit, Variant=Primary",
+        "Size=Medium, State=Disabled, Type=Submit, Variant=Subtle",
+        "Size=Medium, State=Hover, Type=Button, Variant=Neutral",
+        "Size=Medium, State=Hover, Type=Button, Variant=Primary",
+        "Size=Medium, State=Hover, Type=Button, Variant=Subtle",
+        "Size=Medium, State=Hover, Type=Reset, Variant=Neutral",
+        "Size=Medium, State=Hover, Type=Reset, Variant=Primary",
+        "Size=Medium, State=Hover, Type=Reset, Variant=Subtle",
+        "Size=Medium, State=Hover, Type=Submit, Variant=Neutral",
+        "Size=Medium, State=Hover, Type=Submit, Variant=Primary",
+        "Size=Medium, State=Hover, Type=Submit, Variant=Subtle",
+        "Size=Small, State=Default, Type=Button, Variant=Neutral",
+        "Size=Small, State=Default, Type=Button, Variant=Primary",
+        "Size=Small, State=Default, Type=Button, Variant=Subtle",
+        "Size=Small, State=Default, Type=Reset, Variant=Neutral",
+        "Size=Small, State=Default, Type=Reset, Variant=Primary",
+        "Size=Small, State=Default, Type=Reset, Variant=Subtle",
+        "Size=Small, State=Default, Type=Submit, Variant=Neutral",
+        "Size=Small, State=Default, Type=Submit, Variant=Primary",
+        "Size=Small, State=Default, Type=Submit, Variant=Subtle",
+        "Size=Small, State=Disabled, Type=Button, Variant=Neutral",
+        "Size=Small, State=Disabled, Type=Button, Variant=Primary",
+        "Size=Small, State=Disabled, Type=Button, Variant=Subtle",
+        "Size=Small, State=Disabled, Type=Reset, Variant=Neutral",
+        "Size=Small, State=Disabled, Type=Reset, Variant=Primary",
+        "Size=Small, State=Disabled, Type=Reset, Variant=Subtle",
+        "Size=Small, State=Disabled, Type=Submit, Variant=Neutral",
+        "Size=Small, State=Disabled, Type=Submit, Variant=Primary",
+        "Size=Small, State=Disabled, Type=Submit, Variant=Subtle",
+        "Size=Small, State=Hover, Type=Button, Variant=Neutral",
+        "Size=Small, State=Hover, Type=Button, Variant=Primary",
+        "Size=Small, State=Hover, Type=Button, Variant=Subtle",
+        "Size=Small, State=Hover, Type=Reset, Variant=Neutral",
+        "Size=Small, State=Hover, Type=Reset, Variant=Primary",
+        "Size=Small, State=Hover, Type=Reset, Variant=Subtle",
+        "Size=Small, State=Hover, Type=Submit, Variant=Neutral",
+        "Size=Small, State=Hover, Type=Submit, Variant=Primary",
+        "Size=Small, State=Hover, Type=Submit, Variant=Subtle"
       ],
       "layers": [
         {
@@ -150,7 +241,7 @@
           "componentName": "Star"
         }
       ],
-      "layersHash": "a4ad14644dcc9e8f"
+      "layersHash": "ddcdbc987d9f120e"
     },
     "5:188": {
       "name": "Button Group",
@@ -212,6 +303,9 @@
         "Icon Start": {
           "type": "INSTANCE_SWAP"
         },
+        "Href": {
+          "type": "TEXT"
+        },
         "Variant": {
           "type": "VARIANT",
           "options": [
@@ -233,23 +327,55 @@
             "Medium",
             "Small"
           ]
+        },
+        "Type": {
+          "type": "VARIANT",
+          "options": [
+            "Button",
+            "Reset",
+            "Submit"
+          ]
         }
       },
-      "hash": "3ae070253e43999d",
+      "hash": "9107ff9201fe4460",
       "published": true,
       "variants": [
-        "Size=Medium, State=Default, Variant=Primary",
-        "Size=Medium, State=Default, Variant=Subtle",
-        "Size=Medium, State=Disabled, Variant=Primary",
-        "Size=Medium, State=Disabled, Variant=Subtle",
-        "Size=Medium, State=Hover, Variant=Primary",
-        "Size=Medium, State=Hover, Variant=Subtle",
-        "Size=Small, State=Default, Variant=Primary",
-        "Size=Small, State=Default, Variant=Subtle",
-        "Size=Small, State=Disabled, Variant=Primary",
-        "Size=Small, State=Disabled, Variant=Subtle",
-        "Size=Small, State=Hover, Variant=Primary",
-        "Size=Small, State=Hover, Variant=Subtle"
+        "Size=Medium, State=Default, Type=Button, Variant=Primary",
+        "Size=Medium, State=Default, Type=Button, Variant=Subtle",
+        "Size=Medium, State=Default, Type=Reset, Variant=Primary",
+        "Size=Medium, State=Default, Type=Reset, Variant=Subtle",
+        "Size=Medium, State=Default, Type=Submit, Variant=Primary",
+        "Size=Medium, State=Default, Type=Submit, Variant=Subtle",
+        "Size=Medium, State=Disabled, Type=Button, Variant=Primary",
+        "Size=Medium, State=Disabled, Type=Button, Variant=Subtle",
+        "Size=Medium, State=Disabled, Type=Reset, Variant=Primary",
+        "Size=Medium, State=Disabled, Type=Reset, Variant=Subtle",
+        "Size=Medium, State=Disabled, Type=Submit, Variant=Primary",
+        "Size=Medium, State=Disabled, Type=Submit, Variant=Subtle",
+        "Size=Medium, State=Hover, Type=Button, Variant=Primary",
+        "Size=Medium, State=Hover, Type=Button, Variant=Subtle",
+        "Size=Medium, State=Hover, Type=Reset, Variant=Primary",
+        "Size=Medium, State=Hover, Type=Reset, Variant=Subtle",
+        "Size=Medium, State=Hover, Type=Submit, Variant=Primary",
+        "Size=Medium, State=Hover, Type=Submit, Variant=Subtle",
+        "Size=Small, State=Default, Type=Button, Variant=Primary",
+        "Size=Small, State=Default, Type=Button, Variant=Subtle",
+        "Size=Small, State=Default, Type=Reset, Variant=Primary",
+        "Size=Small, State=Default, Type=Reset, Variant=Subtle",
+        "Size=Small, State=Default, Type=Submit, Variant=Primary",
+        "Size=Small, State=Default, Type=Submit, Variant=Subtle",
+        "Size=Small, State=Disabled, Type=Button, Variant=Primary",
+        "Size=Small, State=Disabled, Type=Button, Variant=Subtle",
+        "Size=Small, State=Disabled, Type=Reset, Variant=Primary",
+        "Size=Small, State=Disabled, Type=Reset, Variant=Subtle",
+        "Size=Small, State=Disabled, Type=Submit, Variant=Primary",
+        "Size=Small, State=Disabled, Type=Submit, Variant=Subtle",
+        "Size=Small, State=Hover, Type=Button, Variant=Primary",
+        "Size=Small, State=Hover, Type=Button, Variant=Subtle",
+        "Size=Small, State=Hover, Type=Reset, Variant=Primary",
+        "Size=Small, State=Hover, Type=Reset, Variant=Subtle",
+        "Size=Small, State=Hover, Type=Submit, Variant=Primary",
+        "Size=Small, State=Hover, Type=Submit, Variant=Subtle"
       ],
       "layers": [
         {
@@ -269,7 +395,7 @@
           "name": "Button"
         }
       ],
-      "layersHash": "8a763da3442f3047"
+      "layersHash": "d7ad06ed2d3f320a"
     },
     "5:7641": {
       "name": "Examples / Home Page",
@@ -1125,6 +1251,9 @@
         "Initials": {
           "type": "TEXT"
         },
+        "Alt": {
+          "type": "TEXT"
+        },
         "Type": {
           "type": "VARIANT",
           "options": [
@@ -1148,7 +1277,7 @@
           ]
         }
       },
-      "hash": "f6e0a57faf72fbc0",
+      "hash": "e8d18bdfc8963514",
       "published": true,
       "variants": [
         "Shape=Circle, Size=Large, Type=Image",
@@ -2501,6 +2630,9 @@
         "Thumb End Label": {
           "type": "TEXT"
         },
+        "Name": {
+          "type": "TEXT"
+        },
         "Label": {
           "type": "TEXT"
         },
@@ -2521,7 +2653,7 @@
           ]
         }
       },
-      "hash": "3117e9ec4c40158f",
+      "hash": "6de76bc3a7a05bcd",
       "published": true,
       "variants": [
         "State=Default",
@@ -2823,6 +2955,9 @@
       "name": "Navigation Button",
       "key": "b7bd13cbd11ed5ffd1ec6a2bbebe90f2d30bb49b",
       "props": {
+        "Href": {
+          "type": "TEXT"
+        },
         "Label": {
           "type": "TEXT"
         },
@@ -2858,7 +2993,7 @@
           ]
         }
       },
-      "hash": "ba31f76d757674d8",
+      "hash": "3a690f202517c5ad",
       "published": true,
       "variants": [
         "Direction=Column, State=Active, Type=Medium",
@@ -3012,6 +3147,9 @@
         "Label": {
           "type": "TEXT"
         },
+        "Href": {
+          "type": "TEXT"
+        },
         "State": {
           "type": "VARIANT",
           "options": [
@@ -3021,7 +3159,7 @@
           ]
         }
       },
-      "hash": "bf90641c505fbc76",
+      "hash": "387eb971648ed167",
       "published": true,
       "variants": [
         "State=Active",
@@ -3181,6 +3319,9 @@
       "name": "Pagination Next",
       "key": "e856bee077d57833e86fa20c7642aeeaf52404ae",
       "props": {
+        "Label": {
+          "type": "TEXT"
+        },
         "State": {
           "type": "VARIANT",
           "options": [
@@ -3190,7 +3331,7 @@
           ]
         }
       },
-      "hash": "02a63607bfc213d6",
+      "hash": "8147e5f32cf161f6",
       "published": true,
       "variants": [
         "State=Default",
@@ -3215,6 +3356,9 @@
       "name": "Pagination Previous",
       "key": "58034b1279786427388e618bd6192f24fbbbb094",
       "props": {
+        "Label": {
+          "type": "TEXT"
+        },
         "State": {
           "type": "VARIANT",
           "options": [
@@ -3224,7 +3368,7 @@
           ]
         }
       },
-      "hash": "f7c1304586ff98f8",
+      "hash": "8ba74d7ebd134b8f",
       "published": true,
       "variants": [
         "State=Default",
@@ -3314,13 +3458,6 @@
         "Label": {
           "type": "TEXT"
         },
-        "State": {
-          "type": "VARIANT",
-          "options": [
-            "Default",
-            "Hover"
-          ]
-        },
         "Active": {
           "type": "VARIANT",
           "options": [
@@ -3329,13 +3466,11 @@
           ]
         }
       },
-      "hash": "077268b9dc76352d",
+      "hash": "02bdda47dcec6d8b",
       "published": true,
       "variants": [
-        "Active=Off, State=Default",
-        "Active=Off, State=Hover",
-        "Active=On, State=Default",
-        "Active=On, State=Hover"
+        "Active=Off",
+        "Active=On"
       ],
       "layers": [
         {
@@ -3343,7 +3478,7 @@
           "name": "label"
         }
       ],
-      "layersHash": "2ccf8639e0befcdc"
+      "layersHash": "549e75524c79af74"
     },
     "7:640": {
       "name": "Tabs",
@@ -3387,13 +3522,6 @@
             "Warning"
           ]
         },
-        "State": {
-          "type": "VARIANT",
-          "options": [
-            "Default",
-            "Hover"
-          ]
-        },
         "Variant": {
           "type": "VARIANT",
           "options": [
@@ -3402,29 +3530,19 @@
           ]
         }
       },
-      "hash": "cec4fcb44905d411",
+      "hash": "ce21b1a7fa362fa7",
       "published": true,
       "variants": [
-        "Scheme=Brand, State=Default, Variant=Primary",
-        "Scheme=Brand, State=Default, Variant=Secondary",
-        "Scheme=Brand, State=Hover, Variant=Primary",
-        "Scheme=Brand, State=Hover, Variant=Secondary",
-        "Scheme=Danger, State=Default, Variant=Primary",
-        "Scheme=Danger, State=Default, Variant=Secondary",
-        "Scheme=Danger, State=Hover, Variant=Primary",
-        "Scheme=Danger, State=Hover, Variant=Secondary",
-        "Scheme=Neutral, State=Default, Variant=Primary",
-        "Scheme=Neutral, State=Default, Variant=Secondary",
-        "Scheme=Neutral, State=Hover, Variant=Primary",
-        "Scheme=Neutral, State=Hover, Variant=Secondary",
-        "Scheme=Positive, State=Default, Variant=Primary",
-        "Scheme=Positive, State=Default, Variant=Secondary",
-        "Scheme=Positive, State=Hover, Variant=Primary",
-        "Scheme=Positive, State=Hover, Variant=Secondary",
-        "Scheme=Warning, State=Default, Variant=Primary",
-        "Scheme=Warning, State=Default, Variant=Secondary",
-        "Scheme=Warning, State=Hover, Variant=Primary",
-        "Scheme=Warning, State=Hover, Variant=Secondary"
+        "Scheme=Brand, Variant=Primary",
+        "Scheme=Brand, Variant=Secondary",
+        "Scheme=Danger, Variant=Primary",
+        "Scheme=Danger, Variant=Secondary",
+        "Scheme=Neutral, Variant=Primary",
+        "Scheme=Neutral, Variant=Secondary",
+        "Scheme=Positive, Variant=Primary",
+        "Scheme=Positive, Variant=Secondary",
+        "Scheme=Warning, Variant=Primary",
+        "Scheme=Warning, Variant=Secondary"
       ],
       "layers": [
         {
@@ -3438,7 +3556,7 @@
           "name": "Tag"
         }
       ],
-      "layersHash": "dc3702cf9e4c6f98"
+      "layersHash": "d3c326a5a80d3a14"
     },
     "7:735": {
       "name": "Tag Toggle Group",
@@ -5658,6 +5776,9 @@
         "Icon": {
           "type": "INSTANCE_SWAP"
         },
+        "Href": {
+          "type": "TEXT"
+        },
         "Variant": {
           "type": "VARIANT",
           "options": [
@@ -5679,23 +5800,55 @@
             "Medium",
             "Small"
           ]
+        },
+        "Type": {
+          "type": "VARIANT",
+          "options": [
+            "Button",
+            "Reset",
+            "Submit"
+          ]
         }
       },
-      "hash": "4abc3ea65301e3bc",
+      "hash": "0b09d914fa71a575",
       "published": true,
       "variants": [
-        "Size=Medium, State=Default, Variant=Primary",
-        "Size=Medium, State=Default, Variant=Subtle",
-        "Size=Medium, State=Disabled, Variant=Primary",
-        "Size=Medium, State=Disabled, Variant=Subtle",
-        "Size=Medium, State=Hover, Variant=Primary",
-        "Size=Medium, State=Hover, Variant=Subtle",
-        "Size=Small, State=Default, Variant=Primary",
-        "Size=Small, State=Default, Variant=Subtle",
-        "Size=Small, State=Disabled, Variant=Primary",
-        "Size=Small, State=Disabled, Variant=Subtle",
-        "Size=Small, State=Hover, Variant=Primary",
-        "Size=Small, State=Hover, Variant=Subtle"
+        "Size=Medium, State=Default, Type=Button, Variant=Primary",
+        "Size=Medium, State=Default, Type=Button, Variant=Subtle",
+        "Size=Medium, State=Default, Type=Reset, Variant=Primary",
+        "Size=Medium, State=Default, Type=Reset, Variant=Subtle",
+        "Size=Medium, State=Default, Type=Submit, Variant=Primary",
+        "Size=Medium, State=Default, Type=Submit, Variant=Subtle",
+        "Size=Medium, State=Disabled, Type=Button, Variant=Primary",
+        "Size=Medium, State=Disabled, Type=Button, Variant=Subtle",
+        "Size=Medium, State=Disabled, Type=Reset, Variant=Primary",
+        "Size=Medium, State=Disabled, Type=Reset, Variant=Subtle",
+        "Size=Medium, State=Disabled, Type=Submit, Variant=Primary",
+        "Size=Medium, State=Disabled, Type=Submit, Variant=Subtle",
+        "Size=Medium, State=Hover, Type=Button, Variant=Primary",
+        "Size=Medium, State=Hover, Type=Button, Variant=Subtle",
+        "Size=Medium, State=Hover, Type=Reset, Variant=Primary",
+        "Size=Medium, State=Hover, Type=Reset, Variant=Subtle",
+        "Size=Medium, State=Hover, Type=Submit, Variant=Primary",
+        "Size=Medium, State=Hover, Type=Submit, Variant=Subtle",
+        "Size=Small, State=Default, Type=Button, Variant=Primary",
+        "Size=Small, State=Default, Type=Button, Variant=Subtle",
+        "Size=Small, State=Default, Type=Reset, Variant=Primary",
+        "Size=Small, State=Default, Type=Reset, Variant=Subtle",
+        "Size=Small, State=Default, Type=Submit, Variant=Primary",
+        "Size=Small, State=Default, Type=Submit, Variant=Subtle",
+        "Size=Small, State=Disabled, Type=Button, Variant=Primary",
+        "Size=Small, State=Disabled, Type=Button, Variant=Subtle",
+        "Size=Small, State=Disabled, Type=Reset, Variant=Primary",
+        "Size=Small, State=Disabled, Type=Reset, Variant=Subtle",
+        "Size=Small, State=Disabled, Type=Submit, Variant=Primary",
+        "Size=Small, State=Disabled, Type=Submit, Variant=Subtle",
+        "Size=Small, State=Hover, Type=Button, Variant=Primary",
+        "Size=Small, State=Hover, Type=Button, Variant=Subtle",
+        "Size=Small, State=Hover, Type=Reset, Variant=Primary",
+        "Size=Small, State=Hover, Type=Reset, Variant=Subtle",
+        "Size=Small, State=Hover, Type=Submit, Variant=Primary",
+        "Size=Small, State=Hover, Type=Submit, Variant=Subtle"
       ],
       "layers": [
         {
@@ -5705,7 +5858,7 @@
           "componentName": "Circle"
         }
       ],
-      "layersHash": "b504d07e70ed7bfd"
+      "layersHash": "1d33c44abfb335ee"
     },
     "279:93": {
       "name": "Text Subheading",

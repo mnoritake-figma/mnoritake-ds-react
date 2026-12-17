@@ -1,13 +1,13 @@
 {
   "snapshotSource": "rest",
-  "snapshotFetchedAt": "2026-12-16T10:10:13.697Z",
+  "snapshotFetchedAt": "2026-12-17T02:30:54.185Z",
   "platforms": {
     "react": {
       "platform": "react",
       "label": "React",
       "counts": {
-        "in_sync": 97,
-        "drift": 0,
+        "in_sync": 85,
+        "drift": 12,
         "unmapped": 32,
         "orphan": 0
       },
@@ -17,10 +17,15 @@
       "results": {
         "3:129": {
           "name": "Button",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/primitives/button/Button.figma.ts",
           "component": "Button",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Type"
+            }
+          ],
           "allowed": [
             {
               "prop": "type",
@@ -48,19 +53,28 @@
             }
           ],
           "run": {
-            "mode": "all",
-            "states": 144,
-            "total": 144,
+            "mode": "pairwise",
+            "states": 183,
+            "total": 432,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "5074903cf654afab"
         },
         "5:133": {
           "name": "Icon Button",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/primitives/IconButton.figma.ts",
           "component": "IconButton",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Href"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Type"
+            }
+          ],
           "allowed": [
             {
               "prop": "type",
@@ -84,11 +98,11 @@
           ],
           "run": {
             "mode": "all",
-            "states": 18,
-            "total": 18,
+            "states": 108,
+            "total": 108,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "d66bf931e82b4167"
         },
         "5:188": {
           "name": "Button Group",
@@ -116,10 +130,19 @@
         },
         "5:234": {
           "name": "Button Danger",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/primitives/button/ButtonDanger.figma.ts",
           "component": "ButtonDanger",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Href"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Type"
+            }
+          ],
           "allowed": [
             {
               "prop": "type",
@@ -147,12 +170,12 @@
             }
           ],
           "run": {
-            "mode": "all",
-            "states": 96,
-            "total": 96,
+            "mode": "pairwise",
+            "states": 188,
+            "total": 576,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "e7764dcd64b6377c"
         },
         "5:7641": {
           "name": "Examples / Home Page",
@@ -276,10 +299,15 @@
         },
         "5:14220": {
           "name": "Avatar",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/primitives/avatar/Avatar.figma.ts",
           "component": "Avatar",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Alt"
+            }
+          ],
           "allowed": [
             {
               "prop": "alt",
@@ -290,11 +318,11 @@
           ],
           "run": {
             "mode": "all",
-            "states": 24,
-            "total": 24,
+            "states": 48,
+            "total": 48,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "ae9685d4376b5a7c"
         },
         "5:14245": {
           "name": "Avatar Block",
@@ -707,10 +735,15 @@
         },
         "6:483": {
           "name": "Slider Field",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/primitives/SliderField.figma.ts",
           "component": "SliderField",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Name"
+            }
+          ],
           "allowed": [
             {
               "prop": "name",
@@ -720,12 +753,12 @@
             }
           ],
           "run": {
-            "mode": "all",
-            "states": 256,
-            "total": 256,
+            "mode": "pairwise",
+            "states": 150,
+            "total": 512,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "daaed9982b4ed64f"
         },
         "6:508": {
           "name": "Switch Field",
@@ -837,10 +870,15 @@
         },
         "7:206": {
           "name": "Navigation Button",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/primitives/navigation/NavigationButton.figma.ts",
           "component": "NavigationButton",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Href"
+            }
+          ],
           "allowed": [
             {
               "prop": "href",
@@ -858,11 +896,11 @@
           ],
           "run": {
             "mode": "all",
-            "states": 96,
-            "total": 96,
+            "states": 192,
+            "total": 192,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "9a01d2b60c06ee65"
         },
         "7:255": {
           "name": "Navigation Button List",
@@ -955,10 +993,15 @@
         },
         "7:335": {
           "name": "Navigation Pill",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/primitives/navigation/NavigationPill.figma.ts",
           "component": "NavigationPill",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Href"
+            }
+          ],
           "allowed": [
             {
               "prop": "href",
@@ -969,11 +1012,11 @@
           ],
           "run": {
             "mode": "all",
-            "states": 6,
-            "total": 6,
+            "states": 12,
+            "total": 12,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "68afaff712b8bd31"
         },
         "7:449": {
           "name": "Notification",
@@ -1038,10 +1081,15 @@
         },
         "7:563": {
           "name": "Pagination Next",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/primitives/pagination/PaginationNext.figma.ts",
           "component": "PaginationNext",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Label"
+            }
+          ],
           "allowed": [
             {
               "prop": "children",
@@ -1052,18 +1100,23 @@
           ],
           "run": {
             "mode": "all",
-            "states": 3,
-            "total": 3,
+            "states": 6,
+            "total": 6,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "23b0bfa514a86240"
         },
         "7:576": {
           "name": "Pagination Previous",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/primitives/pagination/PaginationPrevious.figma.ts",
           "component": "PaginationPrevious",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Label"
+            }
+          ],
           "allowed": [
             {
               "prop": "children",
@@ -1074,11 +1127,11 @@
           ],
           "run": {
             "mode": "all",
-            "states": 3,
-            "total": 3,
+            "states": 6,
+            "total": 6,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "ffb2f27dad4a312c"
         },
         "7:589": {
           "name": "Pagination Page",
@@ -1116,23 +1169,23 @@
         },
         "7:631": {
           "name": "Tab",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/primitives/tab/Tab.figma.ts",
           "component": "Tab",
-          "issues": [],
-          "allowed": [
+          "issues": [
             {
-              "prop": "State",
-              "reason": "Hover is an interaction state controlled by React Aria/CSS."
+              "kind": "stale_allow",
+              "prop": "State"
             }
           ],
+          "allowed": [],
           "run": {
             "mode": "all",
-            "states": 8,
-            "total": 8,
+            "states": 4,
+            "total": 4,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "66fe380055e6c30b"
         },
         "7:640": {
           "name": "Tabs",
@@ -1154,23 +1207,23 @@
         },
         "7:654": {
           "name": "Tag",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/primitives/tag/Tag.figma.ts",
           "component": "Tag",
-          "issues": [],
-          "allowed": [
+          "issues": [
             {
-              "prop": "State",
-              "reason": "Hover is an interaction state controlled by CSS."
+              "kind": "stale_allow",
+              "prop": "State"
             }
           ],
+          "allowed": [],
           "run": {
             "mode": "all",
-            "states": 80,
-            "total": 80,
+            "states": 40,
+            "total": 40,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "d6013e4773d9bce2"
         },
         "7:735": {
           "name": "Tag Toggle Group",
@@ -2533,10 +2586,19 @@
         },
         "20:66": {
           "name": "Icon Button Danger",
-          "status": "in_sync",
+          "status": "drift",
           "template": "src/figma/primitives/IconButtonDanger.figma.ts",
           "component": "DestructiveIconButton",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Href"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Type"
+            }
+          ],
           "allowed": [
             {
               "prop": "type",
@@ -2560,11 +2622,11 @@
           ],
           "run": {
             "mode": "all",
-            "states": 12,
-            "total": 12,
+            "states": 72,
+            "total": 72,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "b09c5f33fdcae1b4"
         },
         "279:93": {
           "name": "Text Subheading",
@@ -2707,8 +2769,8 @@
       "platform": "swift",
       "label": "SwiftUI",
       "counts": {
-        "in_sync": 129,
-        "drift": 0,
+        "in_sync": 117,
+        "drift": 12,
         "unmapped": 0,
         "orphan": 0
       },
@@ -2718,10 +2780,15 @@
       "results": {
         "3:129": {
           "name": "Button",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulseButton.figma.ts",
           "component": "PulseButton",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Type"
+            }
+          ],
           "allowed": [
             {
               "prop": "children",
@@ -2755,19 +2822,28 @@
             }
           ],
           "run": {
-            "mode": "all",
-            "states": 144,
-            "total": 144,
+            "mode": "pairwise",
+            "states": 183,
+            "total": 432,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "5074903cf654afab"
         },
         "5:133": {
           "name": "Icon Button",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulseIconButton.figma.ts",
           "component": "PulseIconButton",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Href"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Type"
+            }
+          ],
           "allowed": [
             {
               "prop": "children",
@@ -2797,11 +2873,11 @@
           ],
           "run": {
             "mode": "all",
-            "states": 18,
-            "total": 18,
+            "states": 108,
+            "total": 108,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "d66bf931e82b4167"
         },
         "5:188": {
           "name": "Button Group",
@@ -2835,10 +2911,19 @@
         },
         "5:234": {
           "name": "Button Danger",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulseButtonDanger.figma.ts",
           "component": "PulseButtonDanger",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Href"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Type"
+            }
+          ],
           "allowed": [
             {
               "prop": "children",
@@ -2872,12 +2957,12 @@
             }
           ],
           "run": {
-            "mode": "all",
-            "states": 96,
-            "total": 96,
+            "mode": "pairwise",
+            "states": 188,
+            "total": 576,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "e7764dcd64b6377c"
         },
         "5:7641": {
           "name": "Examples / Home Page",
@@ -3476,10 +3561,15 @@
         },
         "5:14220": {
           "name": "Avatar",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulseAvatar.figma.ts",
           "component": "PulseAvatar",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Alt"
+            }
+          ],
           "allowed": [
             {
               "prop": "children",
@@ -3504,11 +3594,11 @@
           ],
           "run": {
             "mode": "all",
-            "states": 24,
-            "total": 24,
+            "states": 48,
+            "total": 48,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "ae9685d4376b5a7c"
         },
         "5:14245": {
           "name": "Avatar Block",
@@ -4286,10 +4376,15 @@
         },
         "6:483": {
           "name": "Slider Field",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulseSliderField.figma.ts",
           "component": "PulseSliderField",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Name"
+            }
+          ],
           "allowed": [
             {
               "prop": "Has Thumb Labels",
@@ -4325,12 +4420,12 @@
             }
           ],
           "run": {
-            "mode": "all",
-            "states": 256,
-            "total": 256,
+            "mode": "pairwise",
+            "states": 150,
+            "total": 512,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "daaed9982b4ed64f"
         },
         "6:508": {
           "name": "Switch Field",
@@ -4545,10 +4640,15 @@
         },
         "7:206": {
           "name": "Navigation Button",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulseNavigationButton.figma.ts",
           "component": "PulseNavigationButton",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Href"
+            }
+          ],
           "allowed": [
             {
               "prop": "children",
@@ -4578,11 +4678,11 @@
           ],
           "run": {
             "mode": "all",
-            "states": 96,
-            "total": 96,
+            "states": 192,
+            "total": 192,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "9a01d2b60c06ee65"
         },
         "7:255": {
           "name": "Navigation Button List",
@@ -4648,10 +4748,15 @@
         },
         "7:335": {
           "name": "Navigation Pill",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulseNavigationPill.figma.ts",
           "component": "PulseNavigationPill",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Href"
+            }
+          ],
           "allowed": [
             {
               "prop": "children",
@@ -4676,11 +4781,11 @@
           ],
           "run": {
             "mode": "all",
-            "states": 6,
-            "total": 6,
+            "states": 12,
+            "total": 12,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "68afaff712b8bd31"
         },
         "7:449": {
           "name": "Notification",
@@ -4777,10 +4882,15 @@
         },
         "7:563": {
           "name": "Pagination Next",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulsePaginationNext.figma.ts",
           "component": "PulsePaginationNext",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Label"
+            }
+          ],
           "allowed": [
             {
               "prop": "children",
@@ -4805,18 +4915,23 @@
           ],
           "run": {
             "mode": "all",
-            "states": 3,
-            "total": 3,
+            "states": 6,
+            "total": 6,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "23b0bfa514a86240"
         },
         "7:576": {
           "name": "Pagination Previous",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulsePaginationPrevious.figma.ts",
           "component": "PulsePaginationPrevious",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Label"
+            }
+          ],
           "allowed": [
             {
               "prop": "children",
@@ -4841,11 +4956,11 @@
           ],
           "run": {
             "mode": "all",
-            "states": 3,
-            "total": 3,
+            "states": 6,
+            "total": 6,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "ffb2f27dad4a312c"
         },
         "7:589": {
           "name": "Pagination Page",
@@ -4915,10 +5030,15 @@
         },
         "7:631": {
           "name": "Tab",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulseTab.figma.ts",
           "component": "PulseTab",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "missing_prop",
+              "prop": "State"
+            }
+          ],
           "allowed": [
             {
               "prop": "children",
@@ -4943,11 +5063,11 @@
           ],
           "run": {
             "mode": "all",
-            "states": 8,
-            "total": 8,
+            "states": 4,
+            "total": 4,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "26faaa2b1edf536b"
         },
         "7:640": {
           "name": "Tabs",
@@ -4981,10 +5101,15 @@
         },
         "7:654": {
           "name": "Tag",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulseTag.figma.ts",
           "component": "PulseTag",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "missing_prop",
+              "prop": "State"
+            }
+          ],
           "allowed": [
             {
               "prop": "children",
@@ -5009,11 +5134,11 @@
           ],
           "run": {
             "mode": "all",
-            "states": 80,
-            "total": 80,
+            "states": 40,
+            "total": 40,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "7bc3688977e22caf"
         },
         "7:735": {
           "name": "Tag Toggle Group",
@@ -6695,10 +6820,19 @@
         },
         "20:66": {
           "name": "Icon Button Danger",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/components/PulseIconButtonDanger.figma.ts",
           "component": "PulseIconButtonDanger",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Href"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Type"
+            }
+          ],
           "allowed": [
             {
               "prop": "children",
@@ -6728,11 +6862,11 @@
           ],
           "run": {
             "mode": "all",
-            "states": 12,
-            "total": 12,
+            "states": 72,
+            "total": 72,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "b09c5f33fdcae1b4"
         },
         "279:93": {
           "name": "Text Subheading",
@@ -7102,8 +7236,8 @@
       "platform": "react-native",
       "label": "React Native",
       "counts": {
-        "in_sync": 5,
-        "drift": 0,
+        "in_sync": 2,
+        "drift": 3,
         "unmapped": 124,
         "orphan": 0
       },
@@ -7113,10 +7247,15 @@
       "results": {
         "3:129": {
           "name": "Button",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/Button.figma.ts",
           "component": "Button",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Type"
+            }
+          ],
           "allowed": [],
           "notes": [
             {
@@ -7131,19 +7270,28 @@
             }
           ],
           "run": {
-            "mode": "all",
-            "states": 144,
-            "total": 144,
+            "mode": "pairwise",
+            "states": 183,
+            "total": 432,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "5074903cf654afab"
         },
         "5:133": {
           "name": "Icon Button",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/IconButton.figma.ts",
           "component": "IconButton",
-          "issues": [],
+          "issues": [
+            {
+              "kind": "unaccounted",
+              "prop": "Href"
+            },
+            {
+              "kind": "unaccounted",
+              "prop": "Type"
+            }
+          ],
           "allowed": [],
           "notes": [
             {
@@ -7154,11 +7302,11 @@
           ],
           "run": {
             "mode": "all",
-            "states": 18,
-            "total": 18,
+            "states": 108,
+            "total": 108,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "d66bf931e82b4167"
         },
         "5:188": {
           "name": "Button Group",
@@ -7543,23 +7691,23 @@
         },
         "7:654": {
           "name": "Tag",
-          "status": "in_sync",
+          "status": "drift",
           "template": "code-connect/Tag.figma.ts",
           "component": "Tag",
-          "issues": [],
-          "allowed": [
+          "issues": [
             {
-              "prop": "State",
-              "reason": "Hover は React Native では実行時の押下状態で表すため、props にしない"
+              "kind": "stale_allow",
+              "prop": "State"
             }
           ],
+          "allowed": [],
           "run": {
             "mode": "all",
-            "states": 80,
-            "total": 80,
+            "states": 40,
+            "total": 40,
             "failed": 0
           },
-          "fingerprint": null
+          "fingerprint": "d6013e4773d9bce2"
         },
         "7:735": {
           "name": "Tag Toggle Group",
@@ -7868,5 +8016,5 @@
       }
     }
   },
-  "checkedAt": "2026-12-16T10:10:22.710Z"
+  "checkedAt": "2026-12-17T02:31:03.481Z"
 }
